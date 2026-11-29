@@ -64,9 +64,11 @@ types:
     how: null
     uses: null
     running_in: Various UV-C vendors
-    city_response: Scaled during COVID; low public-facing risk, mainly worker-exposure and scheduling issues
+    city_response: Use grew during COVID-19; robots run only in empty rooms, so the main issues are staff UV exposure and workflow (manual cleaning first, frequent operator fixes)
     progression: null
-    sources: []
+    sources:
+      - s-f09-pmc-uvc-field
+      - s-f09-jmir-disinfection
   - id: t-companion-social-robots
     name: Companion / social robots
     zone: building
@@ -405,10 +407,11 @@ regulations:
       level_label: State
       status: in_force
       covers: Illinois bans AI therapy and AI that detects emotions or mental states without licensed oversight; fines up to $10,000 per use
-      falls_short: Wellness apps are carved out; unclear whether an embodied companion that "checks in" on mood is covered; a Dec 2025 federal executive order targets state AI laws for litigation
+      falls_short: Wellness apps are carved out; unclear whether an embodied companion that "checks in" on mood is covered; a Dec 2025 federal executive order (EO 14365) creates a task force to challenge state AI laws in court
       sources:
         - s-f09-idfpr-wopr
         - s-f09-beckers-il-nv
+        - s-f09-eo-14365
     - id: g-state-health-data-privacy-laws-e-g-washi
       name: State health-data privacy laws (e.g., Washington's My Health My Data Act)
       level: state
@@ -416,7 +419,8 @@ regulations:
       status: in_force
       covers: Consent for consumer health data outside HIPAA
       falls_short: Patchwork; most states have none
-      sources: []
+      sources:
+        - s-f09-wa-ag-mhmda
     - id: g-faa-part-107-waivers-part-108-bvlos
       name: FAA Part 107 waivers → Part 108 (BVLOS)
       level: federal
@@ -485,13 +489,15 @@ regulations:
         - s-f09-guerra-liability
         - s-f09-rachum-twaig
     - id: g-osha-general-duty-clause-voluntary-iso-1
-      name: OSHA (General Duty Clause; voluntary ISO 13482 for personal care robots)
+      name: OSHA (no robot-specific standard; voluntary ISO 13482 for personal care robots)
       level: voluntary
       level_label: Federal / state plans
       status: in_force
       covers: Worker safety around equipment
       falls_short: No OSHA standard for mobile service robots sharing corridors with staff
-      sources: []
+      sources:
+        - s-f09-osha-robotics
+        - s-f09-iso-13482
     - id: g-professional-licensure-medical-and-nursi
       name: Professional licensure (medical and nursing boards)
       level: state
@@ -617,14 +623,15 @@ pins:
     sources:
       - s-f09-arabnews-hyodol
   - id: p-japan-national-subsidy
-    place: Japan (national subsidy)
+    place: Japan (prefectural subsidies)
     lat: 35.68
     lng: 139.69
-    what: ~50% of robot cost, up to ¥100,000 per robot, for nursing homes
+    what: 36 of 47 prefectures (FY2018) typically cover ~50% of robot cost, up to ¥100,000 per robot, for nursing care
     response_type: Subsidy
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-wef-eggleston
   - id: p-gothenburg-sweden
     place: Gothenburg, Sweden
     lat: 57.71
@@ -810,8 +817,9 @@ places:
       - s-f09-arabnews-hyodol
       - s-f09-koreatimes-chuncheon
   - place: Japan (36 of 47 prefectures, FY2018)
-    note: Subsidy — ~50% of robot cost, up to ¥100,000 per robot, for nursing homes
-    sources: []
+    note: Subsidy — ~50% of robot cost, up to ¥100,000 per robot, for nursing care
+    sources:
+      - s-f09-wef-eggleston
   - place: Gothenburg region, Sweden
     note: Integrated into 911 — AED drones dispatched alongside ambulances by SOS Alarm
     sources:
@@ -1080,8 +1088,31 @@ sources:
     title: "Chuncheon care robots study"
     url: https://www.koreatimes.co.kr/www/nation/2022/11/113_323917.html
     published: "2022-11"
-todos:
-  - 'Needs source: type "Disinfection robots"'
-  - "Needs source: rule \"State health-data privacy laws (e.g., Washington's My Health\""
-  - 'Needs source: rule "OSHA (General Duty Clause; voluntary ISO 13482 for personal "'
-  - 'Needs source: pin "Japan (national subsidy)"'
+  - id: s-f09-pmc-uvc-field
+    publisher: "Infection Prevention in Practice (PMC)"
+    title: "UV-C disinfection robot: field study in an academic hospital"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8164075
+  - id: s-f09-jmir-disinfection
+    publisher: "Journal of Medical Internet Research"
+    title: "Disinfection robots in health care (2020)"
+    url: https://www.jmir.org/2020/9/e20896
+    published: "2020-09"
+  - id: s-f09-wa-ag-mhmda
+    publisher: "Washington State Attorney General"
+    title: "Protecting Washingtonians’ personal health data and privacy (My Health My Data Act)"
+    url: https://atg.wa.gov/protecting-washingtonians-personal-health-data-and-privacy
+  - id: s-f09-osha-robotics
+    publisher: "OSHA"
+    title: "Robotics: standards"
+    url: https://www.osha.gov/robotics/standards
+  - id: s-f09-iso-13482
+    publisher: "ISO"
+    title: "ISO 13482:2014 Robots and robotic devices — Safety requirements for personal care robots"
+    url: https://www.iso.org/standard/53820.html
+    published: "2014-02"
+  - id: s-f09-eo-14365
+    publisher: "The White House"
+    title: "Ensuring a National Policy Framework for Artificial Intelligence (Executive Order 14365)"
+    url: https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence-policy/
+    published: 2025-12-11
+todos: []

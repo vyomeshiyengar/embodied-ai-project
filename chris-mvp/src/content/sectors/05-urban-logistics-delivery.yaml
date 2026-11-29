@@ -105,15 +105,12 @@ types:
     how: null
     uses: null
     running_in: Shenzhen distribution centers (from Nov 2026)
-    city_response: Reported 35% faster night processing after 40% overnight vacancy rates (figures from one unverified article)
+    city_response: Humanoids sort parcels on night shifts at Shenzhen postal centers, about 1,000–1,200 parcels per robot per hour (Nov 2026)
     progression: null
     sources:
       - s-f05-bastille-nightsort
       - s-f05-36kr-longgang
       - s-f05-sz-chinapost
-      - s-f05-emergent-nightsort
-    unconfirmed:
-      - "35% faster night processing and 40% overnight vacancy figures come from a single unverified article (Emergent)"
   - id: t-inspection-and-inventory-robots
     name: Inspection & inventory robots
     zone: building
@@ -328,7 +325,9 @@ risks:
     most_vulnerable: []
     worse_over_time: Fleets of thousands per city; updates pushed fleet-wide at once
     case: null
-    sources: []
+    sources:
+      - s-f05-serve-q1-2026
+      - s-f05-gadgetreview-pileup
     type_ids:
       - t-sidewalk-delivery-robots
       - t-faster-hybrid-delivery-robots
@@ -460,7 +459,9 @@ regulations:
       status: in_force
       covers: Road-going autonomous vehicles
       falls_short: Hybrid robots that switch between sidewalk, bike lane and road fall between PDD and AV rules
-      sources: []
+      sources:
+        - s-f05-cadmv-av
+        - s-f05-cadmv-2025-update
     - id: g-faa-rules-part-107-waivers-part-108-bvlo
       name: FAA rules (Part 107 waivers; Part 108 BVLOS pending)
       level: federal
@@ -613,7 +614,7 @@ pins:
     place: Chicago, IL
     lat: 41.88
     lng: -87.63
-    what: PDD pilot since 2022; Coco (2024) and Serve (2025); 3,700+ signatures to end it; dedicated 311 category
+    what: PDD pilot since 2022; Coco (2024) and Serve (2025); 4,550+ signatures to pause it; dedicated 311 category
     response_type: Pilot under pressure
     tags: []
     approx: true
@@ -732,7 +733,7 @@ pins:
     place: College Station, TX
     lat: 30.63
     lng: -96.33
-    what: Amazon, Wing, Zipline; crashes and noise complaints
+    what: Former Amazon Prime Air site (ended Aug 2025); crashes and noise complaints
     response_type: Drone delivery
     tags: []
     approx: true
@@ -840,7 +841,7 @@ pins:
     sources: *a2
 places:
   - place: Chicago, IL
-    note: Pilot under pressure — PDD pilot since 2022; Coco (2024) and Serve (2025); 3,700+ signatures to end it; dedicated 311 category
+    note: Pilot under pressure — PDD pilot since 2022; Coco (2024) and Serve (2025); 4,550+ signatures to pause it; dedicated 311 category
     sources:
       - s-f05-cbs-chi-pilot
       - s-f05-axios-chi-2026
@@ -881,7 +882,7 @@ places:
     sources:
       - s-f05-nhtsa-nuro
   - place: Tolleson (AZ), College Station & Waco (TX), DFW
-    note: Drone delivery — Amazon, Wing, Zipline; crashes and noise complaints
+    note: Drone delivery — Amazon, Wing, Zipline (Amazon left College Station in Aug 2025); crashes and noise complaints
     sources:
       - s-f05-nbc-tolleson
       - s-f05-kbtx-cs
@@ -1034,10 +1035,6 @@ sources:
     title: "Humanoid robots sort packages at a China Post delivery center in Shenzhen"
     url: https://www.sz.gov.cn/en_szgov/aboutsz/photos/content/post_12930749.html
     published: "2026-08"
-  - id: s-f05-emergent-nightsort
-    publisher: "Emergent"
-    title: "Embodied AI robots take over night shift"
-    url: https://emergent.sh/news/embodied-ai-robots-take-over-night-shift
   - id: s-f05-sap-embodied
     publisher: "SAP"
     title: "SAP embodied AI"
@@ -1303,6 +1300,17 @@ sources:
     title: "Yes, Wolt is testing food deliveries with robots"
     url: https://blog.wolt.com/hq/2016/11/28/yes-wolt-testing-food-deliveries-robots-happening-speak
     published: "2016-11-28"
-todos:
-  - 'Needs source: risk "Citywide central dispatch at scale: thousands of robots in o"'
-  - 'Needs source: rule "State AV laws & DMV permits"'
+  - id: s-f05-serve-q1-2026
+    publisher: "Serve Robotics"
+    title: "Serve Robotics announces first quarter 2026 results"
+    url: https://investors.serverobotics.com/news-releases/news-release-details/serve-robotics-announces-first-quarter-2026-results-3x
+  - id: s-f05-cadmv-av
+    publisher: "California DMV"
+    title: "California autonomous vehicle regulations"
+    url: https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/california-autonomous-vehicle-regulations/
+  - id: s-f05-cadmv-2025-update
+    publisher: "California DMV"
+    title: "California DMV releases updated autonomous vehicle regulations"
+    url: https://www.dmv.ca.gov/portal/news-and-media/california-dmv-releases-updated-a
+    published: 2025-04-25
+todos: []

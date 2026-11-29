@@ -155,7 +155,7 @@ types:
     how: null
     uses: null
     running_in: NPS administrative use; police DFR programs (Chula Vista, Oceanside, Tucson)
-    city_response: National parks ban public drones; ~1,500 US police departments have some drone program
+    city_response: National parks ban public drones; ~1,500 US police departments have some drone program (EFF estimate)
     progression: null
     sources:
       - s-f08-nps-prohibition
@@ -168,7 +168,7 @@ types:
     how: null
     uses: null
     running_in: Simulated in MetaUrban (UCLA)
-    city_response: Best simulated navigation success is only 66% for point-to-point and 36% for socially aware navigation
+    city_response: Research-only so far; benchmarks show a robot's body design strongly changes how well its navigation AI learns and performs
     progression: null
     sources:
       - s-f08-metaurban-project
@@ -253,7 +253,7 @@ risks:
     who_affected: Wildlife, rehab centers, ecologists. Small nocturnal animals, nesting birds, juveniles
     most_vulnerable: []
     worse_over_time: Night mowing (quiet machines can run when noisier ones can't); more drone traffic; no pre-deployment testing
-    case: All 18 robotic mowers tested had to touch a hedgehog to detect it; a drone separated bighorn sheep from their young at Zion National Park
+    case: All 18 robotic mowers tested had to touch a hedgehog to detect it; a drone reportedly separated bighorn sheep from their young at Zion National Park (2014)
     sources:
       - s-f08-rasmussen-2021
       - s-f08-oxford-hedgehog
@@ -298,7 +298,9 @@ risks:
     most_vulnerable: []
     worse_over_time: Pilot funding tied to showcase sites; app-based access
     case: Pilots cluster in signature parks (Temple of Heaven, Belle Isle)
-    sources: []
+    sources:
+      - s-f08-beijing-72
+      - s-f08-detroit-bebot
     type_ids: []
     all_types: true
   - id: r08-l-terrain-and-water-failures-robots-de
@@ -406,7 +408,9 @@ risks:
     most_vulnerable: []
     worse_over_time: Maps not updated for closures; no human fallback
     case: null
-    sources: []
+    sources:
+      - s-f08-miraikan-aisuitcase
+      - s-f08-omron-aisuitcase-expo
     type_ids:
       - t-mobility-robots-and-micromobility
       - t-visitor-service-and-entertainment-hu
@@ -474,7 +478,10 @@ regulations:
       status: in_force
       covers: Limits on government searches
       falls_short: Low expectation of privacy in public parks; little limit on mobile cameras or data retention. Chula Vista, CA lost a records lawsuit over its drone video in 2025
-      sources: []
+      sources:
+        - s-f08-chulavista-ruling
+        - s-f08-dronelife-chulavista
+        - s-f08-laprensa-chulavista
     - id: g-ada-title-ii
       name: ADA Title II
       level: federal
@@ -499,8 +506,10 @@ regulations:
       level_label: City
       status: in_force
       covers: Limits on loud equipment by hour
-      falls_short: Quiet electric machines escape limits and can run at night, when wildlife is active (Germany allows robot mowers at night and on Sundays)
-      sources: []
+      falls_short: Quiet electric machines escape limits and can run at night, when wildlife is active (by contrast, Germany bans garden machines, robot mowers included, on Sundays, holidays and overnight in residential areas; Chemnitz bans night mowing to protect hedgehogs)
+      sources:
+        - s-f08-uba-garden-noise
+        - s-f08-chemnitz-mowing-ban
     - id: g-product-safety-standards-for-mowers-and
       name: Product safety standards for mowers and machinery (CPSC, UL/EN standards)
       level: federal
@@ -508,7 +517,9 @@ regulations:
       status: in_force
       covers: Blade guards, stop functions
       falls_short: Tested against people and objects, not small animals; humanoids and patrol robots have no public-space standard
-      sources: []
+      sources:
+        - s-f08-en50636
+        - s-f08-oxford-hedgehog
     - id: g-public-procurement-law-and-contracts
       name: Public procurement law & contracts
       level: city
@@ -1171,10 +1182,40 @@ sources:
     title: "Drones as first responders coming to Tucson and Oro Valley"
     url: https://www.kold.com/2026/06/24/drones-first-responders-coming-tucson-oro-valley/
     published: "2026-06-24"
+  - id: s-f08-miraikan-aisuitcase
+    publisher: "Miraikan (National Museum of Emerging Science and Innovation)"
+    title: "AI Suitcase: autonomous navigation robot for visually impaired people"
+    url: https://www.miraikan.jst.go.jp/en/lab/AIsuitcase/
+  - id: s-f08-omron-aisuitcase-expo
+    publisher: "OMRON"
+    title: "Reservations open for AI Suitcase demonstration at Expo 2025 Osaka"
+    url: https://www.omron.com/global/en/media/2025/04/c0411.html
+    published: 2025-04-11
+  - id: s-f08-chulavista-ruling
+    publisher: "City of Chula Vista"
+    title: "City statement on court ruling over drone video records"
+    url: https://www.chulavistaca.gov/Home/Components/News/News/3942/17
+    published: "2025-05"
+  - id: s-f08-dronelife-chulavista
+    publisher: "DroneLife"
+    title: "California Supreme Court declines review in Chula Vista drone records case"
+    url: https://dronelife.com/?p=107170
+    published: 2025-08-26
+  - id: s-f08-laprensa-chulavista
+    publisher: "La Prensa San Diego"
+    title: "Publisher wins lawsuit over police drone videos"
+    url: https://laprensa.org/lpsd-publisher-wins-lawsuit-over-police-drone-videos
+  - id: s-f08-uba-garden-noise
+    publisher: "Umweltbundesamt (German Environment Agency)"
+    title: "Noise from garden equipment (32. BImSchV)"
+    url: https://www.umweltbundesamt.de/themen/verkehr-laerm/nachbarschaftslaerm-laerm-von-anlagen/gartengeraete
+  - id: s-f08-chemnitz-mowing-ban
+    publisher: "City of Chemnitz"
+    title: "Night-time mowing ban for robotic lawnmowers"
+    url: https://www.chemnitz.de/en/unsere-stadt/ordnung-und-sicherheit/allgemeinverfuegungen/naechtliches-maehverbot-1
+  - id: s-f08-en50636
+    publisher: "CENELEC (via iTeh Standards)"
+    title: "EN 50636-2-107: safety of robotic battery-powered electrical lawnmowers"
+    url: https://standards.iteh.ai/catalog/standards/clc/4b0de972-6468-4c4f-977e-8db70b54ee1a/en-50636-2-107-2015-a1-2018
 todos:
   - Place "US national parks" has no map location.
-  - 'Needs source: risk "Unequal deployment: robots land in flagship parks first"'
-  - 'Needs source: risk "Robotic wayfinding for blind visitors: guide robots lead bli"'
-  - 'Needs source: rule "Fourth Amendment & state constitutional privacy (e.g., Calif"'
-  - 'Needs source: rule "Local noise ordinances"'
-  - 'Needs source: rule "Product safety standards for mowers and machinery (CPSC, UL/"'
