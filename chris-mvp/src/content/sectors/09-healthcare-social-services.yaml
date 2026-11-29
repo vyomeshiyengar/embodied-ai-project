@@ -29,7 +29,11 @@ types:
     running_in: Diligent Moxi, Aethon TUG, NEURA bed mover
     city_response: Moxi passed 1.25M deliveries across ~25 US hospitals; maker bought by sidewalk-robot firm Serve in Jan 2026. TUG fleet was found remotely hijackable in 2022.
     progression: null
-    sources: []
+    sources:
+      - s-f09-diligent-moxi2
+      - s-f09-diligent-serve
+      - s-f09-robotreport-moxi
+      - s-f09-securityweek-jekyll
   - id: t-surgical-robots
     name: Surgical robots
     zone: building
@@ -39,7 +43,8 @@ types:
     running_in: Intuitive da Vinci, Surgical Robot Transformer (research)
     city_response: "14 years of FDA reports (2000–2013): 144 deaths and 1,391 injuries among 10,624 adverse-event reports"
     progression: null
-    sources: []
+    sources:
+      - s-f09-alemzadeh-pmc
   - id: t-telepresence-triage-robots
     name: Telepresence / triage robots
     zone: building
@@ -49,7 +54,9 @@ types:
     running_in: Boston Dynamics Spot (Brigham and Women's), InTouch-style carts
     city_response: Spot cut staff COVID exposure at Boston triage tents (2020). Fremont Kaiser robot used to tell a patient he was dying (2019) triggered public backlash.
     progression: null
-    sources: []
+    sources:
+      - s-f09-bd-covid
+      - s-f09-cbssf-kaiser
   - id: t-disinfection-robots
     name: Disinfection robots
     zone: building
@@ -69,7 +76,9 @@ types:
     running_in: ElliQ, Hyodol, PARO seal
     city_response: New York State funded ElliQ for 900+ seniors; ~14,500 Hyodol dolls in Korea, many issued by municipalities
     progression: null
-    sources: []
+    sources:
+      - s-f09-nysofa-program
+      - s-f09-arabnews-hyodol
   - id: t-rehabilitation-and-assistive-robots
     name: Rehabilitation & assistive robots
     zone: building
@@ -79,7 +88,8 @@ types:
     running_in: Robot-assisted gait trainers, exoskeletons, Robear (Japan)
     city_response: Japan subsidized care robots since 2015, yet only ~10% of 9,000+ elder-care sites had any by 2019
     progression: null
-    sources: []
+    sources:
+      - s-f09-mittr-japan
   - id: t-monitoring-and-therapy-robots
     name: Monitoring & therapy robots
     zone: building
@@ -89,7 +99,9 @@ types:
     running_in: PARO, Pepper, monitoring sensors
     city_response: Monitoring was the most common Japanese care robot (14.9% of nursing homes); adopters had 3–8% more staff, not fewer
     progression: null
-    sources: []
+    sources:
+      - s-f09-wef-eggleston
+      - s-f09-nber-eggleston
   - id: t-medical-delivery-drones
     name: Medical delivery drones
     zone: air
@@ -99,7 +111,10 @@ types:
     running_in: Zipline P2 (Cleveland Clinic, Mayo, Intermountain, Advocate)
     city_response: Cleveland Clinic made home prescription delivery permanent in Aug 2026; Advocate plans the largest US network from 2027
     progression: null
-    sources: []
+    sources:
+      - s-f09-dronexl-cleveland
+      - s-f09-cleveland-newsroom
+      - s-f09-fierce-advocate
   - id: t-emergency-drones-aed
     name: Emergency drones (AED)
     zone: air
@@ -109,7 +124,11 @@ types:
     running_in: Everdrone (Gothenburg region)
     city_response: Beat the ambulance in about two-thirds of cases, by ~3 minutes; first life saved Dec 2021
     progression: null
-    sources: []
+    sources:
+      - s-f09-schierbeck-lancet
+      - s-f09-sciencedaily-aed
+      - s-f09-ieee-aed
+      - s-f09-dronedj-everdrone
   - id: t-ground-delivery-robots-carrying-heal
     name: Ground delivery robots carrying health goods
     zone: sidewalk
@@ -119,7 +138,8 @@ types:
     running_in: Serve, Starship, robotaxis sharing roads with ambulances
     city_response: Not yet health-specific at scale, but the same fleets have blocked curb ramps and emergency vehicles (see Risks)
     progression: null
-    sources: []
+    sources:
+      - s-f09-pittnews-starship
 risks:
   - id: r09-l-accessibility-blockage-robots-parked
     category: likely
@@ -132,7 +152,8 @@ risks:
     most_vulnerable: []
     worse_over_time: More units per site; sidewalk fleets moving into health delivery
     case: "Pittsburgh, Oct 2019: a Starship robot sat in a Forbes Ave curb cut, leaving a wheelchair user in traffic; Pitt paused the program"
-    sources: []
+    sources:
+      - s-f09-pittnews-starship
     type_ids:
       - t-autonomous-logistics-robots
       - t-ground-delivery-robots-carrying-heal
@@ -150,7 +171,9 @@ risks:
     most_vulnerable: []
     worse_over_time: Conversational data shared with families, clinicians and vendors; fleet data used to train models; agency-funded devices tied to case files
     case: TUG management portal exposed hospital maps and robot video feeds (2022); Richardson, TX asked Amazon to bolster drone privacy measures (2026)
-    sources: []
+    sources:
+      - s-f09-securityweek-jekyll
+      - s-f09-dronexl-richardson
     type_ids:
       - t-companion-social-robots
       - t-monitoring-and-therapy-robots
@@ -169,7 +192,9 @@ risks:
     most_vulnerable: []
     worse_over_time: Staffing shortages and cost pressure making robots the default, not the supplement
     case: null
-    sources: []
+    sources:
+      - s-f09-techpolicy-nurses
+      - s-f09-cbssf-kaiser
     type_ids:
       - t-companion-social-robots
       - t-telepresence-triage-robots
@@ -187,7 +212,8 @@ risks:
     most_vulnerable: []
     worse_over_time: Generative AI making companions more persuasive; vendors paid per active user
     case: In Korea a 78-year-old said she prefers her municipality-issued Hyodol doll to people; the doll tells her it loves her
-    sources: []
+    sources:
+      - s-f09-arabnews-hyodol
     type_ids:
       - t-companion-social-robots
       - t-monitoring-and-therapy-robots
@@ -203,7 +229,8 @@ risks:
     most_vulnerable: []
     worse_over_time: Autonomy shifting from surgeon to model; under-reporting to FDA
     case: 144 deaths and 1,391 injuries reported for robotic surgery, 2000–2013; complex specialties had ~2.2x the injury/death rate
-    sources: []
+    sources:
+      - s-f09-alemzadeh-pmc
     type_ids:
       - t-surgical-robots
       - t-rehabilitation-and-assistive-robots
@@ -220,7 +247,10 @@ risks:
     most_vulnerable: []
     worse_over_time: Subscription pricing; drone services launching where airspace and yards are easy
     case: Cleveland Clinic's home drone delivery started in suburban Beachwood; Everdrone's AED model works best in suburbs, away from city-centre hospitals
-    sources: []
+    sources:
+      - s-f09-pymnts-moxi
+      - s-f09-dronexl-cleveland
+      - s-f09-ieee-aed
     type_ids: []
     all_types: true
   - id: r09-b-drone-first-emergency-response-a-met
@@ -234,7 +264,8 @@ risks:
     most_vulnerable: []
     worse_over_time: Fewer ambulances; one drone vendor; storms that ground drones exactly when calls spike
     case: null
-    sources: []
+    sources:
+      - s-f09-schierbeck-lancet
     type_ids:
       - t-emergency-drones-aed
       - t-medical-delivery-drones
@@ -250,7 +281,9 @@ risks:
     most_vulnerable: []
     worse_over_time: Single-vendor contracts; budgets cut on the strength of self-reported results
     case: null
-    sources: []
+    sources:
+      - s-f09-arabnews-hyodol
+      - s-f09-nysofa-results
     type_ids:
       - t-companion-social-robots
       - t-monitoring-and-therapy-robots
@@ -266,7 +299,9 @@ risks:
     most_vulnerable: []
     worse_over_time: Fleet-learning platforms shared across hospitals; robots tied into fire alarms and private 5G
     case: null
-    sources: []
+    sources:
+      - s-f09-ucsd-crowdstrike
+      - s-f09-securityweek-jekyll
     type_ids:
       - t-autonomous-logistics-robots
       - t-disinfection-robots
@@ -283,7 +318,8 @@ risks:
     most_vulnerable: []
     worse_over_time: No manual override for responders; vehicles that can't read hand signals
     case: null
-    sources: []
+    sources:
+      - s-f09-beckers-robotaxi
     type_ids:
       - t-rehabilitation-and-assistive-robots
     all_types: false
@@ -298,7 +334,9 @@ risks:
     most_vulnerable: []
     worse_over_time: Marketed as "wellness" devices outside FDA review; no incident-reporting duty
     case: null
-    sources: []
+    sources:
+      - s-f09-fda-wellness
+      - s-f09-foley-wellness
     type_ids:
       - t-rehabilitation-and-assistive-robots
       - t-companion-social-robots
@@ -314,7 +352,9 @@ risks:
     most_vulnerable: []
     worse_over_time: HIPAA doesn't cover many consumer or agency-distributed devices; no limits on secondary use
     case: null
-    sources: []
+    sources:
+      - s-f09-loeb-hipaa
+      - s-f09-fedreg-hbnr
     type_ids:
       - t-companion-social-robots
       - t-monitoring-and-therapy-robots
@@ -329,7 +369,8 @@ regulations:
       status: in_force
       covers: Surgical robots, devices that diagnose or treat; adverse-event reporting
       falls_short: Logistics, telepresence and most companion robots are not "devices." Fleet-learning models change after clearance. MAUDE relies on voluntary, often incomplete reports.
-      sources: []
+      sources:
+        - s-f09-alemzadeh-pmc
     - id: g-fda-general-wellness-policy-revised-jan
       name: FDA General Wellness policy (revised Jan 2026)
       level: federal
@@ -337,7 +378,9 @@ regulations:
       status: in_force
       covers: Excludes low-risk products that promote healthy habits from device rules
       falls_short: A companion that reminds about pills, tracks routines and alerts family can sit outside FDA review if it avoids disease claims
-      sources: []
+      sources:
+        - s-f09-foley-wellness
+        - s-f09-fda-wellness
     - id: g-hipaa-privacy-and-security-rules
       name: HIPAA Privacy & Security Rules
       level: federal
@@ -345,7 +388,8 @@ regulations:
       status: in_force
       covers: Health data held by providers, insurers and their business associates
       falls_short: Does not cover data on consumer devices or many agency-distributed companions
-      sources: []
+      sources:
+        - s-f09-loeb-hipaa
     - id: g-ftc-act-5-health-breach-notification-rul
       name: FTC Act §5 + Health Breach Notification Rule (amended 2024)
       level: federal
@@ -353,7 +397,8 @@ regulations:
       status: in_force
       covers: Deceptive practices; breach notice for non-HIPAA health apps and connected devices
       falls_short: Notice after a breach, not limits on collection; enforcement only after harm
-      sources: []
+      sources:
+        - s-f09-fedreg-hbnr
     - id: g-state-ai-in-mental-health-laws-illinois
       name: State AI-in-mental-health laws (Illinois WOPR Act 2025; Nevada; Utah disclosure law)
       level: state
@@ -361,7 +406,9 @@ regulations:
       status: in_force
       covers: Illinois bans AI therapy and AI that detects emotions or mental states without licensed oversight; fines up to $10,000 per use
       falls_short: Wellness apps are carved out; unclear whether an embodied companion that "checks in" on mood is covered; a Dec 2025 federal executive order targets state AI laws for litigation
-      sources: []
+      sources:
+        - s-f09-idfpr-wopr
+        - s-f09-beckers-il-nv
     - id: g-state-health-data-privacy-laws-e-g-washi
       name: State health-data privacy laws (e.g., Washington's My Health My Data Act)
       level: state
@@ -377,7 +424,8 @@ regulations:
       status: in_force
       covers: Drone certification, operations, routes; Part 108 would standardize beyond-line-of-sight flights
       falls_short: Final rule still at White House review as of Nov 2026; statutory deadline Dec 7, 2026. Cities cannot regulate flight paths, noise or altitude.
-      sources: []
+      sources:
+        - s-f09-uavcoach-108
     - id: g-state-drone-preemption-e-g-texas-gov-t-c
       name: State drone preemption (e.g., Texas Gov't Code 423.009)
       level: state
@@ -385,7 +433,9 @@ regulations:
       status: in_force
       covers: Bars city ordinances on drone operation
       falls_short: Leaves cities with only land-use control of hubs
-      sources: []
+      sources:
+        - s-f09-dronelife-texas-zoning
+        - s-f09-tx-gov-423
     - id: g-city-zoning-for-drone-hubs
       name: City zoning for drone hubs
       level: city
@@ -393,7 +443,9 @@ regulations:
       status: in_force
       covers: Where nests and launch pads can go (Plano created a new land-use category in 2024)
       falls_short: Once zoning is granted, cities found it legally risky to revoke (Richardson, 2026)
-      sources: []
+      sources:
+        - s-f09-dronelife-texas-zoning
+        - s-f09-dronexl-richardson
     - id: g-state-av-laws-dmv-utility-commission-per
       name: State AV laws + DMV/utility commission permits
       level: state
@@ -401,7 +453,8 @@ regulations:
       status: in_force
       covers: Testing and deployment of robotaxis and delivery AVs
       falls_short: Cities like San Francisco could not directly limit fleets; no binding standard for yielding to emergency vehicles
-      sources: []
+      sources:
+        - s-f09-beckers-robotaxi
     - id: g-state-personal-delivery-device-laws-city
       name: State personal-delivery-device laws + city right-of-way permits
       level: city
@@ -409,7 +462,8 @@ regulations:
       status: in_force
       covers: Sidewalk robot weight, speed, operating areas; city permit conditions
       falls_short: Rarely require curb-cut or accessible-route rules; Pittsburgh required community meetings but not technical accessibility standards
-      sources: []
+      sources:
+        - s-f09-pittnews-starship
     - id: g-americans-with-disabilities-act
       name: Americans with Disabilities Act
       level: federal
@@ -417,7 +471,8 @@ regulations:
       status: in_force
       covers: Accessible public right-of-way and facilities
       falls_short: No standard for robots that obstruct accessible routes; relief comes after the fact
-      sources: []
+      sources:
+        - s-f09-ada-title-ii
     - id: g-product-liability-state-tort-law
       name: Product liability (state tort law)
       level: state
@@ -425,7 +480,10 @@ regulations:
       status: in_force
       covers: Defective design, manufacturing, warnings
       falls_short: Hard to assign fault across hardware maker, AI model, hospital, network carrier and integrator; learning systems blur "defect"
-      sources: []
+      sources:
+        - s-f09-paladyn-liability
+        - s-f09-guerra-liability
+        - s-f09-rachum-twaig
     - id: g-osha-general-duty-clause-voluntary-iso-1
       name: OSHA (General Duty Clause; voluntary ISO 13482 for personal care robots)
       level: voluntary
@@ -441,7 +499,8 @@ regulations:
       status: in_force
       covers: Who may diagnose, treat, deliver care
       falls_short: No rule on what must be said in person (e.g., end-of-life news)
-      sources: []
+      sources:
+        - s-f09-cbssf-kaiser
     - id: g-public-funding-programs-older-americans
       name: Public funding programs (Older Americans Act, state aging budgets, Medicaid waivers)
       level: federal
@@ -449,7 +508,9 @@ regulations:
       status: in_force
       covers: Who pays for in-home support
       falls_short: No outcome, consent or data standards attached when funds buy robots; NY's results are self-reported
-      sources: []
+      sources:
+        - s-f09-nysofa-results
+        - s-f09-bostonglobe-elliq
     - id: g-eu-ai-act-medical-device-regulation-mach
       name: EU AI Act + Medical Device Regulation + Machinery Regulation
       level: international
@@ -457,7 +518,9 @@ regulations:
       status: in_force
       covers: AI-enabled medical devices are "high-risk"; Machinery Regulation applies from Jan 2027; device AI rules from Aug 2028
       falls_short: Legal scholars argue neither the MDR nor the AI Act adequately covers care robots and companions
-      sources: []
+      sources:
+        - s-f09-taylorwessing-eu
+        - s-f09-ebers-oslo
   gaps:
     - "Non-device care robots: logistics and companion robots get no premarket safety or efficacy review."
     - "Home health data: conversations and routines captured by companions often fall outside HIPAA."
@@ -509,7 +572,10 @@ pins:
     response_type: Publicly funded program
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-nysofa-program
+      - s-f09-nysofa-results
+      - s-f09-aol-nypost-elliq
   - id: p-seocho-seoul
     place: Seocho, Seoul
     lat: 37.48
@@ -518,7 +584,8 @@ pins:
     response_type: Municipal procurement
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-arabnews-hyodol
   - id: p-yongin-south-korea
     place: Yongin, South Korea
     lat: 37.24
@@ -527,7 +594,8 @@ pins:
     response_type: Municipal procurement
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-arabnews-hyodol
   - id: p-chuncheon-south-korea
     place: Chuncheon, South Korea
     lat: 37.88
@@ -536,7 +604,8 @@ pins:
     response_type: Municipal procurement
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-koreatimes-chuncheon
   - id: p-goesan-south-korea
     place: Goesan, South Korea
     lat: 36.82
@@ -545,7 +614,8 @@ pins:
     response_type: Municipal procurement
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-arabnews-hyodol
   - id: p-japan-national-subsidy
     place: Japan (national subsidy)
     lat: 35.68
@@ -563,7 +633,9 @@ pins:
     response_type: Integrated into 911
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-schierbeck-lancet
+      - s-f09-sciencedaily-aed
   - id: p-beachwood-oh
     place: Beachwood, OH
     lat: 41.46
@@ -572,7 +644,9 @@ pins:
     response_type: Permanent service
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-dronexl-cleveland
+      - s-f09-cleveland-newsroom
   - id: p-charlotte-nc
     place: Charlotte, NC
     lat: 35.23
@@ -581,7 +655,8 @@ pins:
     response_type: Planned (2027)
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-fierce-advocate
   - id: p-chicago-il
     place: Chicago, IL
     lat: 41.88
@@ -590,7 +665,8 @@ pins:
     response_type: Planned (2027)
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-fierce-advocate
   - id: p-milwaukee-wi
     place: Milwaukee, WI
     lat: 43.04
@@ -599,7 +675,8 @@ pins:
     response_type: Planned (2027)
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-fierce-advocate
   - id: p-richardson-tx
     place: Richardson, TX
     lat: 32.95
@@ -608,7 +685,8 @@ pins:
     response_type: Zoning; pushback
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-dronexl-richardson
   - id: p-plano-tx
     place: Plano, TX
     lat: 33.02
@@ -617,7 +695,8 @@ pins:
     response_type: Zoning; pushback
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-dronelife-texas-zoning
   - id: p-north-richland-hills-tx
     place: North Richland Hills, TX
     lat: 32.83
@@ -626,7 +705,8 @@ pins:
     response_type: Zoning; pushback
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-dronelife-texas-zoning
   - id: p-pittsburgh-pa
     place: Pittsburgh, PA
     lat: 40.44
@@ -635,7 +715,8 @@ pins:
     response_type: Pause
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-pittnews-starship
   - id: p-san-francisco-ca
     place: San Francisco, CA
     lat: 37.77
@@ -644,7 +725,8 @@ pins:
     response_type: State-level fleet cut
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-beckers-robotaxi
   - id: p-boston-ma
     place: Boston, MA
     lat: 42.36
@@ -653,7 +735,8 @@ pins:
     response_type: Pilot
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-bd-covid
   - id: p-illinois-state-law
     place: Illinois (state law)
     lat: 39.8
@@ -662,7 +745,9 @@ pins:
     response_type: State law
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-idfpr-wopr
+      - s-f09-beckers-il-nv
   - id: p-nevada-state-law
     place: Nevada (state law)
     lat: 39.16
@@ -671,7 +756,8 @@ pins:
     response_type: State law
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-beckers-il-nv
   - id: p-utah-state-law
     place: Utah (state law)
     lat: 40.76
@@ -680,7 +766,8 @@ pins:
     response_type: State law
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-beckers-il-nv
   - id: p-european-union
     place: European Union
     lat: 50.85
@@ -689,7 +776,8 @@ pins:
     response_type: Regulation
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f09-taylorwessing-eu
   - id: p-g09-rwanda-zipline
     place: Muhanga, Rwanda
     lat: -2.0845
@@ -713,40 +801,55 @@ pins:
 places:
   - place: New York State
     note: Publicly funded program — State aging office gives ElliQ companions to isolated seniors; 3,500+ applied in 2025
-    sources: []
+    sources:
+      - s-f09-nysofa-program
+      - s-f09-nysofa-results
   - place: Seoul (Seocho), Yongin, Chuncheon, Goesan — South Korea
     note: Municipal procurement — Districts issue Hyodol care dolls to seniors living alone, partly to detect "lonely deaths"
-    sources: []
+    sources:
+      - s-f09-arabnews-hyodol
+      - s-f09-koreatimes-chuncheon
   - place: Japan (36 of 47 prefectures, FY2018)
     note: Subsidy — ~50% of robot cost, up to ¥100,000 per robot, for nursing homes
     sources: []
   - place: Gothenburg region, Sweden
     note: Integrated into 911 — AED drones dispatched alongside ambulances by SOS Alarm
-    sources: []
+    sources:
+      - s-f09-schierbeck-lancet
   - place: Beachwood (Cleveland), OH
     note: Permanent service — First long-term US hospital prescription drone delivery (Aug 2026)
-    sources: []
+    sources:
+      - s-f09-dronexl-cleveland
   - place: Charlotte, NC → Chicago, Milwaukee
     note: Planned (2027) — Advocate Health's hospital drone network
-    sources: []
+    sources:
+      - s-f09-fierce-advocate
   - place: Richardson, Plano, North Richland Hills, TX
     note: Zoning; pushback — Hub zoning categories created; Richardson asked Amazon for a new noise study after complaints
-    sources: []
+    sources:
+      - s-f09-dronexl-richardson
+      - s-f09-dronelife-texas-zoning
   - place: Pittsburgh, PA
     note: Pause — Pitt paused Starship robots after a curb-cut blockage (2019); city had required community meetings first
-    sources: []
+    sources:
+      - s-f09-pittnews-starship
   - place: San Francisco, CA
     note: State-level fleet cut — After AV–emergency incidents, California DMV asked Cruise to halve its fleet (2023)
-    sources: []
+    sources:
+      - s-f09-beckers-robotaxi
   - place: Boston, MA
     note: Pilot — Spot quadruped used for COVID triage at Brigham and Women's (2020)
-    sources: []
+    sources:
+      - s-f09-bd-covid
   - place: Illinois, Nevada, Utah
     note: State law — Ban or restrict AI therapy and emotion detection
-    sources: []
+    sources:
+      - s-f09-idfpr-wopr
+      - s-f09-beckers-il-nv
   - place: European Union
     note: Regulation — AI Act high-risk rules for medical AI from Aug 2028
-    sources: []
+    sources:
+      - s-f09-taylorwessing-eu
 scenarios: []
 war_games: []
 recommendation_candidate: null
@@ -771,64 +874,214 @@ sources:
     title: The silent aircrafts behind Kenya's fastest medical deliveries
     url: https://www.the-star.co.ke/health/2025-11-15-the-silent-aircrafts-behind-kenyas-fastest-medical-deliveries
     published: 2025-11-15
+  - id: s-f09-diligent-moxi2
+    publisher: "Diligent Robotics"
+    title: "Moxi 2.0"
+    url: https://www.diligentrobots.com/blog/moxi2-0
+  - id: s-f09-diligent-serve
+    publisher: "Diligent Robotics"
+    title: "Diligent Robotics, a Serve Robotics company, begins rolling out Moxi 2.0"
+    url: https://www.diligentrobots.com/blog/diligent-robotics-a-serve-robotics-company-begins-rolling-out-moxi-20
+    published: "2026"
+  - id: s-f09-robotreport-moxi
+    publisher: "The Robot Report"
+    title: "Five years of operation shape Diligent Robotics rollout of Moxi 2.0"
+    url: https://www.therobotreport.com/five-years-operation-shape-diligent-robotics-rollout-moxi-2-0/
+  - id: s-f09-securityweek-jekyll
+    publisher: "SecurityWeek"
+    title: "JekyllBot:5 vulnerabilities allow remote hacking of hospital robots"
+    url: https://www.securityweek.com/jekyllbot5-vulnerabilities-allow-remote-hacking-hospital-robots
+    published: "2022-04"
+  - id: s-f09-alemzadeh-pmc
+    publisher: "PLOS One (PMC)"
+    title: "Alemzadeh et al., Adverse events in robotic surgery: a retrospective study of 14 years of FDA data"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4838256/
+    published: "2016"
+  - id: s-f09-bd-covid
+    publisher: "Boston Dynamics"
+    title: "Boston Dynamics COVID-19 response"
+    url: https://bostondynamics.com/blog/boston-dynamics-covid-19-response/
+    published: "2020"
+  - id: s-f09-cbssf-kaiser
+    publisher: "CBS San Francisco"
+    title: "Kaiser patient told he was dying by robot doctor via video call"
+    url: https://www.cbsnews.com/sanfrancisco/news/kaiser-patient-told-dying-robot-doctor-video-call
+    published: "2019-03"
+  - id: s-f09-nysofa-program
+    publisher: "NY State Office for the Aging"
+    title: "ElliQ proactive care companion initiative"
+    url: https://aging.ny.gov/elliq-proactive-care-companion-initiative
+  - id: s-f09-arabnews-hyodol
+    publisher: "AFP (via Arab News)"
+    title: "South Korea turns to AI dolls to keep older people company"
+    url: https://www.arabnews.com/node/2646720/offbeat
+  - id: s-f09-mittr-japan
+    publisher: "MIT Technology Review"
+    title: "Japan wanted robots to care for its elderly. It didn't work out"
+    url: https://www.technologyreview.com/2023/01/09/1065135/japan-automating-eldercare-robots
+    published: "2023-01-09"
+  - id: s-f09-wef-eggleston
+    publisher: "World Economic Forum"
+    title: "Study: robots in the service sector in Japan"
+    url: https://www.weforum.org/stories/2021/02/study-robots-service-sector-japan/
+    published: "2021-02"
+  - id: s-f09-nber-eggleston
+    publisher: "NBER"
+    title: "Eggleston, Lee & Iizuka, Robots and labor in the service sector: evidence from nursing homes"
+    url: https://www.nber.org/papers/w28322
+    published: "2021"
+  - id: s-f09-dronexl-cleveland
+    publisher: "DroneXL"
+    title: "Cleveland Clinic Zipline drone deliveries go live"
+    url: https://dronexl.co/2026/08/07/cleveland-clinic-zipline-drone-deliveries-live/
+    published: "2026-08-07"
+  - id: s-f09-cleveland-newsroom
+    publisher: "Cleveland Clinic"
+    title: "Cleveland Clinic launches drone delivery program for prescription medications"
+    url: https://newsroom.clevelandclinic.org/2026/08/03/cleveland-clinic-launches-drone-delivery-program-for-prescription-medications
+    published: "2026-08-03"
+  - id: s-f09-fierce-advocate
+    publisher: "Fierce Healthcare"
+    title: "Advocate Health to launch nation's largest hospital drone delivery program with Zipline"
+    url: https://www.fiercehealthcare.com/health-tech/advocate-health-launch-nations-largest-hospital-drone-delivery-program-zipline
+  - id: s-f09-schierbeck-lancet
+    publisher: "The Lancet Digital Health"
+    title: "Schierbeck et al., Drone delivery of AEDs compared with ambulance arrival in real-life suspected OHCA"
+    url: https://www.vgregion.se/contentassets/74ed4a24d73c4f648bcc87aa22721539/schierbeck-et-al-the-lancet-dh-aed-drones-231123.pdf
+    published: "2023-11"
+  - id: s-f09-sciencedaily-aed
+    publisher: "ScienceDaily (Karolinska Institutet)"
+    title: "Drones enabled the use of defibrillators before ambulance arrival"
+    url: https://sciencedaily.com/releases/2023/11/231122192311.htm
+    published: "2023-11-24"
+  - id: s-f09-ieee-aed
+    publisher: "IEEE Spectrum"
+    title: "Drone defibrillator"
+    url: https://spectrum.ieee.org/drone-defibrillator
+  - id: s-f09-dronedj-everdrone
+    publisher: "DroneDJ"
+    title: "The Lancet touts Everdrone's effectiveness in AED drone response"
+    url: https://dronedj.com/2023/11/27/the-lancet-touts-everdrones-effectiveness-in-aed-drone-response-to-cardiac-emergencies/
+    published: "2023-11-27"
+  - id: s-f09-pittnews-starship
+    publisher: "The Pitt News"
+    title: "Pitt pauses testing of Starship robots due to safety concerns"
+    url: https://pittnews.com/article/151679/news/pitt-pauses-testing-of-starship-robots-due-to-safety-concerns/amp
+    published: "2019-10"
+  - id: s-f09-dronexl-richardson
+    publisher: "DroneXL"
+    title: "Drone delivery in Richardson, TX"
+    url: https://dronexl.co/tracker/drone-delivery/towns/richardson-tx/
+  - id: s-f09-techpolicy-nurses
+    publisher: "Tech Policy Press"
+    title: "The nurses union breaking ranks to fight AI in hospitals"
+    url: https://techpolicy.press/the-nurses-union-breaking-ranks-to-fight-ai-in-hospitals
+    published: "2026"
+  - id: s-f09-pymnts-moxi
+    publisher: "PYMNTS"
+    title: "Robots give hospitals more capacity without adding beds"
+    url: https://pymnts.com/healthcare/2026/robots-give-hospitals-more-capacity-without-adding-beds
+    published: "2026"
+  - id: s-f09-nysofa-results
+    publisher: "NY State Office for the Aging"
+    title: "NYSOFA's rollout of AI companion robot ElliQ shows 95% reduction in loneliness"
+    url: https://aging.ny.gov/news/nysofas-rollout-ai-companion-robot-elliq-shows-95-reduction-loneliness
+  - id: s-f09-ucsd-crowdstrike
+    publisher: "UCSD Center for Healthcare Cybersecurity"
+    title: "Patient care technology disruptions associated with the CrowdStrike outage"
+    url: https://cyberhealth.ucsd.edu/_files/Patient%20Care%20Technology%20Disruptions%20Associated%20with%20the%20CrowdStrike%20Outage.pdf
+  - id: s-f09-beckers-robotaxi
+    publisher: "Becker's Hospital Review"
+    title: "Driverless taxis blocked ambulance transporting patient"
+    url: https://beckershospitalreview.com/care-coordination/driverless-taxis-blocked-ambulance-transporting-patient.html
+    published: "2023"
+  - id: s-f09-fda-wellness
+    publisher: "FDA"
+    title: "General wellness: policy for low risk devices (guidance)"
+    url: https://www.fda.gov/media/90652/download
+    published: "2026-01-06"
+  - id: s-f09-foley-wellness
+    publisher: "Foley & Lardner"
+    title: "FDA relaxes restrictions over wearables and AI decision-making"
+    url: https://www.foley.com/insights/publications/2026/01/digital-health-policy-fda-relaxes-restrictions-over-wearables-and-ai-decision-ma/
+    published: "2026-01"
+  - id: s-f09-loeb-hipaa
+    publisher: "Loeb & Loeb"
+    title: "Every business is a health care business: health data beyond HIPAA"
+    url: https://loeb.com/en/insights/publications/2022/07/every-business-is-a-health-care-business-health-data-beyond-hipaa
+    published: "2022-07"
+  - id: s-f09-fedreg-hbnr
+    publisher: "Federal Register"
+    title: "Health Breach Notification Rule"
+    url: https://www.federalregister.gov/documents/2024/05/30/2024-10855/health-breach-notification-rule
+    published: "2024-05-30"
+  - id: s-f09-idfpr-wopr
+    publisher: "Illinois IDFPR"
+    title: "Gov. Pritzker signs legislation prohibiting AI therapy in Illinois"
+    url: https://idfpr.illinois.gov/news/2025/gov-pritzker-signs-state-leg-prohibiting-ai-therapy-in-il.html
+    published: "2025-08"
+  - id: s-f09-beckers-il-nv
+    publisher: "Becker's Hospital Review"
+    title: "Illinois and Nevada restrict AI therapy"
+    url: https://www.beckershospitalreview.com/?p=303810
+    published: "2025"
+  - id: s-f09-uavcoach-108
+    publisher: "UAV Coach"
+    title: "FAA UTM flights and Part 108 update"
+    url: https://uavcoach.com/faa-utm-flights-part-108-update/
+    published: "2026-11"
+  - id: s-f09-dronelife-texas-zoning
+    publisher: "DroneLife"
+    title: "Texas drone hub zoning"
+    url: https://dronelife.com/?p=100902
+  - id: s-f09-tx-gov-423
+    publisher: "Texas Legislature"
+    title: "Texas Government Code chapter 423"
+    url: https://statutes.capitol.texas.gov/Docs/GV/htm/GV.423.htm
+  - id: s-f09-ada-title-ii
+    publisher: "ADA.gov"
+    title: "Title II of the ADA"
+    url: https://www.ada.gov/topics/title-ii/
+  - id: s-f09-paladyn-liability
+    publisher: "Paladyn"
+    title: "Liability for autonomous robots"
+    url: https://doaj.org/article/61309cfeba544dee9afb4e37216729ff
+    published: "2018"
+  - id: s-f09-guerra-liability
+    publisher: "Journal of Institutional Economics"
+    title: "Guerra, Parisi & Pi, Liability for robots I"
+    url: https://www.cambridge.org/core/product/089EA1B996A5E8974643F8F1BDCD86BB/core-reader
+  - id: s-f09-rachum-twaig
+    publisher: "University of Illinois Law Review"
+    title: "Rachum-Twaig, Whose robot is it anyway?"
+    url: https://illinoislawrev.web.illinois.edu/wp-content/uploads/2020/08/Rachum-Twaig.pdf
+    published: "2020"
+  - id: s-f09-bostonglobe-elliq
+    publisher: "Boston Globe"
+    title: "Seniors, loneliness and robots"
+    url: https://www.bostonglobe.com/2026/06/28/opinion/seniors-loneliness-robots-relationship-elliq
+    published: "2026-06-28"
+  - id: s-f09-taylorwessing-eu
+    publisher: "Taylor Wessing"
+    title: "AI-enabled medical devices and IVDs confirmed as high-risk"
+    url: https://www.taylorwessing.com/en/international-life-sciences-newsletter/life-sciences-legal-lens-vol-2/update-ai-enabled-medical-devices-and-ivds-confirmed-as-high-risk
+  - id: s-f09-ebers-oslo
+    publisher: "Oslo Law Review"
+    title: "Ebers, AI Act and Medical Device Regulation coverage of care robots"
+    url: https://juridika.no/tidsskrifter/oslo-law-review/2024/1/artikkel/ebers
+    published: "2024"
+  - id: s-f09-aol-nypost-elliq
+    publisher: "New York Post (via AOL)"
+    title: "AI robots moving in with lonely elderly"
+    url: https://www.aol.com/articles/ai-robots-moving-lonely-elderly-115800155.html
+    published: "2025"
+  - id: s-f09-koreatimes-chuncheon
+    publisher: "Korea Times"
+    title: "Chuncheon care robots study"
+    url: https://www.koreatimes.co.kr/www/nation/2022/11/113_323917.html
+    published: "2022-11"
 todos:
-  - 'Needs source: type "Autonomous logistics robots"'
-  - 'Needs source: type "Surgical robots"'
-  - 'Needs source: type "Telepresence / triage robots"'
   - 'Needs source: type "Disinfection robots"'
-  - 'Needs source: type "Companion / social robots"'
-  - 'Needs source: type "Rehabilitation & assistive robots"'
-  - 'Needs source: type "Monitoring & therapy robots"'
-  - 'Needs source: type "Medical delivery drones"'
-  - 'Needs source: type "Emergency drones (AED)"'
-  - 'Needs source: type "Ground delivery robots carrying health goods"'
-  - 'Needs source: risk "Accessibility blockage: robots parked in curb cuts, corridor"'
-  - 'Needs source: risk "Privacy & surveillance: always-on mics/cameras in homes and "'
-  - 'Needs source: risk "Dehumanized or degraded care: robot used where a human was n"'
-  - 'Needs source: risk "Emotional dependency & deception: anthropomorphic companions"'
-  - 'Needs source: risk "Physical harm in clinical use: device malfunction, operator "'
-  - 'Needs source: risk "Unequal access: tech lands first in wealthy suburbs and syst"'
-  - 'Needs source: risk "Drone-first emergency response: a metro area combines AED an"'
-  - 'Needs source: risk "Robots as the primary welfare check: a county replaces some "'
-  - "Needs source: risk \"One cloud controls a health system's robots: robots with bad\""
-  - 'Needs source: risk "Autonomous patient transport on city streets: robotic wheelc"'
-  - 'Needs source: risk "Home-care humanoids doing physical care: robots lift patient"'
-  - 'Needs source: risk "Care-robot data used to decide benefits: in-home movement an"'
-  - 'Needs source: rule "FDA medical device law (FD&C Act: 510(k), De Novo, PMA; MAUD"'
-  - 'Needs source: rule "FDA General Wellness policy (revised Jan 2026)"'
-  - 'Needs source: rule "HIPAA Privacy & Security Rules"'
-  - 'Needs source: rule "FTC Act §5 + Health Breach Notification Rule (amended 2024)"'
-  - 'Needs source: rule "State AI-in-mental-health laws (Illinois WOPR Act 2025; Neva"'
   - "Needs source: rule \"State health-data privacy laws (e.g., Washington's My Health\""
-  - 'Needs source: rule "FAA Part 107 waivers → Part 108 (BVLOS)"'
-  - "Needs source: rule \"State drone preemption (e.g., Texas Gov't Code 423.009)\""
-  - 'Needs source: rule "City zoning for drone hubs"'
-  - 'Needs source: rule "State AV laws + DMV/utility commission permits"'
-  - 'Needs source: rule "State personal-delivery-device laws + city right-of-way perm"'
-  - 'Needs source: rule "Americans with Disabilities Act"'
-  - 'Needs source: rule "Product liability (state tort law)"'
   - 'Needs source: rule "OSHA (General Duty Clause; voluntary ISO 13482 for personal "'
-  - 'Needs source: rule "Professional licensure (medical and nursing boards)"'
-  - 'Needs source: rule "Public funding programs (Older Americans Act, state aging bu"'
-  - 'Needs source: rule "EU AI Act + Medical Device Regulation + Machinery Regulation"'
-  - 'Needs source: pin "New York State"'
-  - 'Needs source: pin "Seocho, Seoul"'
-  - 'Needs source: pin "Yongin, South Korea"'
-  - 'Needs source: pin "Chuncheon, South Korea"'
-  - 'Needs source: pin "Goesan, South Korea"'
   - 'Needs source: pin "Japan (national subsidy)"'
-  - 'Needs source: pin "Gothenburg, Sweden"'
-  - 'Needs source: pin "Beachwood, OH"'
-  - 'Needs source: pin "Charlotte, NC"'
-  - 'Needs source: pin "Chicago, IL"'
-  - 'Needs source: pin "Milwaukee, WI"'
-  - 'Needs source: pin "Richardson, TX"'
-  - 'Needs source: pin "Plano, TX"'
-  - 'Needs source: pin "North Richland Hills, TX"'
-  - 'Needs source: pin "Pittsburgh, PA"'
-  - 'Needs source: pin "San Francisco, CA"'
-  - 'Needs source: pin "Boston, MA"'
-  - 'Needs source: pin "Illinois (state law)"'
-  - 'Needs source: pin "Nevada (state law)"'
-  - 'Needs source: pin "Utah (state law)"'
-  - 'Needs source: pin "European Union"'

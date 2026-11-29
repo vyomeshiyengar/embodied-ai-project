@@ -29,7 +29,9 @@ types:
     running_in: Turf Tank (Sioux Falls, SD; Chattanooga, TN; South Burlington, VT)
     city_response: Sioux Falls has used one for two seasons; lining fields once took a team of five multiple days
     progression: null
-    sources: []
+    sources:
+      - s-f08-pigeon605
+      - s-f08-turftank-chatt
   - id: t-autonomous-mowers
     name: Autonomous mowers
     zone: park
@@ -39,7 +41,12 @@ types:
     running_in: Sioux Falls, Mobile (AL), Calgary, Edmonton, Dallas, Richmond (BC) pilots
     city_response: Sioux Falls runs ~8 robotic mowers after starting at four sites in 2025; Mobile paid $85,247 for two. Cities say seasonal, not full-time, labor is affected
     progression: null
-    sources: []
+    sources:
+      - s-f08-local12-sf
+      - s-f08-fox10-mobile
+      - s-f08-ctv-calgary
+      - s-f08-cbc-edmonton
+      - s-f08-dallas-bulletin
   - id: t-robotic-rough-mowers
     name: Robotic rough mowers
     zone: street
@@ -49,7 +56,8 @@ types:
     running_in: Kress mowers on Milwaukee County Parks courses
     city_response: Crews see them as "a tool, not a threat"
     progression: null
-    sources: []
+    sources:
+      - s-f08-tmj4-milwaukee
   - id: t-tree-inspection-and-forestry-drones
     name: Tree-inspection & forestry drones
     zone: air
@@ -59,7 +67,9 @@ types:
     running_in: NParks Singapore (since 2017); Denver Parks with CU Denver and USGS (research, 2018–2021)
     city_response: Singapore arborists inspect upper branches without climbing; Denver tested drones for species inventory and health assessment
     progression: null
-    sources: []
+    sources:
+      - s-f08-govtech-nparks
+      - s-f08-cudenver-drones
   - id: t-cleaning-and-sweeping-robots
     name: Cleaning & sweeping robots
     zone: street
@@ -69,7 +79,8 @@ types:
     running_in: Temple of Heaven Park (Beijing)
     city_response: Cleaning robots drew crowds as attractions; Beijing planned 72 robots and smart devices across its municipal parks in 2026
     progression: null
-    sources: []
+    sources:
+      - s-f08-beijing-72
   - id: t-security-patrol-robots
     name: Security / patrol robots
     zone: park
@@ -79,7 +90,12 @@ types:
     running_in: Knightscope K5 (Huntington Park, CA; NYC subway), Xavier (Singapore), Spot (Singapore)
     city_response: Huntington Park's K5 failed to summon help in 2019 but was renewed; NYC ended its K5 pilot in 2024; Singapore runs patrol robots alongside officers
     progression: null
-    sources: []
+    sources:
+      - s-f08-nbc-hp
+      - s-f08-bw-hp-renew
+      - s-f08-engadget-nyc-k5
+      - s-f08-htx-xavier
+      - s-f08-govtech-spot
   - id: t-visitor-service-and-entertainment-hu
     name: Visitor-service & entertainment humanoids
     zone: street
@@ -89,7 +105,10 @@ types:
     running_in: Qianhai Stone Park robot volunteer station (Shenzhen); AGIBOT at Chimelong Spaceship Park (Zhuhai)
     city_response: Shenzhen replaced human volunteers with robots offering eight services; Chimelong runs 300+ humanoids in open walkways
     progression: null
-    sources: []
+    sources:
+      - s-f08-sz-volunteer
+      - s-f08-eweek-sz-volunteers
+      - s-f08-agibot-chimelong
   - id: t-sand-sifting-robots
     name: Sand-sifting robots
     zone: park
@@ -99,7 +118,10 @@ types:
     running_in: BeBot (Detroit Belle Isle, Lake Tahoe, Muskegon)
     city_response: Found 6,315 hidden pieces on Tahoe beaches after volunteers had already cleaned them
     progression: null
-    sources: []
+    sources:
+      - s-f08-southtahoe-bebot
+      - s-f08-detroit-bebot
+      - s-f08-tahoe-6315
   - id: t-waterway-cleaning-boats
     name: Waterway cleaning boats
     zone: water
@@ -109,7 +131,8 @@ types:
     running_in: Clearbot (Hong Kong, Bengaluru, Shillong)
     city_response: About a dozen boats for government and corporate clients; data shows where waste enters
     progression: null
-    sources: []
+    sources:
+      - s-f08-krdo-clearbot
   - id: t-lifesaving-and-shark-spotting-drones
     name: Lifesaving & shark-spotting drones
     zone: air
@@ -119,7 +142,12 @@ types:
     running_in: NYC (40+ drones), Atlantic City and Ocean County (NJ), NY State parks (46), Little Ripper (NSW)
     city_response: First drone rescue at Lennox Head, Australia, 2018; a NJ sheriff's drone kept a rip-current swimmer afloat in July 2026
     progression: null
-    sources: []
+    sources:
+      - s-f08-amny-drones
+      - s-f08-ny-gov-drones
+      - s-f08-acnj-drones
+      - s-f08-news12-sheriff
+      - s-f08-slsnsw-rescue
   - id: t-monitoring-and-enforcement-drones
     name: Monitoring & enforcement drones
     zone: air
@@ -129,7 +157,10 @@ types:
     running_in: NPS administrative use; police DFR programs (Chula Vista, Oceanside, Tucson)
     city_response: National parks ban public drones; ~1,500 US police departments have some drone program
     progression: null
-    sources: []
+    sources:
+      - s-f08-nps-prohibition
+      - s-f08-investigatetv-dfr
+      - s-f08-kpbs-oceanside
   - id: t-mobility-robots-and-micromobility
     name: Mobility robots & micromobility
     zone: sidewalk
@@ -139,7 +170,9 @@ types:
     running_in: Simulated in MetaUrban (UCLA)
     city_response: Best simulated navigation success is only 66% for point-to-point and 36% for socially aware navigation
     progression: null
-    sources: []
+    sources:
+      - s-f08-metaurban-project
+      - s-f08-metaurban-paper
   - id: t-sensor-driven-operations
     name: Sensor-driven operations
     zone: park
@@ -149,7 +182,9 @@ types:
     running_in: Carlsbad (CA), Seattle, Des Moines
     city_response: Carlsbad's GeoAI cut inspection costs 44%; this is the data layer future robots will act on
     progression: null
-    sources: []
+    sources:
+      - s-f08-harvard-datasmart
+      - s-f08-cpa-session
 risks:
   - id: r08-l-false-sense-of-safety-patrol-robots
     category: likely
@@ -162,7 +197,8 @@ risks:
     most_vulnerable: []
     worse_over_time: Cities replacing patrol hours with robots; "POLICE" branding on leased devices
     case: "Huntington Park, CA, 2019: a woman pressed a K5's emergency button during a fight and it told her to step aside; the button wasn't yet connected to police"
-    sources: []
+    sources:
+      - s-f08-nbc-hp
     type_ids:
       - t-security-patrol-robots
     all_types: false
@@ -177,7 +213,10 @@ risks:
     most_vulnerable: []
     worse_over_time: Visual-recognition patrols; data shared with police; DFR drones over parks
     case: Singapore's park Spot carried video analytics to count visitors (2020); Shenzhen's patrol robots use visual recognition
-    sources: []
+    sources:
+      - s-f08-mothership-spot
+      - s-f08-govtech-spot
+      - s-f08-eweek-sz-volunteers
     type_ids:
       - t-security-patrol-robots
       - t-monitoring-and-enforcement-drones
@@ -195,7 +234,9 @@ risks:
     most_vulnerable: []
     worse_over_time: Hundreds of humanoids moving among families outside fenced areas
     case: "Tianjin, Feb 2025: a humanoid lunged at festival-goers behind a barrier; Shaanxi, Mar 2026: a dancing robot struck a boy in the face"
-    sources: []
+    sources:
+      - s-f08-oecd-tianjin
+      - s-f08-eweek-shaanxi
     type_ids:
       - t-visitor-service-and-entertainment-hu
       - t-cleaning-and-sweeping-robots
@@ -213,7 +254,11 @@ risks:
     most_vulnerable: []
     worse_over_time: Night mowing (quiet machines can run when noisier ones can't); more drone traffic; no pre-deployment testing
     case: All 18 robotic mowers tested had to touch a hedgehog to detect it; a drone separated bighorn sheep from their young at Zion National Park
-    sources: []
+    sources:
+      - s-f08-rasmussen-2021
+      - s-f08-oxford-hedgehog
+      - s-f08-izw-hedgehog
+      - s-f08-nps-prohibition
     type_ids:
       - t-autonomous-mowers
       - t-robotic-rough-mowers
@@ -232,7 +277,9 @@ risks:
     most_vulnerable: []
     worse_over_time: Mixed fleets (delivery bots, robot dogs, mowers) on the same paths; crowded events
     case: "Pittsburgh, 2019: a sidewalk robot blocked a curb cut; in simulation, navigation success fell sharply as pedestrian density rose"
-    sources: []
+    sources:
+      - s-f08-pittnews-starship
+      - s-f08-metaurban-paper
     type_ids:
       - t-cleaning-and-sweeping-robots
       - t-security-patrol-robots
@@ -265,7 +312,8 @@ risks:
     most_vulnerable: []
     worse_over_time: Robots moved from paved to natural terrain
     case: "Georgetown, DC, 2017: a 300-lb security robot rolled down steps into a fountain within days of starting"
-    sources: []
+    sources:
+      - s-f08-wsoc-fountain
     type_ids:
       - t-autonomous-mowers
       - t-robotic-rough-mowers
@@ -285,7 +333,9 @@ risks:
     most_vulnerable: []
     worse_over_time: Robots placed at gates and choke points; human staff reduced
     case: null
-    sources: []
+    sources:
+      - s-f08-oecd-tianjin
+      - s-f08-eweek-shaanxi
     type_ids:
       - t-visitor-service-and-entertainment-hu
     all_types: false
@@ -300,7 +350,9 @@ risks:
     most_vulnerable: []
     worse_over_time: Footage kept indefinitely; no council approval for new analytics
     case: null
-    sources: []
+    sources:
+      - s-f08-investigatetv-dfr
+      - s-f08-404-roboguard
     type_ids:
       - t-monitoring-and-enforcement-drones
       - t-security-patrol-robots
@@ -317,7 +369,9 @@ risks:
     most_vulnerable: []
     worse_over_time: Night operation chosen for quiet; no pre-deployment wildlife or human-contact testing
     case: null
-    sources: []
+    sources:
+      - s-f08-rasmussen-2021
+      - s-f08-oxford-hedgehog
     type_ids:
       - t-autonomous-mowers
       - t-robotic-rough-mowers
@@ -335,7 +389,9 @@ risks:
     most_vulnerable: []
     worse_over_time: Persistent lifeguard shortages; storms that ground drones when rip currents peak
     case: null
-    sources: []
+    sources:
+      - s-f08-ny-gov-drones
+      - s-f08-amny-drones
     type_ids:
       - t-lifesaving-and-shark-spotting-drones
     all_types: false
@@ -366,7 +422,8 @@ risks:
     most_vulnerable: []
     worse_over_time: Central coordination over dedicated 5G; remote updates
     case: null
-    sources: []
+    sources:
+      - s-f08-securityweek-jekyll
     type_ids: []
     all_types: true
 regulations:
@@ -378,7 +435,9 @@ regulations:
       status: pending
       covers: Who may fly, where, how high, beyond line of sight
       falls_short: Cities can regulate only takeoff and landing on public land, not flight paths or noise
-      sources: []
+      sources:
+        - s-f08-ecfr-107
+        - s-f08-uavcoach-108
     - id: g-nps-policy-memorandum-14-05-2014
       name: NPS Policy Memorandum 14-05 (2014)
       level: federal
@@ -386,7 +445,10 @@ regulations:
       status: in_force
       covers: Bans launching, landing or operating drones in national parks; violations are a misdemeanor, up to 6 months in jail and a $5,000 fine
       falls_short: Prompted by noise complaints and wildlife harassment. Doesn't reach city parks; agency drones still allowed with approval
-      sources: []
+      sources:
+        - s-f08-nps-pm-14-05
+        - s-f08-nps-drone-faq
+        - s-f08-nps-drone-incidents
     - id: g-city-park-rules-and-takeoff-landing-perm
       name: City park rules & takeoff/landing permits (e.g., NYC Rules Title 38, Ch. 24, July 2023)
       level: city
@@ -394,7 +456,8 @@ regulations:
       status: in_force
       covers: NYC requires a permit, insurance and FAA documents for most drone takeoffs; crashes must be reported to NYPD
       falls_short: Written for the public's drones; ground robots and city-owned fleets mostly unaddressed
-      sources: []
+      sources:
+        - s-f08-nypd-drone-rules
     - id: g-surveillance-technology-ordinances-e-g-b
       name: Surveillance-technology ordinances (e.g., Berkeley Municipal Code §2.99)
       level: city
@@ -402,7 +465,8 @@ regulations:
       status: in_force
       covers: Council approval, community input and civilian oversight before police acquire drones or similar tech
       falls_short: Often limited to police; a parks department's camera-equipped mower or patrol robot can fall outside
-      sources: []
+      sources:
+        - s-f08-berkeley-dfr
     - id: g-fourth-amendment-and-state-constitutiona
       name: Fourth Amendment & state constitutional privacy (e.g., Calif. Art. I §1)
       level: federal
@@ -418,7 +482,8 @@ regulations:
       status: in_force
       covers: Accessible public programs and facilities, including park paths
       falls_short: No standard for robots blocking accessible routes or for accessible robot interfaces (buttons, voice-only prompts)
-      sources: []
+      sources:
+        - s-f08-ada-title-ii
     - id: g-wildlife-law-esa-migratory-bird-treaty-a
       name: Wildlife law (ESA, Migratory Bird Treaty Act, state wildlife codes)
       level: federal
@@ -426,7 +491,8 @@ regulations:
       status: in_force
       covers: Harming protected species
       falls_short: Applies after harm; no pre-deployment wildlife safety test (the Oxford hedgehog test is voluntary)
-      sources: []
+      sources:
+        - s-f08-oxford-hedgehog
     - id: g-local-noise-ordinances
       name: Local noise ordinances
       level: city
@@ -450,7 +516,8 @@ regulations:
       status: in_force
       covers: Bidding, leases, service agreements
       falls_short: The key lever, but contracts rarely include labor provisions, evaluation standards or data terms. NYC kept paying for its K5 while it sat unused
-      sources: []
+      sources:
+        - s-f08-thestar-nyc
     - id: g-public-sector-labor-law-civil-service-un
       name: Public-sector labor law, civil service, union contracts
       level: city
@@ -458,7 +525,9 @@ regulations:
       status: in_force
       covers: Contracting-out limits, job classifications
       falls_short: '"Robot-as-a-service" leases may count as contracting out; few contracts define it'
-      sources: []
+      sources:
+        - s-f08-fisherphillips-transit
+        - s-f08-jacksonlewis-bargain
     - id: g-tort-law-and-sovereign-immunity
       name: Tort law & sovereign immunity
       level: state
@@ -466,7 +535,9 @@ regulations:
       status: in_force
       covers: Injury claims against cities and vendors
       falls_short: Municipal immunity caps; unclear who pays when a leased robot injures a visitor
-      sources: []
+      sources:
+        - s-f08-paladyn-liability
+        - s-f08-rachum-twaig
     - id: g-gr08-eu-machinery
       name: EU Machinery Regulation 2023/1230
       level: international
@@ -521,7 +592,9 @@ pins:
     response_type: Adopted
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f08-pigeon605
+      - s-f08-local12-sf
   - id: p-milwaukee-county-wi
     place: Milwaukee County, WI
     lat: 43.04
@@ -530,7 +603,8 @@ pins:
     response_type: Adopted
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f08-tmj4-milwaukee
   - id: p-mobile-al
     place: Mobile, AL
     lat: 30.69
@@ -539,7 +613,8 @@ pins:
     response_type: Mower pilots
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f08-fox10-mobile
   - id: p-calgary-ab
     place: Calgary, AB
     lat: 51.05
@@ -548,7 +623,8 @@ pins:
     response_type: Mower pilots
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f08-ctv-calgary
   - id: p-edmonton-ab
     place: Edmonton, AB
     lat: 53.55
@@ -557,7 +633,9 @@ pins:
     response_type: Mower pilots
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f08-cbc-edmonton
+      - s-f08-turfrec-edmonton
   - id: p-dallas-tx
     place: Dallas, TX
     lat: 32.78
@@ -566,7 +644,10 @@ pins:
     response_type: Mower pilots
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f08-dallas-bulletin
+      - s-f08-dmn-dallas
+      - s-f08-fox4-dallas
   - id: p-singapore
     place: Singapore
     lat: 1.35
@@ -575,7 +656,10 @@ pins:
     response_type: Adopted + trials
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f08-govtech-nparks
+      - s-f08-govtech-spot
+      - s-f08-htx-xavier
   - id: p-denver-co
     place: Denver, CO
     lat: 39.74
@@ -584,7 +668,8 @@ pins:
     response_type: Research partner
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f08-cudenver-drones
   - id: p-new-york-city-ny
     place: New York City, NY
     lat: 40.71
@@ -593,7 +678,10 @@ pins:
     response_type: Expanded
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f08-amny-drones
+      - s-f08-ny-gov-drones
+      - s-f08-police1-shorebirds
   - id: p-atlantic-city-nj
     place: Atlantic City, NJ
     lat: 39.36
@@ -602,7 +690,8 @@ pins:
     response_type: Adopted
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f08-acnj-drones
   - id: p-ocean-county-nj
     place: Ocean County, NJ
     lat: 39.95
@@ -611,7 +700,8 @@ pins:
     response_type: Adopted
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f08-news12-sheriff
   - id: p-belle-isle-detroit-mi
     place: Belle Isle, Detroit, MI
     lat: 42.3405
@@ -620,7 +710,8 @@ pins:
     response_type: Pilot → recurring
     tags: []
     approx: false
-    sources: []
+    sources:
+      - s-f08-detroit-bebot
   - id: p-huntington-park-ca
     place: Huntington Park, CA
     lat: 33.98
@@ -629,7 +720,9 @@ pins:
     response_type: Kept
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f08-nbc-hp
+      - s-f08-bw-hp-renew
   - id: p-times-square-new-york-ny
     place: Times Square, New York, NY
     lat: 40.7577
@@ -638,7 +731,10 @@ pins:
     response_type: Ended
     tags: []
     approx: false
-    sources: []
+    sources:
+      - s-f08-engadget-nyc-k5
+      - s-f08-thestar-nyc
+      - s-f08-techxplore-nyc
   - id: p-shenzhen-china
     place: Shenzhen, China
     lat: 22.54
@@ -647,7 +743,9 @@ pins:
     response_type: Scaling
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f08-sz-volunteer
+      - s-f08-eweek-sz-volunteers
   - id: p-beijing-china
     place: Beijing, China
     lat: 39.9
@@ -656,7 +754,8 @@ pins:
     response_type: Scaling
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f08-beijing-72
   - id: p-berkeley-ca
     place: Berkeley, CA
     lat: 37.87
@@ -665,7 +764,8 @@ pins:
     response_type: Debating DFR
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f08-berkeley-dfr
   - id: p-oceanside-ca
     place: Oceanside, CA
     lat: 33.2
@@ -674,7 +774,8 @@ pins:
     response_type: Debating DFR
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f08-kpbs-oceanside
   - id: p-tucson-az
     place: Tucson, AZ
     lat: 32.22
@@ -683,7 +784,8 @@ pins:
     response_type: Debating DFR
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f08-kold-tucson
   - id: p-g08-singapore-spot-park
     place: Bishan-Ang Mo Kio Park, Singapore
     lat: 1.3627
@@ -697,43 +799,69 @@ pins:
 places:
   - place: Sioux Falls, SD
     note: Adopted — Turf Tank line-painting robot for two seasons; ~8 robotic mowers since 2025
-    sources: []
+    sources:
+      - s-f08-pigeon605
+      - s-f08-local12-sf
   - place: Milwaukee County, WI
     note: Adopted — Kress robotic mowers on county golf courses; crews call them a tool, not a threat
-    sources: []
+    sources:
+      - s-f08-tmj4-milwaukee
   - place: Mobile, AL; Calgary, AB; Edmonton, AB; Dallas, TX
     note: Mower pilots — Mobile bought two for $85,247; Calgary ran a 30-day single-site trial
-    sources: []
+    sources:
+      - s-f08-fox10-mobile
+      - s-f08-ctv-calgary
+      - s-f08-cbc-edmonton
+      - s-f08-dallas-bulletin
   - place: Singapore (NParks, HTX)
     note: Adopted + trials — Tree-inspection drones since 2017; Spot distancing trial (2020); Xavier patrol robots with officers (2021)
-    sources: []
+    sources:
+      - s-f08-govtech-nparks
+      - s-f08-govtech-spot
+      - s-f08-htx-xavier
   - place: Denver, CO
     note: Research partner — Denver Parks worked with CU Denver and USGS (2018–2021) to test drones for species inventory and tree health
-    sources: []
+    sources:
+      - s-f08-cudenver-drones
   - place: New York City; NY State parks
     note: Expanded — 40+ flotation-dropping drones at city beaches; state beaches up to 46 drones in 2026
-    sources: []
+    sources:
+      - s-f08-amny-drones
+      - s-f08-ny-gov-drones
   - place: Atlantic City & Ocean County, NJ
     note: Adopted — Beach patrol drones drop flotation and spot rip currents
-    sources: []
+    sources:
+      - s-f08-acnj-drones
+      - s-f08-news12-sheriff
   - place: Detroit, MI (Belle Isle)
     note: Pilot → recurring — BeBot sand-cleaning robot in its third summer (2026)
-    sources: []
+    sources:
+      - s-f08-detroit-bebot
   - place: Huntington Park, CA
     note: Kept — K5 patrol robot renewed for a 6th year despite the 2019 emergency-button failure
-    sources: []
+    sources:
+      - s-f08-nbc-hp
+      - s-f08-bw-hp-renew
   - place: New York City (Times Square subway)
     note: Ended — K5 pilot ended after ~4 months (Jan 2024)
-    sources: []
+    sources:
+      - s-f08-engadget-nyc-k5
+      - s-f08-thestar-nyc
   - place: Shenzhen & Beijing, China
     note: Scaling — Robot volunteer station at Qianhai Stone Park; 72 robots across Beijing municipal parks
-    sources: []
+    sources:
+      - s-f08-sz-volunteer
+      - s-f08-beijing-72
   - place: US national parks
     note: Ban — Public drone ban since 2014
-    sources: []
+    sources:
+      - s-f08-nps-pm-14-05
   - place: Berkeley, Oceanside (CA); Tucson (AZ)
     note: Debating DFR — Police drone programs face privacy review before expansion
-    sources: []
+    sources:
+      - s-f08-berkeley-dfr
+      - s-f08-kpbs-oceanside
+      - s-f08-kold-tucson
 scenarios: []
 war_games: []
 recommendation_candidate: null
@@ -751,62 +879,302 @@ sources:
     publisher: EUR-Lex
     title: Commission Implementing Regulation (EU) 2021/664
     url: https://eur-lex.europa.eu/eli/reg/2021/664/oj/eng
+  - id: s-f08-pigeon605
+    publisher: "Pigeon605"
+    title: "From mowers to line painters: robotic technology goes to work in city parks"
+    url: https://pigeon605.com/from-mowers-to-line-painters-robotic-technology-goes-to-work-in-city-parks/
+  - id: s-f08-turftank-chatt
+    publisher: "Turf Tank"
+    title: "Chattanooga Parks and Outdoors"
+    url: https://turftank.com/us/customers-testimonials-reviews/chattanooga-parks-and-outdoors/
+  - id: s-f08-local12-sf
+    publisher: "Local 12 (KELO)"
+    title: "Sioux Falls robot lawn mowers"
+    url: https://local12.com/news/nation-world/sioux-falls-robot-lawn-mowers-automation-parks-landscaping-mortimer-rob-city-property-management-grass-maintenance-technology-cincinnati-workers-levitt-falls-apartments-equipment-growth-south-dakota-mowing-machines-parks-recreation-fields-future
+  - id: s-f08-fox10-mobile
+    publisher: "Fox10"
+    title: "Mobile looks to driverless lawnmowers to improve productivity"
+    url: https://www.fox10tv.com/2025/05/23/mobile-looks-driverless-lawnmowers-improve-productivity/?outputType=amp
+    published: "2025-05-23"
+  - id: s-f08-ctv-calgary
+    publisher: "CTV News Calgary"
+    title: "Robot lawn mower being tested out by City of Calgary"
+    url: https://ctvnews.ca/calgary/article/robot-lawn-mower-being-tested-out-by-city-of-calgary
+  - id: s-f08-cbc-edmonton
+    publisher: "CBC News"
+    title: "Edmonton mowing and snow-clearing robots"
+    url: https://www.cbc.ca/news/canada/edmonton/mowing-snowing-robots-1.5200617
+    published: "2019"
+  - id: s-f08-dallas-bulletin
+    publisher: "City of Dallas"
+    title: "Dallas Park and Recreation launches robotic mowers at Kiest Park"
+    url: https://content.govdelivery.com/accounts/TXDALLAS/bulletins/3bf6882
+    published: "2024-11"
+  - id: s-f08-tmj4-milwaukee
+    publisher: "TMJ4"
+    title: "Robot mowers roll out on Milwaukee golf courses; staff see them as a tool, not a threat"
+    url: https://www.tmj4.com/news/local-news/in-your-community/milwaukee-county/robot-mowers-roll-out-on-milwaukee-golf-courses-staff-see-them-as-a-tool-not-a-threat
+  - id: s-f08-govtech-nparks
+    publisher: "GovTech Singapore"
+    title: "How tech is changing the way Singapore manages parks and gardens"
+    url: https://www.tech.gov.sg/media/technews/how-tech-is-changing-the-way-singapore-manages-parks-and-gardens
+  - id: s-f08-cudenver-drones
+    publisher: "CU Denver"
+    title: "Drones for urban forest management"
+    url: https://architectureandplanning.ucdenver.edu/docs/librariesprovider18/murp-files/austin-troy-drones-urban-forest-management.pdf
+  - id: s-f08-beijing-72
+    publisher: "Beijing Municipal Government"
+    title: "72 robots and smart devices in municipal parks"
+    url: https://english.beijing.gov.cn/beijinginfo/sci/event/202607/t20260728_4793526.html
+    published: "2026-07-28"
+  - id: s-f08-nbc-hp
+    publisher: "NBC News"
+    title: "RoboCop park fight: how expectations about robots are clashing with reality"
+    url: https://www.nbcnews.com/tech/tech-news/robocop-park-fight-how-expectations-about-robots-are-clashing-reality-n1059671
+    published: "2019-10"
+  - id: s-f08-bw-hp-renew
+    publisher: "Business Wire"
+    title: "Huntington Park Police renews Knightscope contract for 6th year"
+    url: https://businesswire.com/news/home/20240801949658/en/5691030/Huntington-Park-Police-Renews-Knightscope-Contract-for-6th-Year
+    published: "2024-08-01"
+  - id: s-f08-engadget-nyc-k5
+    publisher: "Engadget"
+    title: "NYC ends trial run of Times Square subway's security robot"
+    url: https://www.engadget.com/nyc-ends-trial-run-of-times-square-subways-security-robot-105528275.html
+    published: "2024-02"
+  - id: s-f08-htx-xavier
+    publisher: "HTX"
+    title: "HTX ground robot on trial at Toa Payoh Central"
+    url: https://www.htx.gov.sg/news/media-release-htx-ground-robot-on-trial-at-toa-payoh-central-to-support-public-officers-in-enhancing-public-health-and-safety
+    published: "2021-09"
+  - id: s-f08-govtech-spot
+    publisher: "GovTech Singapore"
+    title: "Spot robot trial for safe distancing operations"
+    url: https://www.tech.gov.sg/media/spot-robot-trial-for-safe-distancing-operations/
+    published: "2020-05"
+  - id: s-f08-sz-volunteer
+    publisher: "Shenzhen Government Online"
+    title: "Robot volunteer station at Qianhai Stone Park"
+    url: https://www.sz.gov.cn/en_szgov/news/latest/content/post_12699642.html
+  - id: s-f08-eweek-sz-volunteers
+    publisher: "eWeek"
+    title: "Robot volunteers in a Shenzhen park"
+    url: https://www.eweek.com/news/robot-volunteers-shenzhen-park-ai-public-services/
+  - id: s-f08-agibot-chimelong
+    publisher: "AGIBOT"
+    title: "AGIBOT deployment at Chimelong"
+    url: https://agibot.com/news/newsroom/post-123
+  - id: s-f08-southtahoe-bebot
+    publisher: "South Tahoe Now"
+    title: "Beach-cleaning robot BeBot has successful inaugural summer at Lake Tahoe"
+    url: https://southtahoenow.com/10/19/2022/beach-cleaning-robot-bebot-has-successful-inaugural-summer-lake-tahoe
+    published: "2022-10-19"
+  - id: s-f08-detroit-bebot
+    publisher: "City of Detroit"
+    title: "BeBot returns to the shores of Belle Isle for a third year"
+    url: https://detroitmi.gov/news/bebot-returns-shores-belle-isle-third-year-help-fight-plastic-pollution
+    published: "2026"
+  - id: s-f08-tahoe-6315
+    publisher: "League to Save Lake Tahoe"
+    title: "Beach-cleaning robot purges litter"
+    url: https://www.keeptahoeblue.org/news/beach-cleaning-robot-purges-litter/
+  - id: s-f08-krdo-clearbot
+    publisher: "CNN (via KRDO)"
+    title: "Clearbot autonomous trash-collecting boats"
+    url: https://krdo.com/?p=1361690
+  - id: s-f08-amny-drones
+    publisher: "amNY"
+    title: "Flotation device-dropping drones at NYC beaches"
+    url: https://www.amny.com/news/flotation-device-dropping-drones-summer-beach
+  - id: s-f08-ny-gov-drones
+    publisher: "Office of the Governor of New York"
+    title: "Governor Hochul updates New Yorkers on the state's measures to monitor sharks along Long Island beaches"
+    url: https://www.governor.ny.gov/news/governor-hochul-updates-new-yorkers-states-measures-monitor-sharks-along-long-island-beaches
+    published: "2026-05-21"
+  - id: s-f08-acnj-drones
+    publisher: "City of Atlantic City"
+    title: "Public safety officials using drones to protect Atlantic City swimmers and beachgoers"
+    url: https://www.acnj.gov/News/View/1667/public-safety-officials-using-drones-to-protect-atlantic-city-swimmers-and-beachgoers
+  - id: s-f08-news12-sheriff
+    publisher: "News12 New Jersey"
+    title: "Sheriff's drone drops lifesaving flotation device to swimmer caught in rip current"
+    url: https://newjersey.news12.com/sheriffs-drone-drops-lifesaving-flotation-device-to-swimmer-caught-in-surf-city-rip-current
+    published: "2026-07"
+  - id: s-f08-slsnsw-rescue
+    publisher: "Surf Life Saving NSW"
+    title: "World-first drone rescue"
+    url: https://www.surflifesaving.com.au/news/slsnsw-uav-world-first-rescue/
+    published: "2018-01"
+  - id: s-f08-nps-prohibition
+    publisher: "National Park Service"
+    title: "Prohibition of unmanned aircraft in national parks"
+    url: https://home.nps.gov/gaar/learn/news/prohibition-of-unmanned-aircraft-in-national-parks.htm
+    published: "2014"
+  - id: s-f08-investigatetv-dfr
+    publisher: "InvestigateTV (via Cleveland 19)"
+    title: "Police drone programs expand as a first-responder tool, raising privacy concerns"
+    url: https://www.cleveland19.com/2026/02/06/police-drone-programs-expand-first-responder-tool-raising-privacy-concerns-some/
+    published: "2026-02-06"
+  - id: s-f08-kpbs-oceanside
+    publisher: "KPBS"
+    title: "Oceanside looks to expand drone-as-first-responder program despite privacy concerns"
+    url: https://www.kpbs.org/news/public-safety/2026/09/01/oceanside-looks-to-expand-drone-as-first-responder-program-despite-privacy-concerns
+    published: "2026-09-01"
+  - id: s-f08-metaurban-project
+    publisher: "MetaUrban (UCLA)"
+    title: "MetaUrban project page"
+    url: https://metadriverse.github.io/metaurban/
+  - id: s-f08-metaurban-paper
+    publisher: "arXiv"
+    title: "MetaUrban: An Embodied AI Simulation Platform for Urban Micromobility"
+    url: https://arxiv.org/html/2407.08725v2
+  - id: s-f08-harvard-datasmart
+    publisher: "Harvard Data-Smart City Solutions"
+    title: "Shaping the future of digital parks"
+    url: https://datasmart.hks.harvard.edu/shaping-future-digital-parks
+  - id: s-f08-cpa-session
+    publisher: "City Parks Alliance"
+    title: "AI for Parks & People session"
+    url: https://cityparksalliance.org/greater-greener/session/ai-for-parks-people-leveraging-ai-for-operational-excellence-and-community-impact/
+  - id: s-f08-mothership-spot
+    publisher: "Mothership"
+    title: "Spot at Bishan-Ang Mo Kio Park"
+    url: https://mothership.sg/2020/05/spot-bishan-ang-mo-kio
+    published: "2020-05"
+  - id: s-f08-oecd-tianjin
+    publisher: "OECD AI Incidents Monitor"
+    title: "Humanoid robot lunges at crowd at Tianjin festival"
+    url: https://oecd.ai/en/incidents/2025-02-27-f87f
+    published: "2025-02-27"
+  - id: s-f08-eweek-shaanxi
+    publisher: "eWeek"
+    title: "Humanoid robot strikes child during dance"
+    url: https://www.eweek.com/news/humanoid-robot-strikes-child-dance-safety-concerns/
+    published: "2026-03"
+  - id: s-f08-rasmussen-2021
+    publisher: "Animals (MDPI)"
+    title: "Rasmussen et al., robotic lawn mowers and hedgehogs"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8143328
+    published: "2021"
+  - id: s-f08-oxford-hedgehog
+    publisher: "University of Oxford"
+    title: "Researchers develop hedgehog safety test for robotic lawnmowers"
+    url: https://www.ox.ac.uk/news/2024-01-16-researchers-develop-hedgehog-safety-test-robotic-lawnmowers
+    published: "2024-01-16"
+  - id: s-f08-izw-hedgehog
+    publisher: "IZW (via idw)"
+    title: "Hedgehog injuries from robotic mowers"
+    url: https://idw-online.de/en/news827364
+  - id: s-f08-pittnews-starship
+    publisher: "The Pitt News"
+    title: "Pitt pauses testing of Starship robots due to safety concerns"
+    url: https://pittnews.com/article/151679/news/pitt-pauses-testing-of-starship-robots-due-to-safety-concerns/amp
+    published: "2019-10"
+  - id: s-f08-wsoc-fountain
+    publisher: "WSOC-TV"
+    title: "Security robot drowns itself in fountain"
+    url: https://www.wsoctv.com/news/water-cooler/security-robot-drowns-self-in-fountain-internet-goes-nuts/564163910
+    published: "2017-07"
+  - id: s-f08-404-roboguard
+    publisher: "404 Media"
+    title: "The roboguard revolution is short-circuiting"
+    url: https://404media.co/the-roboguard-revolution-is-short-circuiting
+  - id: s-f08-securityweek-jekyll
+    publisher: "SecurityWeek"
+    title: "JekyllBot:5 vulnerabilities allow remote hacking of hospital robots"
+    url: https://www.securityweek.com/jekyllbot5-vulnerabilities-allow-remote-hacking-hospital-robots
+    published: "2022-04"
+  - id: s-f08-ecfr-107
+    publisher: "eCFR"
+    title: "14 CFR Part 107: Small unmanned aircraft systems"
+    url: https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107
+  - id: s-f08-uavcoach-108
+    publisher: "UAV Coach"
+    title: "FAA UTM flights and Part 108 update"
+    url: https://uavcoach.com/faa-utm-flights-part-108-update/
+    published: "2026-11"
+  - id: s-f08-nps-pm-14-05
+    publisher: "National Park Service"
+    title: "Policy Memorandum 14-05: Unmanned aircraft"
+    url: https://home.nps.gov/subjects/policy/upload/PM_14-05.pdf
+    published: "2014-06-19"
+  - id: s-f08-nps-drone-faq
+    publisher: "National Park Service"
+    title: "Unmanned aircraft in the national parks"
+    url: https://www.nps.gov/pisc/learn/management/unmanned-aircraft-in-the-national-parks.htm
+  - id: s-f08-nps-drone-incidents
+    publisher: "National Park Service"
+    title: "Unmanned aircraft in the national parks"
+    url: https://www.nps.gov/articles/unmanned-aircraft-in-the-national-parks.htm
+  - id: s-f08-nypd-drone-rules
+    publisher: "NYPD"
+    title: "New rules concerning unmanned aircraft"
+    url: https://www.nyc.gov/site/nypd/news/p00087/nypd-new-rules-concerning-unmanned-aircraft
+    published: "2023"
+  - id: s-f08-berkeley-dfr
+    publisher: "City of Berkeley"
+    title: "Drone as first responder policy review"
+    url: https://berkeleyca.gov/sites/default/files/legislative-body-meeting-attachments/CLJC_DFR_PAB_Presentation%20%282%29.pdf
+  - id: s-f08-ada-title-ii
+    publisher: "ADA.gov"
+    title: "Title II of the ADA"
+    url: https://www.ada.gov/topics/title-ii/
+  - id: s-f08-thestar-nyc
+    publisher: "The Star"
+    title: "Robot pulled from Times Square subway patrol may be in line for new assignment"
+    url: https://www.thestar.com.my/tech/tech-news/2024/09/07/robot-pulled-from-times-square-subway-patrol-may-be-in-line-for-new-assignment
+    published: "2024-09-07"
+  - id: s-f08-fisherphillips-transit
+    publisher: "Fisher Phillips"
+    title: "A transit employer's duty to bargain over autonomous vehicles"
+    url: https://www.fisherphillips.com/autonomous-vehicles-blog/a-transit-employers-duty-to-bargain-over
+  - id: s-f08-jacksonlewis-bargain
+    publisher: "Jackson Lewis"
+    title: "Is that robot in the bargaining unit?"
+    url: https://www.jacksonlewis.com/insights/robot-bargaining-unit
+  - id: s-f08-paladyn-liability
+    publisher: "Paladyn"
+    title: "Liability for autonomous robots"
+    url: https://doaj.org/article/61309cfeba544dee9afb4e37216729ff
+    published: "2018"
+  - id: s-f08-rachum-twaig
+    publisher: "University of Illinois Law Review"
+    title: "Rachum-Twaig, Whose robot is it anyway?"
+    url: https://illinoislawrev.web.illinois.edu/wp-content/uploads/2020/08/Rachum-Twaig.pdf
+    published: "2020"
+  - id: s-f08-turfrec-edmonton
+    publisher: "Turf & Rec"
+    title: "Edmonton puts robotic mower to work in pilot project"
+    url: https://www.turfandrec.com/edmonton-puts-robotic-mower-to-work-in-pilot-project-5186/
+    published: "2018"
+  - id: s-f08-dmn-dallas
+    publisher: "Dallas Morning News"
+    title: "Dallas to cut greenhouse gas emissions with new battery-powered and automated equipment"
+    url: https://dallasnews.com/news/2024/11/05/dallas-to-cut-greenhouse-gas-emissions-with-new-battery-powered-and-automated-equipment
+    published: "2024-11-05"
+  - id: s-f08-fox4-dallas
+    publisher: "FOX 4"
+    title: "City of Dallas unveils robotic lawnmowers"
+    url: https://www.fox4news.com/news/city-dallas-unveils-robotic-lawnmowers-will-replace-gas-powered-lawn-equipment
+    published: "2024-11"
+  - id: s-f08-police1-shorebirds
+    publisher: "Police1"
+    title: "NYPD drones monitoring beaches for sharks"
+    url: https://www.police1.com/nypd-drones-monitoring-beaches-for-sharks
+  - id: s-f08-techxplore-nyc
+    publisher: "TechXplore"
+    title: "New York bins subway surveillance robot"
+    url: https://techxplore.com/news/2024-02-york-bins-subway-surveillance-robot.pdf
+    published: "2024-02"
+  - id: s-f08-kold-tucson
+    publisher: "KOLD"
+    title: "Drones as first responders coming to Tucson and Oro Valley"
+    url: https://www.kold.com/2026/06/24/drones-first-responders-coming-tucson-oro-valley/
+    published: "2026-06-24"
 todos:
   - Place "US national parks" has no map location.
-  - 'Needs source: type "Line-painting robots"'
-  - 'Needs source: type "Autonomous mowers"'
-  - 'Needs source: type "Robotic rough mowers"'
-  - 'Needs source: type "Tree-inspection & forestry drones"'
-  - 'Needs source: type "Cleaning & sweeping robots"'
-  - 'Needs source: type "Security / patrol robots"'
-  - 'Needs source: type "Visitor-service & entertainment humanoids"'
-  - 'Needs source: type "Sand-sifting robots"'
-  - 'Needs source: type "Waterway cleaning boats"'
-  - 'Needs source: type "Lifesaving & shark-spotting drones"'
-  - 'Needs source: type "Monitoring & enforcement drones"'
-  - 'Needs source: type "Mobility robots & micromobility"'
-  - 'Needs source: type "Sensor-driven operations"'
-  - 'Needs source: risk "False sense of safety: patrol robots that look like police b"'
-  - 'Needs source: risk "Surveillance & chilling of public life: cameras and analytic"'
-  - 'Needs source: risk "Physical contact with crowds: humanoids and robots in open w"'
-  - 'Needs source: risk "Wildlife harm: mowers and drones in habitats"'
-  - 'Needs source: risk "Path conflicts & accessibility: robots on narrow trails and "'
   - 'Needs source: risk "Unequal deployment: robots land in flagship parks first"'
-  - 'Needs source: risk "Terrain & water failures: robots defeated by steps, fountain"'
-  - 'Needs source: risk "Humanoid staff at mass events: a city staffs a major festiva"'
-  - 'Needs source: risk "Park surveillance network: DFR drones, patrol robots and fix"'
-  - 'Needs source: risk "Citywide autonomous night maintenance: all parks switch to o"'
-  - 'Needs source: risk "Drones replace some lifeguard towers: a city cuts staffed st"'
   - 'Needs source: risk "Robotic wayfinding for blind visitors: guide robots lead bli"'
-  - 'Needs source: risk "One network runs every park robot: mowers, patrol robots and"'
-  - 'Needs source: rule "FAA airspace rules (Part 107 now; Part 108 BVLOS pending)"'
-  - 'Needs source: rule "NPS Policy Memorandum 14-05 (2014)"'
-  - 'Needs source: rule "City park rules & takeoff/landing permits (e.g., NYC Rules T"'
-  - 'Needs source: rule "Surveillance-technology ordinances (e.g., Berkeley Municipal"'
   - 'Needs source: rule "Fourth Amendment & state constitutional privacy (e.g., Calif"'
-  - 'Needs source: rule "ADA Title II"'
-  - 'Needs source: rule "Wildlife law (ESA, Migratory Bird Treaty Act, state wildlife"'
   - 'Needs source: rule "Local noise ordinances"'
   - 'Needs source: rule "Product safety standards for mowers and machinery (CPSC, UL/"'
-  - 'Needs source: rule "Public procurement law & contracts"'
-  - 'Needs source: rule "Public-sector labor law, civil service, union contracts"'
-  - 'Needs source: rule "Tort law & sovereign immunity"'
-  - 'Needs source: pin "Sioux Falls, SD"'
-  - 'Needs source: pin "Milwaukee County, WI"'
-  - 'Needs source: pin "Mobile, AL"'
-  - 'Needs source: pin "Calgary, AB"'
-  - 'Needs source: pin "Edmonton, AB"'
-  - 'Needs source: pin "Dallas, TX"'
-  - 'Needs source: pin "Singapore"'
-  - 'Needs source: pin "Denver, CO"'
-  - 'Needs source: pin "New York City, NY"'
-  - 'Needs source: pin "Atlantic City, NJ"'
-  - 'Needs source: pin "Ocean County, NJ"'
-  - 'Needs source: pin "Belle Isle, Detroit, MI"'
-  - 'Needs source: pin "Huntington Park, CA"'
-  - 'Needs source: pin "Times Square, New York, NY"'
-  - 'Needs source: pin "Shenzhen, China"'
-  - 'Needs source: pin "Beijing, China"'
-  - 'Needs source: pin "Berkeley, CA"'
-  - 'Needs source: pin "Oceanside, CA"'
-  - 'Needs source: pin "Tucson, AZ"'
