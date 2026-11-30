@@ -219,11 +219,11 @@ const asOf = fmtDate(toolkit.as_of);
 <style>
   .h2 { font-size: var(--fs-xl); margin: 0 0 var(--sp-4); }
   .model { margin-bottom: var(--sp-8); }
-  .model-grid { display: grid; grid-template-columns: minmax(20rem, 30rem) minmax(0, 1fr); gap: var(--sp-6); align-items: center; }
+  .model-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-7); align-items: center; }
   @media (max-width: 860px) { .model-grid { grid-template-columns: 1fr; } }
 
   /* The cycle: a ring with four step nodes and clockwise arrows. */
-  .cycle { position: relative; aspect-ratio: 1; width: 100%; max-width: 30rem; margin: 0 auto; }
+  .cycle { position: relative; aspect-ratio: 1; width: 100%; max-width: 40rem; margin: 0 auto; }
   .cycle svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--c-spirit); }
   .ring { fill: none; stroke: #e3ecf8; stroke-width: 6; }
   .arc { fill: none; stroke: currentColor; stroke-width: 1.4; }
@@ -237,6 +237,13 @@ const asOf = fmtDate(toolkit.as_of);
     .cycle { aspect-ratio: auto; display: grid; gap: var(--sp-2); }
     .cycle svg, .hub { display: none; }
     .node { position: static; transform: none; width: 100%; grid-template-columns: auto 1fr; justify-items: start; align-items: center; text-align: left; }
+  }
+  .step-panels { width: 100%; max-width: 40rem; justify-self: center; }
+  @media (min-width: 1100px) {
+    .node { width: 10rem; padding: var(--sp-3); font-size: var(--fs-md); }
+    .step-panel { font-size: var(--fs-lg); }
+    .step-panels .step-panel h3 { font-size: var(--fs-2xl); }
+    .step-panels .step-panel ul { gap: var(--sp-3); }
   }
   .step-panel h3 { font-size: var(--fs-xl); margin: 0 0 var(--sp-3); }
   .eyebrow-num { margin: 0 0 var(--sp-1); font-size: var(--fs-sm); color: var(--c-muted); font-weight: 600; }
