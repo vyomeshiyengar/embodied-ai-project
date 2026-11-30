@@ -17,6 +17,16 @@ class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
 export default function WorldIsland({ dept, initial }: { dept: WorldDept; initial?: string }) {
   const [sel, setSel] = useState<string | undefined>(initial);
   const [resetKey, setResetKey] = useState(0);
+  const [paused, setPaused] = useState(true);
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setPaused(document.documentElement.dataset.motion === 'reduce' ||
+      (document.documentElement.dataset.motion !== 'full' && preference.matches));
+    sync();
+    window.addEventListener('eacp-motion-change', sync);
+    preference.addEventListener('change', sync);
+    return () => { window.removeEventListener('eacp-motion-change', sync); preference.removeEventListener('change', sync); };
+  }, []);
   useEffect(() => {
     const on = (e: Event) => setSel((e as CustomEvent<string | null>).detail ?? undefined);
     window.addEventListener('eacp-world-select', on);
@@ -29,13 +39,14 @@ export default function WorldIsland({ dept, initial }: { dept: WorldDept; initia
     window.dispatchEvent(new CustomEvent('eacp-world-picked', { detail: id ?? null }));
   };
   return (
-    <div className="world-wrap" data-world data-layout={dept.types.layout} data-selected={sel ?? ''}>
+    <div className="world-wrap" data-world data-layout={dept.types.layout} data-paused={paused} data-selected={sel ?? ''}>
       <Boundary>
         <Suspense fallback={<p className="world-hint static">Loading the 3D world</p>}>
-          <CityWorld dept={dept} selectedId={sel} onSelect={choose} resetKey={resetKey} />
+          <CityWorld dept={dept} selectedId={sel} onSelect={choose} resetKey={resetKey} paused={paused} />
         </Suspense>
       </Boundary>
       <button type="button" className="world-reset" onClick={() => { choose(undefined); setResetKey((k) => k + 1); }}>Reset view</button>
+      <button type="button" className="world-pause" aria-pressed={paused} onClick={() => setPaused((value) => !value)}>{paused ? 'Play animation' : 'Pause animation'}</button>
       <p className="world-hint" aria-hidden="true">Drag to orbit, scroll to zoom</p>
     </div>
   );

@@ -197,11 +197,13 @@ export default function CityWorld({
   selectedId,
   onSelect,
   resetKey,
+  paused,
 }: {
   dept: Department;
   selectedId?: string;
   onSelect: (id: string | undefined) => void;
   resetKey: number;
+  paused: boolean;
 }) {
   const { kind, tiles, placed, extent, ground, hub } = useLayout(dept);
   const landscape = kind === 'landscape';
@@ -225,6 +227,7 @@ export default function CityWorld({
 
   return (
     <Canvas
+      frameloop={paused ? 'demand' : 'always'}
       shadows
       dpr={[1, 2]}
       camera={{ position: home.pos.toArray() as [number, number, number], fov: 40, near: 0.1, far: 200 }}

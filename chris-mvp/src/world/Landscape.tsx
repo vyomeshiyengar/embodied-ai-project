@@ -8,8 +8,18 @@ import type { Road, Zone, ZoneArea as Area, ZoneSetting } from './schema';
 import { Anim } from './models';
 import { useMounted } from './useMounted';
 
-const GROUND = '#b9d99c';
-const PATH = '#e3d6b8';
+// Read the scene palette once when the island loads; Three.js materials require real colors.
+const palette = (() => {
+  const style = typeof document === 'undefined' ? null : getComputedStyle(document.documentElement);
+  const tone = (name: string, fallback: string) => style?.getPropertyValue(name).trim() || fallback;
+  return {
+    ground: tone('--scene-park-ground', '#b9d99c'), path: tone('--scene-path', '#e3d6b8'),
+    asphalt: tone('--scene-asphalt', '#5d6475'), steel: tone('--scene-steel', '#8a93a6'),
+    window: tone('--scene-window', '#9fc3e6'), forest: tone('--scene-forest', '#5f9e4a'),
+    marking: tone('--scene-marking', '#f5d76e'), painted: tone('--scene-painted-marking', '#f0c24b'),
+    darkMetal: tone('--scene-dark-metal', '#3a4a6b'), light: tone('--scene-light', '#ffffff'),
+  };
+})();
 
 function Mat({ c, rough = 0.9 }: { c: string; rough?: number }) {
   return <meshStandardMaterial color={c} roughness={rough} />;
@@ -31,7 +41,7 @@ function hash(s: string) {
   return h;
 }
 
-function Tree({ p, s = 1, tone = '#5f9e4a' }: { p: [number, number, number]; s?: number; tone?: string }) {
+function Tree({ p, s = 1, tone = palette.forest }: { p: [number, number, number]; s?: number; tone?: string }) {
   return (
     <group position={p} scale={s}>
       <mesh position={[0, 0.3, 0]} castShadow><cylinderGeometry args={[0.07, 0.1, 0.6, 8]} /><Mat c="#7a5a3c" /></mesh>
@@ -91,9 +101,9 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
     case 'street':
       return (
         <group>
-          <Patch a={a} color="#5d6475" y={0.03} />
+          <Patch a={a} color={palette.asphalt} y={0.03} />
           {Array.from({ length: Math.floor(a.w / 1.4) }, (_, i) => (
-            <Line key={i} from={[a.x - a.w / 2 + 0.4 + i * 1.4, a.z]} to={[a.x - a.w / 2 + 1.1 + i * 1.4, a.z]} width={0.1} color="#f5d76e" y={0.045} />
+            <Line key={i} from={[a.x - a.w / 2 + 0.4 + i * 1.4, a.z]} to={[a.x - a.w / 2 + 1.1 + i * 1.4, a.z]} width={0.1} color={palette.marking} y={0.045} />
           ))}
         </group>
       );
@@ -103,7 +113,7 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
           <Patch a={a} color="#dde1e8" y={0.04} />
           <Line from={[a.x - a.w / 2, a.z - a.d / 2]} to={[a.x + a.w / 2, a.z - a.d / 2]} width={0.12} color="#b7bdc9" y={0.05} />
           {Array.from({ length: 6 }, (_, i) => (
-            <Line key={i} from={[a.x - a.w / 2 + 0.15 + i * 0.35, a.z - a.d / 2 - 2.6]} to={[a.x - a.w / 2 + 0.15 + i * 0.35, a.z - a.d / 2 - 0.2]} width={0.18} color="#ffffff" y={0.05} />
+            <Line key={i} from={[a.x - a.w / 2 + 0.15 + i * 0.35, a.z - a.d / 2 - 2.6]} to={[a.x - a.w / 2 + 0.15 + i * 0.35, a.z - a.d / 2 - 0.2]} width={0.18} color={palette.light} y={0.05} />
           ))}
           {[0.15, 0.55, 0.9].map((t) => (
             <group key={t} position={[a.x - a.w / 2 + a.w * t, 0, a.z + a.d / 2 - 0.25]}>
@@ -111,15 +121,15 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
               <mesh position={[0, 1.22, 0]}><sphereGeometry args={[0.11]} /><meshStandardMaterial color="#fff6c8" emissive="#ffe58a" emissiveIntensity={0.4} /></mesh>
             </group>
           ))}
-          <mesh position={[a.x + a.w / 2 - 0.6, 0.06, a.z]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.7, 0.7]} /><Mat c="#f0c24b" /></mesh>
+          <mesh position={[a.x + a.w / 2 - 0.6, 0.06, a.z]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.7, 0.7]} /><Mat c={palette.painted} /></mesh>
         </group>
       );
     case 'bikelane':
       return (
         <group>
           <Patch a={a} color="#5aa267" y={0.045} />
-          <Line from={[a.x - a.w / 2, a.z - a.d / 2 + 0.05]} to={[a.x + a.w / 2, a.z - a.d / 2 + 0.05]} width={0.08} color="#ffffff" y={0.055} />
-          <Line from={[a.x - a.w / 2, a.z + a.d / 2 - 0.05]} to={[a.x + a.w / 2, a.z + a.d / 2 - 0.05]} width={0.08} color="#ffffff" y={0.055} />
+          <Line from={[a.x - a.w / 2, a.z - a.d / 2 + 0.05]} to={[a.x + a.w / 2, a.z - a.d / 2 + 0.05]} width={0.08} color={palette.light} y={0.055} />
+          <Line from={[a.x - a.w / 2, a.z + a.d / 2 - 0.05]} to={[a.x + a.w / 2, a.z + a.d / 2 - 0.05]} width={0.08} color={palette.light} y={0.055} />
         </group>
       );
     case 'warehouse':
@@ -128,7 +138,7 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
           <Patch a={a} color="#c9ccd3" />
           <group position={[a.x, 0, back + 0.2]}>
             <mesh position={[0, 0.9, 0]} castShadow receiveShadow><boxGeometry args={[a.w * 0.85, 1.8, 2]} /><Mat c="#d7dbe3" /></mesh>
-            <mesh position={[0, 1.85, 0]}><boxGeometry args={[a.w * 0.87, 0.12, 2.1]} /><Mat c="#8a93a6" /></mesh>
+            <mesh position={[0, 1.85, 0]}><boxGeometry args={[a.w * 0.87, 0.12, 2.1]} /><Mat c={palette.steel} /></mesh>
             {(() => {
               const doors = Math.max(2, Math.floor(a.w / 2.4));
               return Array.from({ length: doors }, (_, i) => (
@@ -141,7 +151,7 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
               {[0.15, 0.4].map((y) => <mesh key={y} position={[0, y, 0]} castShadow><boxGeometry args={[1, 0.22, 0.8]} /><Mat c="#d9a55b" /></mesh>)}
             </group>
           ))}
-          <Line from={[a.x - a.w / 2 + 0.3, a.z + 0.2]} to={[a.x + a.w / 2 - 0.3, a.z + 0.2]} width={0.08} color="#f0c24b" y={0.03} />
+          <Line from={[a.x - a.w / 2 + 0.3, a.z + 0.2]} to={[a.x + a.w / 2 - 0.3, a.z + 0.2]} width={0.08} color={palette.painted} y={0.03} />
         </group>
       );
     case 'industrial':
@@ -160,10 +170,10 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
         <group>
           <Patch a={a} color="#e9edf3" />
           <group position={[a.x, 0, a.z - a.d / 2 + 1.6]}>
-            <mesh position={[0, 1.4, 0]} castShadow receiveShadow><boxGeometry args={[a.w * 0.8, 2.8, 2.2]} /><Mat c="#ffffff" /></mesh>
+            <mesh position={[0, 1.4, 0]} castShadow receiveShadow><boxGeometry args={[a.w * 0.8, 2.8, 2.2]} /><Mat c={palette.light} /></mesh>
             <mesh position={[-a.w * 0.25, 2.2, 0]} castShadow><boxGeometry args={[a.w * 0.25, 4.4, 2]} /><Mat c="#f3f5f9" /></mesh>
             {Array.from({ length: 7 }, (_, i) => [0.7, 1.5, 2.3].map((y) => (
-              <mesh key={`${i}${y}`} position={[-a.w * 0.36 + (i * a.w * 0.72) / 6, y, 1.11]}><planeGeometry args={[0.6, 0.4]} /><meshStandardMaterial color="#9fc3e6" /></mesh>
+              <mesh key={`${i}${y}`} position={[-a.w * 0.36 + (i * a.w * 0.72) / 6, y, 1.11]}><planeGeometry args={[0.6, 0.4]} /><meshStandardMaterial color={palette.window} /></mesh>
             )))}
             <group position={[a.w * 0.15, 3.2, 0]}>
               <mesh><boxGeometry args={[0.9, 0.28, 0.15]} /><meshStandardMaterial color="#e04848" /></mesh>
@@ -171,10 +181,10 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
             </group>
           </group>
           {/* helipad + ambulance */}
-          <mesh position={[a.x + a.w / 2 - 1.4, 0.035, a.z + a.d / 2 - 1.4]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.9, 32]} /><Mat c="#5d6475" /></mesh>
-          <mesh position={[a.x + a.w / 2 - 1.4, 0.04, a.z + a.d / 2 - 1.4]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.6, 0.68, 32]} /><Mat c="#ffffff" /></mesh>
+          <mesh position={[a.x + a.w / 2 - 1.4, 0.035, a.z + a.d / 2 - 1.4]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.9, 32]} /><Mat c={palette.asphalt} /></mesh>
+          <mesh position={[a.x + a.w / 2 - 1.4, 0.04, a.z + a.d / 2 - 1.4]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.6, 0.68, 32]} /><Mat c={palette.light} /></mesh>
           <group position={[a.x - a.w / 2 + 1.2, 0, a.z + a.d / 2 - 1.2]}>
-            <mesh position={[0, 0.35, 0]} castShadow><boxGeometry args={[1.2, 0.6, 0.6]} /><Mat c="#ffffff" rough={0.5} /></mesh>
+            <mesh position={[0, 0.35, 0]} castShadow><boxGeometry args={[1.2, 0.6, 0.6]} /><Mat c={palette.light} rough={0.5} /></mesh>
             <mesh position={[0, 0.36, 0.305]}><boxGeometry args={[0.9, 0.08, 0.01]} /><Mat c="#e04848" /></mesh>
           </group>
         </group>
@@ -185,7 +195,7 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
           <Patch a={a} color="#cfe3b6" />
           <House p={[a.x - a.w * 0.22, 0, back]} s={1.4} />
           <Tree p={[a.x + a.w * 0.32, 0, back]} />
-          <mesh position={[a.x, 0.035, a.z + a.d * 0.12]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[a.w * 0.6, a.d * 0.35]} /><Mat c="#e3d6b8" /></mesh>
+          <mesh position={[a.x, 0.035, a.z + a.d * 0.12]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[a.w * 0.6, a.d * 0.35]} /><Mat c={palette.path} /></mesh>
         </group>
       );
     case 'care-home':
@@ -196,7 +206,7 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
             <mesh position={[0, 0.7, 0]} castShadow receiveShadow><boxGeometry args={[a.w * 0.8, 1.4, 1.6]} /><Mat c="#f6f2fb" /></mesh>
             <mesh position={[0, 1.5, 0]} castShadow><boxGeometry args={[a.w * 0.85, 0.25, 1.8]} /><Mat c="#8d7bb3" /></mesh>
             {Array.from({ length: 5 }, (_, i) => (
-              <mesh key={i} position={[-a.w * 0.32 + (i * a.w * 0.64) / 4, 0.8, 0.81]}><planeGeometry args={[0.5, 0.45]} /><meshStandardMaterial color="#9fc3e6" /></mesh>
+              <mesh key={i} position={[-a.w * 0.32 + (i * a.w * 0.64) / 4, 0.8, 0.81]}><planeGeometry args={[0.5, 0.45]} /><meshStandardMaterial color={palette.window} /></mesh>
             ))}
           </group>
           <Tree p={[a.x + a.w / 2 - 0.6, 0, a.z + a.d / 2 - 0.8]} s={0.8} />
@@ -280,12 +290,12 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
             [[a.x - a.w / 2 + 0.5, a.z - a.d / 2 + 0.5], [a.x - a.w / 2 + 0.5, a.z + a.d / 2 - 0.5]],
             [[a.x + a.w / 2 - 0.5, a.z - a.d / 2 + 0.5], [a.x + a.w / 2 - 0.5, a.z + a.d / 2 - 0.5]],
             [[a.x, a.z - a.d / 2 + 0.5], [a.x, a.z + a.d / 2 - 0.5]],
-          ].map(([f, t], i) => <Line key={i} from={f as [number, number]} to={t as [number, number]} width={0.07} color="#ffffff" y={0.035} />)}
-          <mesh position={[a.x, 0.035, a.z]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.9, 0.97, 40]} /><meshStandardMaterial color="#ffffff" /></mesh>
+          ].map(([f, t], i) => <Line key={i} from={f as [number, number]} to={t as [number, number]} width={0.07} color={palette.light} y={0.035} />)}
+          <mesh position={[a.x, 0.035, a.z]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.9, 0.97, 40]} /><meshStandardMaterial color={palette.light} /></mesh>
           {[-1, 1].map((s) => (
             <group key={s} position={[a.x + s * (a.w / 2 - 0.5), 0, a.z]}>
-              {[-0.6, 0.6].map((dz) => <mesh key={dz} position={[0, 0.4, dz]}><cylinderGeometry args={[0.03, 0.03, 0.8]} /><Mat c="#ffffff" /></mesh>)}
-              <mesh position={[0, 0.8, 0]}><boxGeometry args={[0.05, 0.05, 1.25]} /><Mat c="#ffffff" /></mesh>
+              {[-0.6, 0.6].map((dz) => <mesh key={dz} position={[0, 0.4, dz]}><cylinderGeometry args={[0.03, 0.03, 0.8]} /><Mat c={palette.light} /></mesh>)}
+              <mesh position={[0, 0.8, 0]}><boxGeometry args={[0.05, 0.05, 1.25]} /><Mat c={palette.light} /></mesh>
             </group>
           ))}
         </group>
@@ -311,7 +321,7 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
           <Patch a={a} color="#93c973" />
           <Patch a={{ ...a, shape: 'ellipse' }} color="#a9d98a" y={0.025} inset={1.6} />
           <mesh position={[a.x + a.w * 0.3, 0.035, a.z - a.d * 0.2]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[1.1, 32]} /><Mat c="#c3eaa6" /></mesh>
-          <mesh position={[a.x + a.w * 0.3, 0.6, a.z - a.d * 0.2]}><cylinderGeometry args={[0.025, 0.025, 1.2]} /><Mat c="#ffffff" /></mesh>
+          <mesh position={[a.x + a.w * 0.3, 0.6, a.z - a.d * 0.2]}><cylinderGeometry args={[0.025, 0.025, 1.2]} /><Mat c={palette.light} /></mesh>
           <mesh position={[a.x + a.w * 0.3 + 0.2, 1.05, a.z - a.d * 0.2]}><boxGeometry args={[0.4, 0.24, 0.01]} /><Mat c="#e04848" /></mesh>
           <mesh position={[a.x - a.w * 0.25, 0.034, a.z - a.d * 0.25]} rotation={[-Math.PI / 2, 0, 0]} scale={[1.3, 0.8, 1]}><circleGeometry args={[0.7, 24]} /><Mat c="#eed9a8" /></mesh>
           <Tree p={[a.x + a.w / 2 - 0.6, 0, a.z + a.d / 2 - 0.7]} />
@@ -337,12 +347,12 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
         <group>
           <Patch a={a} color="#6b7283" />
           {Array.from({ length: Math.floor(a.w / 0.8) + 1 }, (_, i) => (
-            <Line key={i} from={[a.x - a.w / 2 + 0.3 + i * 0.8, a.z - a.d / 2 + 0.1]} to={[a.x - a.w / 2 + 0.3 + i * 0.8, a.z - a.d / 2 + 1.2]} width={0.05} color="#ffffff" y={0.03} />
+            <Line key={i} from={[a.x - a.w / 2 + 0.3 + i * 0.8, a.z - a.d / 2 + 0.1]} to={[a.x - a.w / 2 + 0.3 + i * 0.8, a.z - a.d / 2 + 1.2]} width={0.05} color={palette.light} y={0.03} />
           ))}
           {[[0.7, '#c75b4a'], [2.3, '#4a6fa5'], [4.7, '#e3b63c']].map(([x, c]) => (
             <group key={x as number} position={[a.x - a.w / 2 + (x as number), 0, a.z - a.d / 2 + 0.65]}>
               <mesh position={[0, 0.22, 0]} castShadow><boxGeometry args={[0.5, 0.3, 0.9]} /><Mat c={c as string} rough={0.5} /></mesh>
-              <mesh position={[0, 0.45, -0.05]}><boxGeometry args={[0.44, 0.18, 0.5]} /><meshStandardMaterial color="#9fc3e6" /></mesh>
+              <mesh position={[0, 0.45, -0.05]}><boxGeometry args={[0.44, 0.18, 0.5]} /><meshStandardMaterial color={palette.window} /></mesh>
             </group>
           ))}
         </group>
@@ -354,7 +364,7 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
           <group position={[a.x, 0, back]}>
             <mesh position={[0, 0.55, 0]} castShadow receiveShadow><boxGeometry args={[3.4, 1.1, 1.2]} /><Mat c="#f4efe6" /></mesh>
             <mesh position={[0, 1.2, 0]} castShadow><boxGeometry args={[3.8, 0.18, 1.5]} /><Mat c="#4f8a3c" /></mesh>
-            {[-1.1, 1.1].map((x) => <mesh key={x} position={[x, 0.6, 0.61]}><planeGeometry args={[0.7, 0.45]} /><meshStandardMaterial color="#9fc3e6" /></mesh>)}
+            {[-1.1, 1.1].map((x) => <mesh key={x} position={[x, 0.6, 0.61]}><planeGeometry args={[0.7, 0.45]} /><meshStandardMaterial color={palette.window} /></mesh>)}
             <mesh position={[0, 0.4, 0.61]}><planeGeometry args={[0.55, 0.8]} /><Mat c="#6b4d35" /></mesh>
           </group>
           <group position={[a.x + a.w / 2 - 0.7, 0, a.z + a.d / 2 - 0.8]}>
@@ -367,16 +377,16 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
       return (
         <group>
           <Patch a={a} color="#eed9a8" y={0.025} />
-          {[[0.25, '#e05a5a'], [0.75, '#f0c24b']].map(([t, c]) => (
+          {[[0.25, '#e05a5a'], [0.75, palette.painted]].map(([t, c]) => (
             <group key={t as number} position={[a.x - a.w / 2 + a.w * (t as number), 0, a.z + 0.3]}>
-              <mesh position={[0, 0.45, 0]}><cylinderGeometry args={[0.02, 0.02, 0.9]} /><Mat c="#ffffff" /></mesh>
+              <mesh position={[0, 0.45, 0]}><cylinderGeometry args={[0.02, 0.02, 0.9]} /><Mat c={palette.light} /></mesh>
               <mesh position={[0, 0.9, 0]}><coneGeometry args={[0.5, 0.22, 12]} /><Mat c={c as string} /></mesh>
             </group>
           ))}
           {/* lifeguard stand */}
           <group position={[a.x + a.w / 2 - 0.8, 0, a.z]}>
             {[[-0.2, -0.2], [0.2, -0.2], [-0.2, 0.2], [0.2, 0.2]].map(([x, z], i) => (
-              <mesh key={i} position={[x, 0.45, z]}><boxGeometry args={[0.05, 0.9, 0.05]} /><Mat c="#ffffff" /></mesh>
+              <mesh key={i} position={[x, 0.45, z]}><boxGeometry args={[0.05, 0.9, 0.05]} /><Mat c={palette.light} /></mesh>
             ))}
             <mesh position={[0, 0.95, 0]} castShadow><boxGeometry args={[0.55, 0.1, 0.55]} /><Mat c="#e05a5a" /></mesh>
           </group>
@@ -396,7 +406,7 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
         <group>
           <Patch a={a} color="#cfd5de" />
           <group position={[a.x - a.w * 0.15, 0, a.z - a.d * 0.2]}>
-            <mesh position={[0, 0.4, 0]} castShadow><boxGeometry args={[1.6, 0.8, 1]} /><Mat c="#3a4a6b" /></mesh>
+            <mesh position={[0, 0.4, 0]} castShadow><boxGeometry args={[1.6, 0.8, 1]} /><Mat c={palette.darkMetal} /></mesh>
             <mesh position={[0, 0.85, 0]}><boxGeometry args={[1.75, 0.08, 1.15]} /><Mat c="#24386f" /></mesh>
             <mesh position={[0.5, 1.3, 0]}><cylinderGeometry args={[0.02, 0.04, 0.9]} /><Mat c="#8b93a6" /></mesh>
           </group>
@@ -408,10 +418,10 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
           <Patch a={a} color="#c3c9bd" />
           <Patch a={{ ...a, d: a.d * 0.62 }} color="#4f5666" y={0.03} />
           {[-1, 1].map((sd) => (
-            <Line key={sd} from={[a.x - a.w / 2, a.z + sd * a.d * 0.31]} to={[a.x + a.w / 2, a.z + sd * a.d * 0.31]} width={0.12} color="#ffffff" y={0.04} />
+            <Line key={sd} from={[a.x - a.w / 2, a.z + sd * a.d * 0.31]} to={[a.x + a.w / 2, a.z + sd * a.d * 0.31]} width={0.12} color={palette.light} y={0.04} />
           ))}
           {Array.from({ length: Math.floor(a.w / 1.6) }, (_, i) => (
-            <Line key={i} from={[a.x - a.w / 2 + i * 1.6, a.z]} to={[a.x - a.w / 2 + i * 1.6 + 0.8, a.z]} width={0.08} color="#f5d76e" y={0.04} />
+            <Line key={i} from={[a.x - a.w / 2 + i * 1.6, a.z]} to={[a.x - a.w / 2 + i * 1.6 + 0.8, a.z]} width={0.08} color={palette.marking} y={0.04} />
           ))}
           {/* jersey barrier + transfer yard at the city edge */}
           <mesh position={[a.x, 0.15, a.z - a.d * 0.36]} castShadow><boxGeometry args={[a.w, 0.3, 0.15]} /><Mat c="#d5d9e1" /></mesh>
@@ -429,13 +439,13 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
             <mesh position={[0, 0.8, 0]} castShadow receiveShadow><boxGeometry args={[a.w * 0.8, 1.6, 1.6]} /><Mat c="#eef1f6" /></mesh>
             <mesh position={[0, 1.65, 0.2]} rotation={[0.2, 0, 0]} castShadow><boxGeometry args={[a.w * 0.85, 0.12, 2.2]} /><Mat c="#8fa7c9" /></mesh>
             {Array.from({ length: 8 }, (_, i) => (
-              <mesh key={i} position={[-a.w * 0.35 + (i * a.w * 0.7) / 7, 0.8, 0.81]}><planeGeometry args={[0.7, 1.1]} /><meshStandardMaterial color="#9fc3e6" /></mesh>
+              <mesh key={i} position={[-a.w * 0.35 + (i * a.w * 0.7) / 7, 0.8, 0.81]}><planeGeometry args={[0.7, 1.1]} /><meshStandardMaterial color={palette.window} /></mesh>
             ))}
             <mesh position={[a.w * 0.36, 2.6, -0.3]}><cylinderGeometry args={[0.2, 0.25, 2, 12]} /><Mat c="#eef1f6" /></mesh>
             <mesh position={[a.w * 0.36, 3.7, -0.3]}><cylinderGeometry args={[0.45, 0.35, 0.4, 12]} /><Mat c="#8fa7c9" /></mesh>
           </group>
           {/* pickup curb lane */}
-          <Patch a={{ ...a, z: a.z + a.d * 0.12, d: 1.6 }} color="#5d6475" y={0.03} />
+          <Patch a={{ ...a, z: a.z + a.d * 0.12, d: 1.6 }} color={palette.asphalt} y={0.03} />
           <Line from={[a.x - a.w * 0.4, a.z + a.d * 0.12 - 0.85]} to={[a.x + a.w * 0.4, a.z + a.d * 0.12 - 0.85]} width={0.12} color="#c75b4a" y={0.04} />
         </group>
       );
@@ -445,7 +455,7 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
           <Patch a={a} color="#cfd3da" />
           <Patch a={{ ...a, z: a.z + a.d * 0.12, d: 1.8 }} color="#a54b4b" y={0.03} />
           {[-1, 1].map((sd) => (
-            <Line key={sd} from={[a.x - a.w / 2, a.z + a.d * 0.12 + sd * 0.9]} to={[a.x + a.w / 2, a.z + a.d * 0.12 + sd * 0.9]} width={0.08} color="#ffffff" y={0.04} />
+            <Line key={sd} from={[a.x - a.w / 2, a.z + a.d * 0.12 + sd * 0.9]} to={[a.x + a.w / 2, a.z + a.d * 0.12 + sd * 0.9]} width={0.08} color={palette.light} y={0.04} />
           ))}
           {/* buildings behind and a bus shelter */}
           {[-0.36, -0.12, 0.12, 0.36].map((t, i) => (
@@ -455,9 +465,9 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
             </mesh>
           ))}
           <group position={[a.x + a.w * 0.3, 0, a.z - 0.6]}>
-            <mesh position={[0, 0.9, 0]}><boxGeometry args={[1.3, 0.06, 0.5]} /><Mat c="#3a4a6b" /></mesh>
-            {[-0.6, 0.6].map((x) => <mesh key={x} position={[x, 0.45, 0]}><boxGeometry args={[0.05, 0.9, 0.05]} /><Mat c="#3a4a6b" /></mesh>)}
-            <mesh position={[0, 0.5, -0.24]}><planeGeometry args={[1.2, 0.7]} /><meshStandardMaterial color="#9fc3e6" transparent opacity={0.6} /></mesh>
+            <mesh position={[0, 0.9, 0]}><boxGeometry args={[1.3, 0.06, 0.5]} /><Mat c={palette.darkMetal} /></mesh>
+            {[-0.6, 0.6].map((x) => <mesh key={x} position={[x, 0.45, 0]}><boxGeometry args={[0.05, 0.9, 0.05]} /><Mat c={palette.darkMetal} /></mesh>)}
+            <mesh position={[0, 0.5, -0.24]}><planeGeometry args={[1.2, 0.7]} /><meshStandardMaterial color={palette.window} transparent opacity={0.6} /></mesh>
           </group>
         </group>
       );
@@ -466,7 +476,7 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
       return (
         <group>
           <Patch a={a} color="#cfe3b6" />
-          <Patch a={{ ...a, z: a.z + a.d * 0.12, d: 1.6 }} color="#5d6475" y={0.03} />
+          <Patch a={{ ...a, z: a.z + a.d * 0.12, d: 1.6 }} color={palette.asphalt} y={0.03} />
           {xs.map((t, i) => (
             <group key={t}>
               <House p={[a.x + a.w * t, 0, a.z - a.d / 2 + 1.2]} s={0.85} roof={ROOFS[i % ROOFS.length]} />
@@ -504,7 +514,7 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
             <Anim position={[0, 4.8, 0]} fn={(g, t) => void (g.rotation.y = Math.sin(t * 0.25) * 0.8)}>
               <mesh position={[-1.4, 0, 0]} castShadow><boxGeometry args={[4.2, 0.18, 0.18]} /><Mat c="#e3b63c" /></mesh>
               <mesh position={[0.6, -0.2, 0]}><boxGeometry args={[0.5, 0.4, 0.4]} /><Mat c="#6b7283" /></mesh>
-              <mesh position={[-3, -0.8, 0]}><boxGeometry args={[0.02, 1.6, 0.02]} /><Mat c="#3a4a6b" /></mesh>
+              <mesh position={[-3, -0.8, 0]}><boxGeometry args={[0.02, 1.6, 0.02]} /><Mat c={palette.darkMetal} /></mesh>
             </Anim>
           </group>
           {piles.map(([tx, tz], i) => (
@@ -525,11 +535,11 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
           {/* steel frame, three storeys */}
           <group position={[a.x, 0, a.z - a.d * 0.18]}>
             {[-1, 0, 1].map((ix) => [-1, 1].map((iz) => (
-              <mesh key={`${ix}${iz}`} position={[ix * a.w * 0.3, 1.5, iz * 1.1]} castShadow><boxGeometry args={[0.14, 3, 0.14]} /><Mat c="#8a93a6" rough={0.5} /></mesh>
+              <mesh key={`${ix}${iz}`} position={[ix * a.w * 0.3, 1.5, iz * 1.1]} castShadow><boxGeometry args={[0.14, 3, 0.14]} /><Mat c={palette.steel} rough={0.5} /></mesh>
             )))}
             {[1, 2, 3].map((y) => (
               <group key={y}>
-                <mesh position={[0, y, 0]} castShadow><boxGeometry args={[a.w * 0.62, 0.1, 2.3]} /><Mat c={y === 3 ? '#8a93a6' : '#b7bfcc'} rough={0.6} /></mesh>
+                <mesh position={[0, y, 0]} castShadow><boxGeometry args={[a.w * 0.62, 0.1, 2.3]} /><Mat c={y === 3 ? palette.steel : '#b7bfcc'} rough={0.6} /></mesh>
               </group>
             ))}
             {/* scaffolding */}
@@ -561,9 +571,9 @@ function AreaScenery({ zone, setting }: { zone: Zone; setting?: ZoneSetting }) {
           <Patch a={a} color="#bfc4cc" />
           {/* pipes, a manhole and a water tank */}
           {[-0.2, 0.05].map((z) => (
-            <mesh key={z} position={[a.x, 0.25, a.z + a.d * z]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.2, 0.2, a.w * 0.8, 14]} /><Mat c={z < 0 ? '#4a6fa5' : '#8a93a6'} rough={0.5} /></mesh>
+            <mesh key={z} position={[a.x, 0.25, a.z + a.d * z]} rotation={[0, 0, Math.PI / 2]} castShadow><cylinderGeometry args={[0.2, 0.2, a.w * 0.8, 14]} /><Mat c={z < 0 ? '#4a6fa5' : palette.steel} rough={0.5} /></mesh>
           ))}
-          <mesh position={[a.x - a.w * 0.3, 0.035, a.z + a.d * 0.32]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.4, 20]} /><Mat c="#3a4a6b" /></mesh>
+          <mesh position={[a.x - a.w * 0.3, 0.035, a.z + a.d * 0.32]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.4, 20]} /><Mat c={palette.darkMetal} /></mesh>
           <group position={[a.x + a.w * 0.36, 0, a.z - a.d * 0.32]}>
             <mesh position={[0, 1.6, 0]} castShadow><cylinderGeometry args={[0.7, 0.7, 1, 18]} /><Mat c="#aab6cb" /></mesh>
             {[-0.4, 0.4].map((x) => <mesh key={x} position={[x, 0.55, 0]}><boxGeometry args={[0.08, 1.1, 0.08]} /><Mat c="#6b7283" /></mesh>)}
@@ -600,7 +610,7 @@ export default function Landscape({
       {/* ground slab */}
       <mesh position={[0, -0.25, 0]} receiveShadow>
         <boxGeometry args={[W, 0.5, D]} />
-        <Mat c={city ? '#d3d8d0' : GROUND} />
+        <Mat c={city ? '#d3d8d0' : palette.ground} />
       </mesh>
       {city ? (
         roads.map((r, i) => {
@@ -611,18 +621,18 @@ export default function Landscape({
           return (
             <group key={i}>
               <Line from={r.from} to={r.to} width={w + 0.5} color="#e2e5eb" y={0.008} />
-              <Line from={r.from} to={r.to} width={w} color="#5d6475" y={0.012} />
+              <Line from={r.from} to={r.to} width={w} color={palette.asphalt} y={0.012} />
               {Array.from({ length: dashes }, (_, k) => {
                 const t0 = (k + 0.25) / dashes;
                 const t1 = (k + 0.6) / dashes;
                 const p = (t: number): [number, number] => [r.from[0] + (r.to[0] - r.from[0]) * t, r.from[1] + (r.to[1] - r.from[1]) * t];
-                return <Line key={k} from={p(t0)} to={p(t1)} width={0.09} color={horizontal ? '#f5d76e' : '#ffffff'} y={0.016} />;
+                return <Line key={k} from={p(t0)} to={p(t1)} width={0.09} color={horizontal ? palette.marking : palette.light} y={0.016} />;
               })}
             </group>
           );
         })
       ) : (
-        groundZones.map((z) => <Line key={z.id} from={hub} to={[z.area!.x, z.area!.z]} width={0.7} color={PATH} y={0.01} />)
+        groundZones.map((z) => <Line key={z.id} from={hub} to={[z.area!.x, z.area!.z]} width={0.7} color={palette.path} y={0.01} />)
       )}
       {/* border trees */}
       {Array.from({ length: Math.floor(W / 3) }, (_, i) => (

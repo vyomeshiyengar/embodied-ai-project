@@ -143,14 +143,14 @@ const pageAnim = {
 <style>
   header.site { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: var(--border); }
   .bar { display: flex; align-items: center; gap: var(--sp-3) var(--sp-5); min-height: var(--header-h); flex-wrap: wrap; }
-  .brand { text-decoration: none; display: inline-flex; padding: 0.3rem 0; }
+  .brand { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0.3rem 0; }
   .brand:hover :global(.wordmark) { color: var(--c-heritage-deep); }
   .primary ul { display: flex; list-style: none; margin: 0; padding: 0; gap: 2px; }
-  .navlink { display: flex; align-items: center; min-height: 40px; padding: 0 0.85rem; border-radius: var(--radius-pill); color: var(--c-ink); text-decoration: none; font-size: var(--fs-sm); font-weight: 600; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+  .navlink { display: flex; align-items: center; min-height: 44px; padding: 0 0.85rem; border-radius: var(--radius-pill); color: var(--c-ink); text-decoration: none; font-size: var(--fs-sm); font-weight: 600; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
   .navlink:hover { background: var(--c-surface-alt); color: var(--c-heritage); }
   .navlink[aria-current='page'] { background: var(--c-selected); color: #fff; }
   .util { display: flex; align-items: center; gap: var(--sp-2) var(--sp-4); flex-wrap: wrap; margin-left: auto; }
-  .motion { font: 500 var(--fs-xs) var(--font-sans); color: var(--c-muted); background: none; border: 1px solid var(--c-line); border-radius: var(--radius-pill); padding: 0.35rem 0.7rem; min-height: 32px; cursor: pointer; }
+  .motion { font: 500 var(--fs-xs) var(--font-sans); color: var(--c-muted); background: none; border: 1px solid var(--c-line); border-radius: var(--radius-pill); padding: 0.35rem 0.7rem; min-height: 44px; cursor: pointer; }
   .motion[aria-pressed='true'] { background: var(--c-surface-alt); color: var(--c-ink); border-color: var(--c-spirit); }
   footer.site { border-top: var(--border); background: var(--c-surface-alt); padding-block: var(--sp-5); font-size: var(--fs-xs); color: var(--c-muted); }
   .foot p { max-width: 60rem; margin: 0; }

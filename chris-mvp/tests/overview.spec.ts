@@ -41,6 +41,16 @@ test('overview: sectors without a hand-made scene get a connected landscape', as
   await expect(page.locator('[data-world] .zone-tag').first()).toHaveText(/^1\. /, { timeout: 15_000 });
 });
 
+test('overview: reduce motion freezes the scene and the local control can resume it', async ({ page }) => {
+  await page.goto('/sectors/infrastructure-inspection/');
+  await page.locator('[data-world]').scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-world] canvas')).toBeVisible({ timeout: 30_000 });
+  await page.getByRole('button', { name: 'Reduce motion' }).click();
+  await expect(page.locator('[data-world]')).toHaveAttribute('data-paused', 'true');
+  await page.getByRole('button', { name: 'Play animation' }).click();
+  await expect(page.locator('[data-world]')).toHaveAttribute('data-paused', 'false');
+});
+
 test('team version: no sign-in, Share, MyEACP or saving anywhere', async ({ page, request }) => {
   for (const route of ['/', '/playbook/', '/sectors/autonomous-mobility/risks/', '/sectors/autonomous-mobility/regulations/', '/map/']) {
     await page.goto(route, { waitUntil: 'load' });

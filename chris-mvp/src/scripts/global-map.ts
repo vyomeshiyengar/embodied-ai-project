@@ -28,6 +28,7 @@ export function mountGlobalMap(root: HTMLElement): () => void {
 
   let items: Item[] = [];
   const byId = new Map<string, Item>();
+  const groups = new Map<string, Item[]>();
   const markers = new Map<string, Marker>();
   let openId: string | null = null;
 
@@ -44,24 +45,27 @@ export function mountGlobalMap(root: HTMLElement): () => void {
   function collect() {
     items = [];
     byId.clear();
+    groups.clear();
     for (const p of points) {
       if (state.sector && p.sectorId !== state.sector) continue;
       const it: Item = { kind: 'research', p };
       items.push(it);
       byId.set(p.id, it);
+      const key = `${p.lat.toFixed(3)},${p.lng.toFixed(3)}`;
+      groups.set(key, [...(groups.get(key) ?? []), it]);
     }
   }
   const geo = () => ({
     type: 'FeatureCollection' as const,
-    features: items.map((it) => {
-      const [id, lng, lat] = [it.p.id, it.p.lng, it.p.lat];
-      return { type: 'Feature' as const, properties: { id }, geometry: { type: 'Point' as const, coordinates: [lng, lat] } };
+    features: [...groups].map(([id, group]) => {
+      const { lng, lat } = group[0].p;
+      return { type: 'Feature' as const, properties: { id, cases: group.length }, geometry: { type: 'Point' as const, coordinates: [lng, lat] } };
     }),
   });
 
   function addData() {
     if (!map.getSource('pts')) {
-      map.addSource('pts', { type: 'geojson', data: geo(), cluster: true, clusterRadius: 42, clusterMaxZoom: 9 });
+      map.addSource('pts', { type: 'geojson', data: geo(), cluster: true, clusterRadius: 42, clusterMaxZoom: 9, clusterProperties: { case_count: ['+', ['get', 'cases']] } });
       map.addLayer({ id: 'pts-hit', type: 'circle', source: 'pts', paint: { 'circle-radius': 1, 'circle-opacity': 0 } });
     }
     refresh(true);
@@ -81,27 +85,28 @@ export function mountGlobalMap(root: HTMLElement): () => void {
       if (markers.has(key)) continue;
       let node: HTMLButtonElement;
       if (props.cluster) {
-        const n = Number(props.point_count);
+        const n = Number(props.case_count ?? props.point_count);
         node = el('button', 'cluster', String(n));
         node.type = 'button';
-        node.setAttribute('aria-label', `${n} places here. Zoom in`);
+        node.setAttribute('aria-label', `${n} cases here. Zoom in`);
         node.addEventListener('click', async () => {
           const z = await (map.getSource('pts') as GeoJSONSource).getClusterExpansionZoom(Number(props.cluster_id));
           map.easeTo({ center: coords, zoom: z + 0.5, duration: reduced() ? 0 : 600 });
         });
       } else {
-        const it = byId.get(String(props.id));
-        if (!it) continue;
-        const cls = it.p.blackSwan ? 'swan' : it.p.approx ? 'approx' : 'research';
-        node = el('button', `pin ${cls}`);
+        const group = groups.get(String(props.id));
+        const it = group?.[0];
+        if (!it || !group) continue;
+        const cls = group.some((entry) => entry.p.blackSwan) ? 'swan' : 'research';
+        node = el('button', `pin ${cls}`, String(group.length));
         node.type = 'button';
-        node.setAttribute('aria-label', `${nameOf(it)}, ${it.p.sectorShort}`);
+        node.setAttribute('aria-label', `${group.length} ${group.length === 1 ? 'case' : 'cases'} at ${nameOf(it)}`);
         node.addEventListener('mouseenter', () => showHover(it, node));
         node.addEventListener('focus', () => showHover(it, node));
         node.addEventListener('mouseleave', hideHover);
         node.addEventListener('blur', hideHover);
-        node.addEventListener('click', (ev) => { ev.stopPropagation(); open(String(props.id)); });
-        if (String(props.id) === openId) node.classList.add('on');
+        node.addEventListener('click', (ev) => { ev.stopPropagation(); open(it.p.id); });
+        if (group.some((entry) => entry.p.id === openId)) node.classList.add('on');
       }
       markers.set(key, new Marker({ element: node }).setLngLat(coords).addTo(map));
     }
@@ -234,7 +239,20 @@ export function mountGlobalMap(root: HTMLElement): () => void {
       drawerBody.append(go);
     }
     drawer.hidden = false;
-    markers.get(id)?.getElement().classList.add('on');
+    const group = [...groups.values()].find((entries) => entries.some((entry) => entry.p.id === id));
+    if (group && group.length > 1) {
+      const picker = el('div', 'case-picker');
+      for (const entry of group) {
+        const button = el('button', undefined, `${entry.p.sectorShort}: ${entry.p.caseTitle || entry.p.what.slice(0, 55)}`) as HTMLButtonElement;
+        button.type = 'button';
+        button.setAttribute('aria-current', String(entry.p.id === id));
+        button.addEventListener('click', () => open(entry.p.id, true));
+        picker.append(button);
+      }
+      drawerBody.prepend(picker);
+    }
+    const groupKey = `${it.p.lat.toFixed(3)},${it.p.lng.toFixed(3)}`;
+    markers.get(groupKey)?.getElement().classList.add('on');
     if (focus) drawer.focus();
     hideHover();
   }
@@ -260,6 +278,10 @@ export function mountGlobalMap(root: HTMLElement): () => void {
     });
   });
   q<HTMLButtonElement>('[data-drawer-close]').addEventListener('click', closeDrawer);
+  q<HTMLButtonElement>('[data-world-view]').addEventListener('click', () => {
+    closeDrawer();
+    map.easeTo({ center: [-40, 30], zoom: 1.6, duration: reduced() ? 0 : 700 });
+  });
   const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !drawer.hidden) closeDrawer(); };
   document.addEventListener('keydown', onKey);
 

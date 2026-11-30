@@ -5,6 +5,8 @@
 .world-hint.static { left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); }
 .world-reset { position: absolute; right: 12px; top: 12px; border: var(--border); background: #fff; color: var(--c-ink); border-radius: var(--radius-pill); padding: 0.35rem 0.9rem; font: 600 var(--fs-sm) var(--font-sans); cursor: pointer; }
 .world-reset:hover { border-color: var(--c-selected); color: var(--c-selected); }
+.world-pause { position: absolute; right: 12px; top: 62px; min-height: 44px; border: var(--border); background: var(--c-surface); color: var(--c-ink); border-radius: var(--radius-pill); padding: 0.35rem 0.9rem; font: 600 var(--fs-sm) var(--font-sans); cursor: pointer; }
+.world-pause:hover { border-color: var(--c-selected); color: var(--c-selected); }
 .zone-tag { width: max-content; max-width: 140px; text-align: center; line-height: 1.25; font: 600 11px/1.25 var(--font-sans); color: var(--c-heritage); background: rgb(255 255 255 / 0.94); border: 1px solid var(--c-line); padding: 3px 8px; border-radius: 6px; user-select: none; cursor: pointer; box-shadow: 0 1px 3px rgb(0 45 114 / 0.12); transition: background-color 0.12s, color 0.12s, border-color 0.12s; }
 .zone-tag:hover { border-color: var(--c-selected); }
 .zone-tag:focus-visible { outline: 2px solid var(--c-selected); outline-offset: 2px; }

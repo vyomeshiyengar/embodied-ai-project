@@ -15,6 +15,7 @@ test('global map: pins, sector filter from the URL, hover card and drawer', asyn
   await expect(page.locator('[data-share-link], [data-toggle]')).toHaveCount(0);
   await expect(page.locator('[data-sr-list] li')).toHaveCount(25);
   const pin = page.locator('.pin').first();
+  await expect(pin).toHaveText(/^\d+$/);
   await pin.hover();
   await expect(page.locator('[data-hover]')).toBeVisible();
   await pin.click();
@@ -23,6 +24,9 @@ test('global map: pins, sector filter from the URL, hover card and drawer', asyn
   await expect(page.locator('[data-drawer]').getByRole('link', { name: 'Open this sector' })).toBeVisible();
   await expect(page.locator('[data-drawer] .src')).toContainText('As of');
   await expect(page.locator('[data-drawer]')).not.toContainText('Added by');
+  await page.getByRole('button', { name: 'Return to world view' }).click();
+  await expect(page.locator('[data-drawer]')).toBeHidden();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __gmap: { map: { getZoom: () => number } } }).__gmap.map.getZoom())).toBeCloseTo(1.6, 1);
   // No case-study lists or boxes on screen: the place list stays collapsed.
   await expect(page.locator('.sr-places')).not.toHaveAttribute('open', '');
 });

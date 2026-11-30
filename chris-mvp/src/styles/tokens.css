@@ -43,6 +43,16 @@
   --scene-accent: #002d72;
   --scene-alert: #f1c400;
   --scene-green: #b9d7b0;
+  --scene-park-ground: #b9d99c;
+  --scene-path: #e3d6b8;
+  --scene-asphalt: #5d6475;
+  --scene-steel: #8a93a6;
+  --scene-window: #9fc3e6;
+  --scene-forest: #5f9e4a;
+  --scene-marking: #f5d76e;
+  --scene-painted-marking: #f0c24b;
+  --scene-dark-metal: #3a4a6b;
+  --scene-light: #ffffff;
 
   /* Typography (self-hosted, SIL OFL) */
   --font-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;

@@ -35,6 +35,7 @@ types:
     city_response: Starship passed 10M deliveries in 8 countries; Chicago residents petitioned to pause robots after crashes and blocked sidewalks
     progression: null
     sources:
+      - s-pdf-01
       - s-f05-robotics247-starship
       - s-f05-axios-chi-2025
       - s-f05-abc7-petition
@@ -63,6 +64,7 @@ types:
     city_response: First NHTSA exemption for a vehicle with no human controls (2020), capped at 5,000 vehicles over two years
     progression: null
     sources:
+      - s-pdf-02
       - s-f05-nhtsa-nuro
   - id: t-delivery-drones
     name: Delivery drones
@@ -74,6 +76,7 @@ types:
     city_response: Two Amazon drones hit a crane in Tolleson, AZ (Oct 2025); noise backlash in Richardson, TX
     progression: null
     sources:
+      - s-pdf-03
       - s-f05-nbc-tolleson
       - s-f05-dronexl-amazon-pause
       - s-f05-dronexl-richardson
@@ -87,6 +90,7 @@ types:
     city_response: Meituan's network went commercial in May 2026; Shenzhen runs 300+ low-altitude logistics routes
     progression: null
     sources:
+      - s-pdf-04
       - s-f05-yicai-meituan
       - s-f05-yicai-westbund
       - s-f05-sz-routes
@@ -154,6 +158,7 @@ risks:
     worse_over_time: Heavier and faster robots (Pennsylvania allows 550 lb at 12 mph on sidewalks); bike-lane access
     case: "Jersey City, Oct 2025: a robot darted into a bike lane; the cyclist suffered a concussion and broken clavicle, and bystanders had to stop the robot. A 2021 study logged 40 dangerous near-misses in five days on one campus"
     sources:
+      - s-pdf-05
       - s-f05-nyt-jc
       - s-f05-njbikeped
       - s-f05-penndot-pdd
@@ -176,6 +181,7 @@ risks:
     worse_over_time: Fleet growth on already narrow sidewalks; snow and construction
     case: Toronto banned sidewalk robots in Dec 2021 after its Accessibility Advisory Committee called them a new disability barrier
     sources:
+      - s-pdf-06
       - s-f05-citiestoday-toronto
       - s-f05-aoda-toronto
       - s-f05-toronto-taac
@@ -195,6 +201,7 @@ risks:
     worse_over_time: Platform–vendor–merchant contracts that shift liability; robots that don't stop after contact
     case: The Jersey City cyclist is suing both Uber and Avride; his lawyer says residents are "unwitting crash test dummies"
     sources:
+      - s-pdf-07
       - s-f05-nyt-jc
       - s-f05-news12-jc
     type_ids:
@@ -253,6 +260,7 @@ risks:
     worse_over_time: Footage shared with police or used for AI training; no retention limits
     case: Chicago residents raised surveillance alongside safety and job loss
     sources:
+      - s-pdf-08
       - s-f05-blockclub-chi
     type_ids:
       - t-sidewalk-delivery-robots
@@ -273,6 +281,7 @@ risks:
     worse_over_time: More operators; federal preemption of city rules
     case: Richardson, TX residents logged a drone every few minutes; the city had few legal tools
     sources:
+      - s-pdf-09
       - s-f05-dronexl-richardson
       - s-f05-kera-richardson
     type_ids:
@@ -350,6 +359,7 @@ risks:
     worse_over_time: Shared low-altitude traffic networks; weak device security
     case: null
     sources:
+      - s-pdf-10
       - s-f05-securityweek-jekyll
     type_ids:
       - t-sidewalk-delivery-robots
@@ -434,6 +444,7 @@ regulations:
       covers: San Francisco capped robots at 9 citywide, 3 mph, industrial areas, with human chaperones; Chicago runs a pilot overseen by its consumer protection and transportation departments
       falls_short: Pilots often lack public metrics; complaint data sits with 311, not the permit
       sources:
+        - s-pdf-11
         - s-f05-sf-ord-244-17
         - s-f05-smartcitiesdive-sf
         - s-f05-cbs-chi-pilot
@@ -1318,4 +1329,59 @@ sources:
     title: "California DMV releases updated autonomous vehicle regulations"
     url: https://www.dmv.ca.gov/portal/news-and-media/california-dmv-releases-updated-a
     published: 2025-04-25
+  - id: s-pdf-01
+    publisher: "Starship Technologies"
+    title: "Starship passes 10 million deliveries"
+    url: https://starship.xyz/press/autonomous-delivery-moves-into-the-mainstream-as-starship-technologies-passes-10-million-deliveries/
+
+  - id: s-pdf-02
+    publisher: "NHTSA"
+    title: "Nuro low-speed driverless vehicle exemption"
+    url: https://www.nhtsa.gov/press-releases/nhtsa-grants-nuro-exemption-petition-low-speed-driverless-vehicle
+
+  - id: s-pdf-03
+    publisher: "Transport Topics"
+    title: "FAA probes Amazon drone crane crash"
+    url: https://www.ttnews.com/articles/faa-probe-amazon-drone-crash
+
+  - id: s-pdf-04
+    publisher: "Shenzhen Government Online"
+    title: "Low-altitude logistics in Shenzhen"
+    url: https://www.sz.gov.cn/en_szgov/news/infocus/LowAltitudeEconomy/Areasofapplication/logistics/content/post_12640364.html
+
+  - id: s-pdf-05
+    publisher: "USDOT"
+    title: "Pedestrian and delivery robot safety research"
+    url: https://rosap.ntl.bts.gov/view/dot/67559
+
+  - id: s-pdf-06
+    publisher: "The Robot Report"
+    title: "Toronto votes to ban sidewalk robots"
+    url: https://www.therobotreport.com/toronto-city-council-votes-to-ban-sidewalk-robots/
+
+  - id: s-pdf-07
+    publisher: "News 12 New Jersey"
+    title: "Cyclist sues after delivery robot crash"
+    url: https://newjersey.news12.com/new-jersey-cyclist-sues-after-delivery-robot-hit-and-run-leaves-him-with-broken-shoulder-head-injury
+
+  - id: s-pdf-08
+    publisher: "Robotics & Automation News"
+    title: "Chicago residents raise delivery robot concerns"
+    url: https://roboticsandautomationnews.com/2025/11/27/chicago-residents-push-to-pause-delivery-robot-pilot-over-safety-and-accessibility-concerns/97019
+
+  - id: s-pdf-09
+    publisher: "Dallas Observer"
+    title: "Richardson asks Amazon for drone noise and privacy measures"
+    url: https://www.dallasobserver.com/?p=40653013
+
+  - id: s-pdf-10
+    publisher: "TechCrunch"
+    title: "Hospital robots found vulnerable to remote hijack"
+    url: https://techcrunch.com/2022/04/12/aethon-robots-hospitals-hijacks/
+
+  - id: s-pdf-11
+    publisher: "MIT Technology Review"
+    title: "San Francisco limits sidewalk robots"
+    url: https://www.technologyreview.com/the-download/609730/san-francisco-is-really-really-worried-about-robots/
+
 todos: []

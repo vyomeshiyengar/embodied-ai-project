@@ -47,6 +47,7 @@ types:
     city_response: Sioux Falls runs ~8 robotic mowers after starting at four sites in 2025; Mobile paid $85,247 for two. Cities say seasonal, not full-time, labor is affected
     progression: null
     sources:
+      - s-pdf-01
       - s-f08-local12-sf
       - s-f08-fox10-mobile
       - s-f08-ctv-calgary
@@ -96,6 +97,7 @@ types:
     city_response: Huntington Park's K5 failed to summon help in 2019 but was renewed; NYC ended its K5 pilot in 2024; Singapore runs patrol robots alongside officers
     progression: null
     sources:
+      - s-pdf-02
       - s-f08-nbc-hp
       - s-f08-bw-hp-renew
       - s-f08-engadget-nyc-k5
@@ -203,6 +205,7 @@ risks:
     worse_over_time: Cities replacing patrol hours with robots; "POLICE" branding on leased devices
     case: "Huntington Park, CA, 2019: a woman pressed a K5's emergency button during a fight and it told her to step aside; the button wasn't yet connected to police"
     sources:
+      - s-pdf-aiid77
       - s-f08-nbc-hp
     type_ids:
       - t-security-patrol-robots
@@ -240,6 +243,7 @@ risks:
     worse_over_time: Hundreds of humanoids moving among families outside fenced areas
     case: "Tianjin, Feb 2025: a humanoid lunged at festival-goers behind a barrier; Shaanxi, Mar 2026: a dancing robot struck a boy in the face"
     sources:
+      - s-pdf-03
       - s-f08-oecd-tianjin
       - s-f08-eweek-shaanxi
     type_ids:
@@ -475,6 +479,7 @@ regulations:
       covers: Council approval, community input and civilian oversight before police acquire drones or similar tech
       falls_short: Often limited to police; a parks department's camera-equipped mower or patrol robot can fall outside
       sources:
+        - s-pdf-04
         - s-f08-berkeley-dfr
     - id: g-fourth-amendment-and-state-constitutiona
       name: Fourth Amendment & state constitutional privacy (e.g., Calif. Art. I §1)
@@ -533,6 +538,7 @@ regulations:
       covers: Bidding, leases, service agreements
       falls_short: The key lever, but contracts rarely include labor provisions, evaluation standards or data terms. NYC kept paying for its K5 while it sat unused
       sources:
+        - s-pdf-05
         - s-f08-thestar-nyc
     - id: g-public-sector-labor-law-civil-service-un
       name: Public-sector labor law, civil service, union contracts
@@ -1222,5 +1228,35 @@ sources:
     publisher: "CENELEC (via iTeh Standards)"
     title: "EN 50636-2-107: safety of robotic battery-powered electrical lawnmowers"
     url: https://standards.iteh.ai/catalog/standards/clc/4b0de972-6468-4c4f-977e-8db70b54ee1a/en-50636-2-107-2015-a1-2018
+  - id: s-pdf-01
+    publisher: "FOX10"
+    title: "Mobile approves autonomous lawnmower funding"
+    url: https://www.fox10tv.com/2025/05/27/mobile-city-council-approves-funds-autonomous-lawnmowers/
+
+  - id: s-pdf-02
+    publisher: "Euronews"
+    title: "Robocop park fight in Huntington Park"
+    url: https://www.euronews.com/2019/10/04/robocop-park-fight-how-expectations-about-robots-are-clashing-reality-n1059671
+
+  - id: s-pdf-03
+    publisher: "OECD AI Incidents Monitor"
+    title: "Shaanxi robot incident"
+    url: https://oecd.ai/en/incidents/2026-03-23-4a38
+
+  - id: s-pdf-04
+    publisher: "City of Berkeley"
+    title: "Berkeley Municipal Code chapter 2.99"
+    url: https://berkeley.municipal.codes/BMC/2.99
+
+  - id: s-pdf-05
+    publisher: "NBC New York"
+    title: "NYPD retires subway robot after pilot"
+    url: https://nbcnewyork.com/news/local/nyc-retires-420-pound-nypd-subway-surveilling-robot-after-pilot-ends/5099973
+
+  - id: s-pdf-aiid77
+    publisher: AI Incident Database
+    title: Knightscope park patrol robot ignored emergency alert
+    url: https://incidentdatabase.ai/cite/77
+
 todos:
   - Place "US national parks" has no map location.
