@@ -68,7 +68,7 @@
         {
           "place": "European Union",
           "year": "2026",
-          "what": "The EU AI Act requires every member state to set up at least one national AI regulatory sandbox. In August 2025 only Spain had one running.",
+          "what": "The EU AI Act requires each member state to provide access to at least one national AI regulatory sandbox by August 2027. This is a general AI sandbox requirement, not a program specifically for city robots.",
           "sources": [
             {
               "publisher": "European Commission AI Act Service Desk",
@@ -77,14 +77,12 @@
             },
             {
               "publisher": "European Parliament Think Tank",
-              "title": "AI regulatory sandboxes: State of play and implementation challenges",
-              "url": "https://epthinktank.eu/2026/04/01/ai-regulatory-sandboxes-state-of-play-and-implementation-challenges/",
-              "published": "2026-04-01"
+              "title": "AI Act Article 57: AI regulatory sandboxes",
+              "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-57"
             }
           ]
         }
-      ],
-      "review": "pending"
+      ]
     },
     {
       "id": "approved-areas",
@@ -121,8 +119,7 @@
             }
           ]
         }
-      ],
-      "review": "pending"
+      ]
     },
     {
       "id": "emergency-geofencing",
@@ -136,18 +133,17 @@
         {
           "place": "California, US",
           "year": "2026",
-          "what": "Under AB 1777, from July 1, 2026, companies must move their vehicles out of an emergency zone within two minutes of a geofencing message, keep a dedicated emergency phone line, and let responders talk to a remote operator from the vehicle.",
+          "what": "Under AB 1777, from July 1, 2026, companies must direct their fleets to leave or avoid an emergency zone within two minutes of receiving a geofencing message. They must also maintain a dedicated emergency phone line and enable responders near a vehicle to speak with a remote operator.",
           "sources": [
             {
-              "publisher": "California State Assembly",
-              "title": "Public safety to improve when autonomous vehicles operate on CA streets under Ting's legislation",
-              "url": "https://a19.asmdc.org/press-releases/20240927-public-safety-improve-when-autonomous-vehicles-operate-ca-streets-under",
-              "published": "2024-09-27"
+              "publisher": "California Department of Motor Vehicles",
+              "title": "New Autonomous Vehicle Regulations Strengthen Oversight and Enforcement",
+              "url": "https://qr.dmv.ca.gov/portal/news-and-media/new-autonomous-vehicle-regulations-strengthen-oversight-and-enforcement-authorize-trucks-and-transit/",
+              "published": "2026-04-28"
             }
           ]
         }
-      ],
-      "review": "pending"
+      ]
     },
     {
       "id": "incident-reporting",
@@ -161,17 +157,16 @@
         {
           "place": "United States",
           "year": "2021",
-          "what": "NHTSA's Standing General Order 2021-01 requires companies running automated driving systems, including test prototypes, to report qualifying crashes, some within one day.",
+          "what": "NHTSA's Standing General Order requires identified automated-driving manufacturers and operators to report qualifying crashes. Reporting deadlines depend on the incident under the current amended order.",
           "sources": [
             {
               "publisher": "National Highway Traffic Safety Administration",
               "title": "Standing General Order on Crash Reporting",
-              "url": "https://www.nhtsa.gov/SGOCrashReporting"
+              "url": "https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting"
             }
           ]
         }
-      ],
-      "review": "pending"
+      ]
     },
     {
       "id": "activity-log",
@@ -194,8 +189,7 @@
             }
           ]
         }
-      ],
-      "review": "pending"
+      ]
     },
     {
       "id": "impact-use-policy",
@@ -224,8 +218,7 @@
             }
           ]
         }
-      ],
-      "review": "pending"
+      ]
     },
     {
       "id": "council-approval",
@@ -249,8 +242,7 @@
             }
           ]
         }
-      ],
-      "review": "pending"
+      ]
     },
     {
       "id": "procurement-terms",
@@ -268,13 +260,12 @@
           "sources": [
             {
               "publisher": "City of San José",
-              "title": "GovAI Coalition",
-              "url": "https://sanjoseca.gov/your-government/departments-offices/information-technology/ai-reviews-algorithm-register/govai-coalition"
+              "title": "GovAI Coalition templates and resources",
+              "url": "https://www.sanjoseca.gov/your-government/departments-offices/information-technology/artificial-intelligence-inventory/govai-coalition/templates-resources"
             }
           ]
         }
-      ],
-      "review": "pending"
+      ]
     },
     {
       "id": "time-boxed-pilot",
@@ -292,13 +283,22 @@
           "sources": [
             {
               "publisher": "Council of the District of Columbia",
-              "title": "D.C. Code Chapter 15C: Personal Delivery Devices",
-              "url": "https://code.dccouncil.gov/us/dc/council/code/titles/50/chapters/15C/index.full.html"
+              "title": "Personal Delivery Device Pilot Program Act of 2016",
+              "url": "https://code.dccouncil.gov/us/dc/council/laws/21-160"
+            },
+            {
+              "publisher": "Council of the District of Columbia",
+              "title": "Personal Delivery Device Pilot Program Extension Temporary Amendment Act of 2018",
+              "url": "https://code.dccouncil.gov/us/dc/council/laws/22-72"
+            },
+            {
+              "publisher": "Council of the District of Columbia",
+              "title": "D.C. Code section 50-110.02, Personal Delivery Device Program",
+              "url": "https://code.dccouncil.gov/us/dc/council/code/sections/50-110.02"
             }
           ]
         }
-      ],
-      "review": "pending"
+      ]
     },
     {
       "id": "device-limits",
@@ -312,12 +312,17 @@
         {
           "place": "Virginia, US",
           "year": "2017",
-          "what": "Virginia's 2017 law let delivery robots use sidewalks if they weighed under 50 pounds, went no faster than 10 mph, and an operator was actively controlling or monitoring them.",
+          "what": "Virginia currently allows personal delivery devices up to 500 pounds, excluding cargo, on sidewalks. They may travel no faster than 10 mph there and may navigate with or without active human control or monitoring. The original 2017 limit was 50 pounds.",
           "sources": [
             {
-              "publisher": "LegiScan",
-              "title": "VA HB2016, 2017 Regular Session (chaptered)",
-              "url": "https://legiscan.com/VA/text/HB2016/2017"
+              "publisher": "Virginia General Assembly",
+              "title": "Code of Virginia, sections 46.2-100 and 46.2-908.1:1",
+              "url": "https://law.lis.virginia.gov/vacodefull/title46.2/chapter1/"
+            },
+            {
+              "publisher": "Virginia General Assembly",
+              "title": "Virginia HB2016, 2017 enrolled text",
+              "url": "https://legacylis.virginia.gov/cgi-bin/legp604.exe?ses=171&typ=bil&val=HB2016"
             }
           ]
         },
@@ -333,8 +338,7 @@
             }
           ]
         }
-      ],
-      "review": "pending"
+      ]
     },
     {
       "id": "safety-certification",
@@ -351,10 +355,10 @@
           "what": "Since November 2023, outdoor robots up to 500 kg and 15 km/h can use sidewalks only after safety certification, and operators must carry insurance.",
           "sources": [
             {
-              "publisher": "Korea JoongAng Daily",
-              "title": "Robots can now legally roam Korea's sidewalks",
-              "url": "https://www.koreajoongangdaily.com/business/robots-can-now-legally-roam-koreas-sidewalks/11561458",
-              "published": "2023-11-17"
+              "publisher": "South Korean Ministry of Trade, Industry and Energy",
+              "title": "Outdoor mobile robot era begins",
+              "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/168138/view",
+              "published": "2023-11-16"
             }
           ]
         },
@@ -371,8 +375,7 @@
             }
           ]
         }
-      ],
-      "review": "pending"
+      ]
     },
     {
       "id": "liability-rules",
@@ -386,18 +389,16 @@
         {
           "place": "Shenzhen, China",
           "year": "2022",
-          "what": "Since August 2022, when a fully driverless car is at fault, its owner or manager must pay compensation.",
+          "what": "Shenzhen's 2022 regulations say that when a fully automated car without a driver causes a crash for which the vehicle is responsible, its owner and manager are liable for compensation.",
           "sources": [
             {
-              "publisher": "TechCrunch",
-              "title": "Real driverless cars are now legal in China's Shenzhen",
-              "url": "https://techcrunch.com/2022/07/25/real-driverless-cars-legal-in-chinas-shenzhen",
-              "published": "2022-07-25"
+              "publisher": "Shenzhen Municipal Justice Bureau",
+              "title": "Regulations on the Administration of Intelligent Connected Vehicles, Article 53",
+              "url": "https://sf.sz.gov.cn/fggzywyb/content/post_11216374.html"
             }
           ]
         }
-      ],
-      "review": "pending"
+      ]
     },
     {
       "id": "accessibility-review",
@@ -414,14 +415,13 @@
           "what": "After the city's Accessibility Advisory Committee raised safety concerns for people with low mobility or vision, seniors and children, City Council voted in December 2021 to keep delivery robots off sidewalks and bike lanes.",
           "sources": [
             {
-              "publisher": "Global News",
-              "title": "Toronto committee pushes to ban robots from sidewalks, bike paths",
-              "url": "https://globalnews.ca/news/8429563/toronto-committee-pushes-ban-robots-sidewalks-bike-paths"
+              "publisher": "City of Toronto",
+              "title": "Council agenda item IE26.12, Automated Micro-Utility Devices",
+              "url": "https://secure.toronto.ca/council/agenda-item.do?item=2021.IE26.12"
             }
           ]
         }
-      ],
-      "review": "pending"
+      ]
     },
     {
       "id": "roll-back",
@@ -435,17 +435,16 @@
         {
           "place": "New York City, US",
           "year": "2021",
-          "what": "The police department ended its lease of the Digidog robot four months early in April 2021, after public criticism.",
+          "what": "After public criticism, NYPD retired the first version of Digidog in April 2021. The city later acquired newer models in 2023.",
           "sources": [
             {
-              "publisher": "CBS New York",
-              "title": "NYPD ends contract with 'Digidog' early after public backlash",
-              "url": "https://www.cbsnews.com/newyork/news/nypd-ends-contract-with-digidog"
+              "publisher": "NYC Department of Investigation",
+              "title": "An Assessment of NYPD's Compliance with the POST Act",
+              "url": "https://www.nyc.gov/assets/doi/reports/pdf/2024/25PostActRelease_Rpt_05_30_2024.pdf"
             }
           ]
         }
-      ],
-      "review": "pending"
+      ]
     },
     {
       "id": "data-standard",
@@ -459,17 +458,16 @@
         {
           "place": "Los Angeles, California, US",
           "year": "2018",
-          "what": "The Mobility Data Specification began at LA's transportation department for scooters and is now run by the Open Mobility Foundation. It includes delivery robots as a mode, but support for them is optional.",
+          "what": "The Mobility Data Specification began with Los Angeles's scooter program and is now maintained by the Open Mobility Foundation. Its delivery mode includes sidewalk robots, although a city must choose to adopt that mode and require operators to report data.",
           "sources": [
             {
               "publisher": "Open Mobility Foundation",
               "title": "Mobility Data Specification",
-              "url": "https://github.com/openmobilityfoundation/mobility-data-specification"
+              "url": "https://github.com/openmobilityfoundation/mobility-data-specification/blob/main/modes/delivery-robots.md"
             }
           ]
         }
-      ],
-      "review": "pending"
+      ]
     },
     {
       "id": "fleet-emergency-protocol",

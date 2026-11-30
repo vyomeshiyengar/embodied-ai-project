@@ -160,9 +160,10 @@ export const sectors: Sector[] = load();
 export const sectorBySlug = (slug: string) => sectors.find((s) => s.slug === slug);
 export const sourceMap = (s: Sector) => new Map(s.sources.map((x) => [x.id, x] as const));
 
-/** Count items with no source (for banners and the content report). */
+/** Count source-pending factual items for the sector header. Hypothetical risk examples are labelled separately. */
 export function unsourcedCount(s: Sector) {
-  return [...s.types, ...s.risks, ...s.regulations.rules, ...s.case_studies, ...s.pins].filter((x) => !x.sources.length).length;
+  return [...s.types, ...s.regulations.rules, ...s.case_studies, ...s.pins].filter((x) => !x.sources.length).length
+    + s.risks.filter((r) => !r.sources.length && !r.case?.startsWith('Illustrative scenario:')).length;
 }
 
 export const LEVEL_ORDER = { low: 1, medium: 2, high: 3 } as const;

@@ -129,131 +129,146 @@ types:
     zone: air
     where: "Air: bridges, façades, towers, dams, roofs, power lines"
     how: null
-    uses: Visual and thermal imaging, LiDAR and photogrammetry, 3D models, crack and corrosion detection with AI
-    running_in: Minnesota DOT and other US state DOTs (bridges); Singapore (HDB façade checks); NYC (façades, under restrictions); Dubai; Shenzhen
+    uses: Photography and thermal imaging to help inspectors examine hard-to-reach bridge components; some agencies are testing 3D models and AI-assisted crack detection
+    running_in: Minnesota DOT uses drones for bridge inspections; New York City permits limited drone use for façade inspections
     city_response: null
-    progression: Drone-in-a-box stations launching without a pilot on site, BVLOS routes, automatic comparison with last year's scan, contact-based sensors (ultrasonic thickness) on drone arms
-    sources: []
+    progression: Agencies are testing automated image comparison, but drones still supplement hands-on bridge inspections
+    sources:
+      - s-f03-mndot
+      - s-f03-fhwa-uas
   - id: t-confined-space-and-tethered-drones
     name: Confined-space and tethered drones
     zone: air
     where: Inside tunnels, sewers, culverts, tanks, boilers
     how: null
     uses: Inspection of places that are dark, GPS-denied and dangerous to enter
-    running_in: Used by utilities and tunnel operators in many countries
+    running_in: Singapore PUB has deployed autonomous drones for some closed-drain inspections
     city_response: null
-    progression: Better SLAM, longer endurance, swarm mapping of whole tunnel networks
-    sources: []
+    progression: Better navigation and defect mapping in GPS-denied spaces
+    sources:
+      - s-g03-singapore-pub-drain-drones-1
   - id: t-pipe-and-sewer-crawlers
     name: Pipe and sewer crawlers
     zone: water
     where: "Underground: sewers, storm drains, water mains"
     how: null
     uses: CCTV and sonar inspection, AI defect coding, flow and sediment mapping
-    running_in: Pittsburgh and Louisville (utilities have used RedZone-type crawlers); many large sewer authorities
+    running_in: Sewer inspection programmes, including EPA's post-wildfire work in Lahaina, Hawaii
     city_response: null
     progression: Autonomous, fast, repeated surveys; real-time defect scoring; cleaning and light repair from the same robot
-    sources: []
+    sources:
+      - s-epa-lahaina-sewer-robot
   - id: t-in-pipe-live-gas-robots
     name: In-pipe live-gas robots
     zone: building
     where: Underground gas mains under streets
     how: null
-    uses: Joint sealing and inspection while gas is flowing, without digging up the road
-    running_in: New York (Con Edison/National Grid have worked with ULC's CISBOT), other US gas utilities
+    uses: Assessing pipe condition from inside a gas distribution line where access and geometry allow
+    running_in: PHMSA reports live-pipeline inspection robots and crawlers are promising for some gas distribution systems
     city_response: null
-    progression: Wider use to replace dig-and-replace programs, more repair functions, smaller pipe sizes
-    sources: []
+    progression: Use depends on pipe size, branches and access points; robots cannot navigate every network
+    sources:
+      - s-f03-phmsa-robots
   - id: t-free-swimming-and-inline-inspection
     name: Free-swimming and inline inspection tools
     zone: water
-    where: Inside pressurized water and gas pipelines
+    where: Inside pipelines that can accommodate an inline inspection tool
     how: null
     uses: Leak detection, wall condition
-    running_in: North American and European water utilities
+    running_in: Gas transmission pipeline operators use inline inspection tools where the pipe can accommodate them
     city_response: null
-    progression: Cheaper tools for smaller mains; AI leak prediction
-    sources: []
+    progression: Smaller pipes and complex fittings remain difficult for some tools
+    sources:
+      - s-f03-phmsa-inline
   - id: t-legged-and-wheeled-ground-robots-e-g
     name: Legged and wheeled ground robots (e.g., Spot)
     zone: building
     where: Substations, tunnels, plants, construction sites, nuclear sites
     how: null
     uses: Routine patrols, gauge reading, thermal checks, gas-leak sensing
-    running_in: Utilities, transit and nuclear sites (e.g., Sellafield, UK)
+    running_in: Sellafield nuclear site in the UK
     city_response: null
     progression: Autonomous missions on schedule, door and stair handling, tool use (turning valves)
-    sources: []
+    sources:
+      - s-sellafield-spot
   - id: t-climbing-and-crawling-robots
     name: Climbing and crawling robots
     zone: street
-    where: Steel bridges, stay cables, towers, wind turbines, tanks
+    where: Power lines, cables, and other hard-to-reach structures
     how: null
-    uses: Contact inspection, ultrasonic thickness, blade and cable checks, coating work
-    running_in: Offshore and onshore wind sites; bridge owners in Asia and Europe
+    uses: Inspect and perform selected maintenance tasks on power lines
+    running_in: Power-line inspection and maintenance, including Hydro-Québec's LineRanger and other robots
     city_response: null
     progression: Combined inspect-and-repair units; magnetic and cable climbers working in teams
-    sources: []
+    sources:
+      - s-f03-hydro
   - id: t-underwater-vehicles-rov-auv
     name: Underwater vehicles (ROV/AUV)
     zone: water
-    where: Piers, dams, harbours, water tunnels, intakes
+    where: Waterways and coastal areas
     how: null
-    uses: Scour, concrete and steel condition, debris and blockage checks
-    running_in: Port authorities, dam owners, water utilities
+    uses: Underwater mapping and collection of environmental measurements
+    running_in: NOAA uses autonomous underwater vehicles and gliders for inspection and environmental data
     city_response: null
-    progression: Autonomous inspection loops, sonar plus AI mapping, hull-and-pier digital twins
-    sources: []
+    progression: Longer missions and repeated mapping are active research areas
+    sources:
+      - s-f03-noaa-auv
   - id: t-sensor-equipped-municipal-vehicles
     name: Sensor-equipped municipal vehicles
     zone: street
     where: Streets
     how: null
     uses: Road-surface condition scoring using cameras (RoadBotics, Vialytics) mounted on city vehicles or phones
-    running_in: Pittsburgh (RoadBotics origin) and many US and European cities
+    running_in: Municipal road surveys, including Maribor, Slovenia
     city_response: null
-    progression: Continuous scanning by refuse trucks and buses; automatic work orders
-    sources: []
+    progression: More frequent road-condition scans from routine municipal drives
+    sources:
+      - s-vialytics-maribor
   - id: t-autonomous-road-maintenance-equipmen
     name: Autonomous road-maintenance equipment
     zone: street
     where: Roads and work zones
     how: null
-    uses: Cone placement, crash-attenuator trucks, crack sealing, line painting, pothole repair
-    running_in: Colorado DOT (autonomous attenuator truck); Leeds, UK (Self-Repairing Cities research)
+    uses: Autonomous truck-mounted attenuators in work zones; research on robotic road repairs
+    running_in: Colorado DOT tested autonomous truck-mounted attenuators; University of Leeds researched road-repair robots
     city_response: null
-    progression: Fully driverless work-zone convoys; drones that spot and repair potholes; repair triggered by the inspection data
-    sources: []
+    progression: Wider work-zone testing and road-repair prototypes remain under study
+    sources:
+      - s-f03-cdot
+      - s-f03-leeds
   - id: t-fa-ade-and-high-rise-maintenance-rob
     name: Façade and high-rise maintenance robots
     zone: building
     where: Building exteriors
     how: null
-    uses: Window cleaning, façade inspection, repainting
-    running_in: New York City (Skyline Robotics' Ozmo), Asian high-rise cities
+    uses: Robot-assisted window cleaning on high-rise buildings
+    running_in: Ozmo was deployed at a New York City skyscraper in 2024
     city_response: null
-    progression: Wider adoption as swing-stage work is replaced, façade-law inspection by robot
-    sources: []
+    progression: Further testing on different building facades
+    sources:
+      - s-durst-ozmo-nyc
   - id: t-power-line-robots-and-drones
     name: Power-line robots and drones
     zone: air
     where: Overhead lines, poles, substations
     how: null
-    uses: Line inspection, vegetation clearance, insulator checks, line crawling
-    running_in: Montréal/Québec (Hydro-Québec), wildfire-prone utilities in California
+    uses: Remote inspection of overhead transmission lines
+    running_in: Hydro-Québec developed LineScout and LineRanger robots for transmission-line inspection
     city_response: null
-    progression: Autonomous patrols after storms, live-line repair robots
-    sources: []
+    progression: Further automation of line inspection and maintenance
+    sources:
+      - s-f03-hydro
   - id: t-rail-inspection-robots-and-drones
     name: Rail inspection robots and drones
     zone: air
     where: Track, tunnels, overhead wires, stations
     how: null
-    uses: Track geometry, tunnel lining, overhead-line checks
-    running_in: London (Network Rail drones and inspection trains), Japan and China rail operators
+    uses: Aerial inspection of trackside structures and conditions
+    running_in: Network Rail uses drones to inspect parts of the UK railway
     city_response: null
-    progression: Overnight autonomous inspection trains, predictive maintenance
-    sources: []
+    progression: Longer drone inspection routes are under development
+    sources:
+      - s-f03-networkrail
 risks:
   - id: r03-l-crash-or-fly-away-over-people-or-tra
     category: likely
@@ -266,7 +281,7 @@ risks:
     who_affected: Pedestrians, drivers, bridge crews (children, people with limited mobility in crowded areas)
     most_vulnerable: []
     worse_over_time: null
-    case: "A drone loses GPS under a bridge deck and falls onto a road. Response: no-fly corridors over live traffic, drone parachutes, closing lanes for flights, battery and link checks"
+    case: "Illustrative scenario: A drone loses GPS under a bridge deck and falls onto a road. Response: no-fly corridors over live traffic, drone parachutes, closing lanes for flights, battery and link checks"
     sources: []
     type_ids:
       - t-inspection-drones-uas
@@ -285,7 +300,7 @@ risks:
     who_affected: Residents near the asset (low-income and renter communities with less ability to object)
     most_vulnerable: []
     worse_over_time: null
-    case: "Façade or power-line flights record into windows; footage is kept indefinitely. Response: data minimisation, blur rules, short retention, public flight notices"
+    case: "Illustrative scenario: Façade or power-line flights record into windows; footage is kept indefinitely. Response: data minimisation, blur rules, short retention, public flight notices"
     sources: []
     type_ids:
       - t-inspection-drones-uas
@@ -303,7 +318,7 @@ risks:
     who_affected: Whole city, utility customers, first responders
     most_vulnerable: []
     worse_over_time: null
-    case: "Attacker spoofs GPS or takes over a drone near a substation; stolen reports show where a bridge is weakest. Response: encrypted links, vendor security audits, GPS-spoof detection, manual fallback inspection"
+    case: "Illustrative scenario: Attacker spoofs GPS or takes over a drone near a substation; stolen reports show where a bridge is weakest. Response: encrypted links, vendor security audits, GPS-spoof detection, manual fallback inspection"
     sources: []
     type_ids: []
     all_types: true
@@ -318,7 +333,7 @@ risks:
     who_affected: Anyone using the asset (bridge users, people near gas mains)
     most_vulnerable: []
     worse_over_time: null
-    case: "An automated scan reports 'no defect' on a corroded gusset plate. Response: human sign-off on safety-critical findings, audit samples, publish accuracy rates"
+    case: "Illustrative scenario: An automated scan reports 'no defect' on a corroded gusset plate. Response: human sign-off on safety-critical findings, audit samples, publish accuracy rates"
     sources: []
     type_ids: []
     all_types: true
@@ -333,7 +348,7 @@ risks:
     who_affected: Poorer and peripheral neighbourhoods
     most_vulnerable: []
     worse_over_time: null
-    case: "Road scoring covers main roads often and side streets rarely, so repair money follows the data. Response: equity audits of coverage and repair spending"
+    case: "Illustrative scenario: Road scoring covers main roads often and side streets rarely, so repair money follows the data. Response: equity audits of coverage and repair spending"
     sources: []
     type_ids: []
     all_types: true
@@ -348,7 +363,7 @@ risks:
     who_affected: Utility crews sent to recover it; residents if a collapse follows
     most_vulnerable: []
     worse_over_time: null
-    case: "A crawler jams in a main; crew entry is needed. Response: retrieval tethers, intrinsically safe equipment, no-entry rules"
+    case: "Illustrative scenario: A crawler jams in a main; crew entry is needed. Response: retrieval tethers, intrinsically safe equipment, no-entry rules"
     sources: []
     type_ids:
       - t-pipe-and-sewer-crawlers
@@ -367,7 +382,7 @@ risks:
     who_affected: Residents, first responders, nearby buildings
     most_vulnerable: []
     worse_over_time: null
-    case: "A sealing robot misjudges a joint and gas builds up under a street. Response: redundant leak sensing, shutdown valves, hot-work style permits, fire department briefings"
+    case: "Illustrative scenario: A sealing robot misjudges a joint and gas builds up under a street. Response: redundant leak sensing, shutdown valves, hot-work style permits, fire department briefings"
     sources: []
     type_ids:
       - t-in-pipe-live-gas-robots
@@ -383,7 +398,7 @@ risks:
     who_affected: Utility and transit workers, passers-by
     most_vulnerable: []
     worse_over_time: null
-    case: "A patrol robot blocks a station walkway during rush hour. Response: speed limits, safety-rated stops, signage, schedules outside peak hours"
+    case: "Illustrative scenario: A patrol robot blocks a station walkway during rush hour. Response: speed limits, safety-rated stops, signage, schedules outside peak hours"
     sources: []
     type_ids:
       - t-legged-and-wheeled-ground-robots-e-g
@@ -399,7 +414,7 @@ risks:
     who_affected: People below, building occupants
     most_vulnerable: []
     worse_over_time: null
-    case: "A cleaning rig malfunctions on a tower. Response: exclusion zones below, redundant anchoring, wind limits"
+    case: "Illustrative scenario: A cleaning rig malfunctions on a tower. Response: exclusion zones below, redundant anchoring, wind limits"
     sources: []
     type_ids:
       - t-climbing-and-crawling-robots
@@ -417,7 +432,7 @@ risks:
     who_affected: Road workers, motorists
     most_vulnerable: []
     worse_over_time: null
-    case: "A driverless attenuator truck fails to slow in fog. Response: geofenced pilots, human supervisor in a chase vehicle, weather cut-offs"
+    case: "Illustrative scenario: A driverless attenuator truck fails to slow in fog. Response: geofenced pilots, human supervisor in a chase vehicle, weather cut-offs"
     sources: []
     type_ids:
       - t-autonomous-road-maintenance-equipmen
@@ -433,7 +448,7 @@ risks:
     who_affected: Dive teams, operators
     most_vulnerable: []
     worse_over_time: null
-    case: "An ROV snags in an intake and blocks flow. Response: tethers, recovery plans, coordination with operators"
+    case: "Illustrative scenario: An ROV snags in an intake and blocks flow. Response: tethers, recovery plans, coordination with operators"
     sources: []
     type_ids:
       - t-underwater-vehicles-rov-auv
@@ -449,7 +464,7 @@ risks:
     who_affected: City inspection programme, safety regulators
     most_vulnerable: []
     worse_over_time: null
-    case: "A bad update grounds the whole drone fleet on the day of a statutory inspection deadline. Response: staged roll-outs, rollback, manual backup crews, contract rights to code escrow"
+    case: "Illustrative scenario: A bad update grounds the whole drone fleet on the day of a statutory inspection deadline. Response: staged roll-outs, rollback, manual backup crews, contract rights to code escrow"
     sources: []
     type_ids: []
     all_types: true
@@ -464,7 +479,7 @@ risks:
     who_affected: Inspectors, linemen, sewer crews (frontline and older workers)
     most_vulnerable: []
     worse_over_time: null
-    case: "Crews are cut as robots take over; later no one can judge a robot's findings. Response: retraining, human-in-the-loop standards, union consultation"
+    case: "Illustrative scenario: Crews are cut as robots take over; later no one can judge a robot's findings. Response: retraining, human-in-the-loop standards, union consultation"
     sources: []
     type_ids: []
     all_types: true
@@ -479,7 +494,7 @@ risks:
     who_affected: Utility customers, whole city
     most_vulnerable: []
     worse_over_time: null
-    case: "A faulty model orders valve shutdowns across a water network. Response: human approval for physical actions, circuit breakers, simulation testing"
+    case: "Illustrative scenario: A faulty model orders valve shutdowns across a water network. Response: human approval for physical actions, circuit breakers, simulation testing"
     sources: []
     type_ids: []
     all_types: true
@@ -494,7 +509,7 @@ risks:
     who_affected: First responders, people being rescued
     most_vulnerable: []
     worse_over_time: null
-    case: "During a flood, inspection drones crowd the sky above the response area. Response: automatic grounding on emergency alert, shared airspace management"
+    case: "Illustrative scenario: During a flood, inspection drones crowd the sky above the response area. Response: automatic grounding on emergency alert, shared airspace management"
     sources: []
     type_ids:
       - t-inspection-drones-uas
@@ -513,7 +528,7 @@ risks:
     who_affected: Operators, public near assets
     most_vulnerable: []
     worse_over_time: null
-    case: "Heatwave drains batteries and sensors drift. Response: weather thresholds, heat-hardened designs"
+    case: "Illustrative scenario: Heatwave drains batteries and sensors drift. Response: weather thresholds, heat-hardened designs"
     sources: []
     type_ids: []
     all_types: true
@@ -528,7 +543,7 @@ risks:
     who_affected: Critical-infrastructure sites, public
     most_vulnerable: []
     worse_over_time: null
-    case: "A drone sold for inspection is modified. Response: geofencing, Remote ID enforcement, counter-drone planning"
+    case: "Illustrative scenario: A drone sold for inspection is modified. Response: geofencing, Remote ID enforcement, counter-drone planning"
     sources: []
     type_ids:
       - t-inspection-drones-uas
@@ -546,111 +561,125 @@ risks:
     who_affected: City services, city infrastructure, anyone who benefits for the system
     most_vulnerable: []
     worse_over_time: null
-    case: "Software/company issues lead to a blackout or shutdown, affecting the whole system. Response:"
+    case: "Illustrative scenario: A shared software failure disables multiple inspection services. Response: staged updates, offline backup, manual inspections."
     sources: []
     type_ids: []
     all_types: true
 regulations:
   rules:
     - id: g-drone-aviation-us-faa-part-107-small-uas
-      name: FAA Part 107 (small UAS rules); waivers for night and beyond-visual-line-of-sight flights; proposed BVLOS rule (Part 108)
+      name: FAA Part 107 (small UAS rules) and proposed Part 108 BVLOS rule
       area: Drone aviation (US)
       level: federal
       level_label: Federal (FAA); cities cannot generally regulate airspace but can control city-owned launch and landing sites
-      status: proposed
+      status: in_force
       covers: Pilot certification, altitude, flying over people, airspace permissions
-      falls_short: BVLOS and flights over people still need waivers; not designed for repeated autonomous fleets; pending rule status should be checked
-      sources: []
+      falls_short: Some operations need waivers or specific approvals; the FAA proposed a separate Part 108 rule for routine BVLOS flights in 2025.
+      sources:
+        - s-faa-part107
+        - s-faa-part108-proposal
     - id: g-drone-aviation-eu-uk-eu-regulation-2019
-      name: EU Regulation 2019/947 and 2019/945 (open, specific, certified categories); UK CAA UAS rules
+      name: EU drone rules (Regulations 2019/947 and 2019/945)
       area: Drone aviation (EU/UK)
       level: international
-      level_label: EU and national aviation authorities
+      level_label: EU and member-state aviation authorities
       status: in_force
       covers: Operator registration, risk assessment, Remote ID class markings
-      falls_short: Heavy paperwork for routine inspection; national differences
-      sources: []
+      falls_short: Higher-risk inspection flights can require specific operational authorization.
+      sources:
+        - s-easa-drone-rules
     - id: g-drones-in-other-regions-transport-canada
-      name: Transport Canada CARs Part IX; Japan's Civil Aeronautics Act (Level 4 flights from 2022); China's UAV flight management rules (2024); Singapore Air Navigation Act
+      name: Canadian Aviation Regulations Part IX (drones)
       area: Drones in other regions
       level: international
-      level_label: National
+      level_label: Canada
       status: in_force
       covers: Registration, flight zones, operator rules
-      falls_short: Rules differ and change quickly
-      sources: []
+      falls_short: Canadian requirements differ by the operation and aircraft; cities must check the applicable category.
+      sources:
+        - s-transport-canada-partix
     - id: g-bridge-and-asset-inspection-us-national
-      name: US National Bridge Inspection Standards (23 CFR 650 subpart C) and FHWA guidance; Japan's five-year close-inspection rule
+      name: US National Bridge Inspection Standards (23 CFR 650 subpart C) and FHWA guidance
       area: Bridge and asset inspection
       level: federal
       level_label: Federal/national with state or local owners
       status: in_force
       covers: Who must inspect, how often, qualifications
       falls_short: Allow tools in principle but do not set robot data-quality or AI validation standards
-      sources: []
+      sources:
+        - s-fhwa-nbis
     - id: g-pipeline-and-gas-safety-phmsa-49-cfr-par
-      name: PHMSA 49 CFR Parts 192 and 195; EU ATEX rules for explosive atmospheres
+      name: PHMSA pipeline safety rules (49 CFR Parts 192 and 195)
       area: Pipeline and gas safety
       level: federal
       level_label: Federal (PHMSA) with state regulators
       status: in_force
-      covers: Operation and testing of pipelines, equipment in hazardous areas
+      covers: Pipeline operation, integrity assessment and repair obligations
       falls_short: Not written for in-pipe robots doing repairs
-      sources: []
+      sources:
+        - s-phmsa-gas-integrity
     - id: g-workplace-safety-osha-confined-space-rul
-      name: OSHA confined-space rule (29 CFR 1910.146) and general duty clause; UK Confined Spaces Regulations 1997 and Health and Safety at Work Act; EU Machinery Regulation (EU) 2023/1230 (applies from 2027)
+      name: OSHA confined-space rule (29 CFR 1910.146) and EU Machinery Regulation 2023/1230
       area: Workplace safety
       level: federal
-      level_label: Federal (OSHA) and state plans; EU and national
+      level_label: Federal (OSHA) and EU
       status: in_force
-      covers: Worker entry, equipment safety, machine design
+      covers: OSHA regulates employee entry into permit-required spaces; the EU machinery rules apply from January 2027.
       falls_short: Do not cover human-robot teamwork or algorithm-driven work pace in detail
-      sources: []
+      sources:
+        - s-osha-confined-space
+        - s-eu-machinery-2023
     - id: g-product-liability-and-insurance-state-pr
-      name: State product-liability law; EU Product Liability Directive (revised); insurance requirements for drone operators
-      area: Product liability and insurance
-      level: state
-      level_label: State / national
-      status: in_force
-      covers: Who pays when a robot causes harm
-      falls_short: Unclear split between manufacturer, software provider, city and contractor
-      sources: []
+      name: EU Product Liability Directive 2024/2853
+      area: Product liability
+      level: international
+      level_label: EU
+      status: pending
+      covers: Liability for damage caused by defective products, including software components; applies to products placed on the market after December 9, 2026.
+      falls_short: It does not determine every question of operator negligence or city liability.
+      sources:
+        - s-eu-product-liability-2024
     - id: g-privacy-and-surveillance-state-drone-pri
-      name: State drone-privacy laws (e.g., Texas Government Code ch. 423, Florida's Freedom from Unwarranted Surveillance Act); state privacy statutes (CCPA); GDPR; UK data protection law
+      name: Texas and Florida drone-surveillance laws
       area: Privacy and surveillance
       level: state
-      level_label: State/national
+      level_label: State
       status: in_force
-      covers: Images of people and private property, retention and sharing
-      falls_short: Inspection images of buildings are often 'incidental data'; weak rules on retention and secondary police use
-      sources: []
+      covers: Restrictions and exceptions for using drones to capture images of people or private property.
+      falls_short: Scope and exceptions vary by state; operators need a local legal review.
+      sources:
+        - s-texas-drone-law
+        - s-florida-drone-law
     - id: g-local-rules-nyc-admin-code-restrictions
-      name: NYC Admin Code restrictions on aircraft take-off and landing; permits for sidewalk and street work; zoning
+      name: New York City drone take-off and landing permits
       area: Local rules
       level: city
       level_label: City
       status: in_force
-      covers: Where robots can launch, land or work
-      falls_short: Patchwork; cities lack authority over airspace
-      sources: []
+      covers: A city permit is required for the take-off or landing of an FAA-compliant drone within New York City.
+      falls_short: The city permit does not replace FAA flight requirements.
+      sources:
+        - s-nyc-drone-permits
     - id: g-critical-infrastructure-and-cyber-nis2-e
-      name: NIS2 (EU), CISA guidance and TSA pipeline security directives (US), national drone-bans near critical sites
+      name: EU NIS2 cybersecurity directive
       area: Critical-infrastructure and cyber
-      level: federal
-      level_label: Federal/national
+      level: international
+      level_label: EU covered entities
       status: in_force
-      covers: Security duties for operators, protection of sensitive sites
-      falls_short: Seldom mention inspection robots or robot supply chains
-      sources: []
+      covers: Cybersecurity risk management and reporting duties for covered entities and sectors.
+      falls_short: Whether a city or utility is covered depends on its role and national implementation.
+      sources:
+        - s-eu-nis2
     - id: g-ai-law-eu-ai-act-high-risk-status-if-rob
-      name: EU AI Act (high-risk status if robot is a safety component of regulated machinery); US sector-regulator and state-law approach; China's layered rules
+      name: EU AI Act high-risk status for safety components of regulated products
       area: AI law
       level: federal
       level_label: EU/national; federal and state in the US
       status: in_force
       covers: Risk management, transparency, human oversight
       falls_short: Most inspection robots are not clearly classed; timelines for high-risk rules have been shifting
-      sources: []
+      sources:
+        - s-eu-ai-act-regulated-products
     - id: g-accessibility-ada-and-equivalent-laws
       name: ADA and equivalent laws
       area: Accessibility
@@ -659,7 +688,8 @@ regulations:
       status: in_force
       covers: Sidewalk and facility access
       falls_short: No guidance on robots obstructing accessible routes
-      sources: []
+      sources:
+        - s-us-access-board-routes
   gaps:
     - Validation standards for AI defect detection, and who is responsible for a missed defect.
     - Rules for autonomous repair robots operating on live utilities or in public streets.
@@ -689,109 +719,109 @@ pins:
     place: New York City, NY
     lat: 40.71
     lng: -74.01
-    what: Skyline Robotics' Ozmo in façade work; ULC Robotics and utilities working on live-gas-main robots; drones for façade and bridge work
-    response_type: Local Law 11 façade inspections create demand; city restricts drone take-off and landing; utilities use permits and pilots
+    what: New York City allows permitted drones to support visual façade inspection
+    response_type: Drones can supplement, but do not replace, required hands-on façade checks
     tags: []
     approx: true
-    sources: []
-  - id: p-pittsburgh-pa
-    place: Pittsburgh, PA
-    lat: 40.44
-    lng: -80
-    what: RoadBotics (AI road-condition scoring) began here; sewer authority has used crawler robots
-    response_type: Use of data in capital planning; procurement-led adoption without bespoke robot law
-    tags: []
-    approx: true
-    sources: []
+    sources:
+      - s-f03-nyc-facade
   - id: p-minnesota-dot
     place: Minnesota DOT
     lat: 44.95
     lng: -93.09
-    what: Drone bridge inspection (Minnesota); driverless attenuator trucks (Colorado)
-    response_type: DOT programmes and FHWA guidance; small pilots before scaling
+    what: Minnesota DOT uses drones to support bridge inspection
+    response_type: MnDOT began with a bridge pilot and later expanded its drone fleet
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f03-mndot
   - id: p-colorado-dot
     place: Colorado DOT
     lat: 39.74
     lng: -104.99
-    what: Drone bridge inspection (Minnesota); driverless attenuator trucks (Colorado)
-    response_type: DOT programmes and FHWA guidance; small pilots before scaling
+    what: Colorado DOT tested autonomous truck-mounted attenuators
+    response_type: CDOT published a deployment toolkit for autonomous truck-mounted attenuators
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f03-cdot
   - id: p-leeds-uk
     place: Leeds, UK
     lat: 53.8
     lng: -1.55
-    what: University of Leeds Self-Repairing Cities research on drones that find and repair potholes and utility faults
+    what: University of Leeds researched drones and ground robots that could inspect and repair road damage; drone-mounted printing remained a laboratory test
     response_type: Research funding and trials; relies on existing CAA and highway rules
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f03-leeds
   - id: p-london-uk
     place: London, UK
     lat: 51.51
     lng: -0.13
-    what: Network Rail uses drones and inspection systems on tracks and structures
-    response_type: CAA operational authorisations plus health and safety law
+    what: Network Rail uses drones to inspect parts of the UK railway
+    response_type: Aerial inspection can reduce the need to send workers onto active tracks
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f03-networkrail
   - id: p-singapore
     place: Singapore
     lat: 1.35
     lng: 103.82
-    what: HDB drone façade checks; PUB and LTA robots for drains and viaducts; research via NUS and NTU
-    response_type: Government-led regulated sandbox, strict drone licensing, PDPA data rules
+    what: Singapore PUB has deployed autonomous drones for some closed-drain inspections
+    response_type: PUB is seeking ways to extend inspection to more drain types and sizes
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-g03-singapore-pub-drain-drones-1
   - id: p-tokyo-japan
     place: Tokyo, Japan
     lat: 35.68
     lng: 139.69
-    what: Bridge and tunnel inspection robots supported by the transport ministry's robot catalogue; Level 4 drone flights allowed from 2022
-    response_type: National five-year close-inspection law, government guidance that lets robots substitute for human close visual checks
+    what: Japan's transport ministry publishes a catalogue of technologies that support bridge and tunnel inspection
+    response_type: The catalogue helps inspectors select technologies; use of a robot does not automatically replace required inspection judgment
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f03-japan-mlit
   - id: p-shenzhen-china
     place: Shenzhen, China
     lat: 22.54
     lng: 114.06
-    what: Large drone ecosystem used for infrastructure and city management
-    response_type: Shenzhen low-altitude economy regulations (2023) and national UAV rules; city actively promoting use
+    what: Shenzhen's low-altitude infrastructure plan includes drone use for power-line, port, river, and park inspections.
+    response_type: City low-altitude economy legislation and an infrastructure plan for 2024–2026.
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-shenzhen-low-altitude-plan
   - id: p-montr-al-qc
     place: Montréal, QC
     lat: 45.5
     lng: -73.57
-    what: Hydro-Québec's LineScout and LineRanger line robots
-    response_type: Utility-led R&D under Transport Canada and provincial rules
+    what: Hydro-Québec developed LineScout and LineRanger robots for transmission-line inspection
+    response_type: Hydro-Québec describes the robots as an alternative to some high-risk line inspections
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f03-hydro
   - id: p-dubai-uae
     place: Dubai, UAE
     lat: 25.2
     lng: 55.27
-    what: Municipality and utilities use drones for inspection and building checks
-    response_type: Government-led authorisations and drone zones
+    what: Dubai Municipality has announced drone-supported field inspection work
+    response_type: The municipality announced a collaboration to develop drones and AI for field services
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f03-dubai-muni
   - id: p-g03-singapore-pub-drain-drones
     place: Singapore
     lat: 1.3521
     lng: 103.8198
     what: Singapore's water agency PUB flies autonomous drones through dark, GPS-denied closed drains to take images without sending people in, and is seeking robots to inspect the Deep Tunnel Sewerage System.
     response_type: PUB runs open innovation challenges for drain and tunnel inspection and says it will use a mix of robot types.
-    tags:
-      - global-cases
+    tags: []
     approx: true
     sources: *a1
 places:
@@ -829,6 +859,134 @@ scenarios: []
 war_games: []
 recommendation_candidate: null
 sources:
+  - id: s-easa-drone-rules
+    publisher: EASA
+    title: EU drone rules and standards
+    url: https://www.easa.europa.eu/en/domains/drones-air-mobility/rules-standards
+  - id: s-transport-canada-partix
+    publisher: Transport Canada
+    title: Canadian Aviation Regulations Part IX overview
+    url: https://tc.canada.ca/en/corporate-services/acts-regulations/list-regulations/canadian-aviation-regulations-sor-96-433/about-canadian-aviation-regulations-cars
+  - id: s-eu-product-liability-2024
+    publisher: EUR-Lex
+    title: Product Liability Directive 2024/2853
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32024L2853
+  - id: s-texas-drone-law
+    publisher: Texas Legislature
+    title: Texas Government Code chapter 423
+    url: https://statutes.capitol.texas.gov/Docs/GV/htm/GV.423.htm
+  - id: s-florida-drone-law
+    publisher: Florida Legislature
+    title: Florida Statutes section 934.50
+    url: https://www.flsenate.gov/Laws/Statutes/2026/934.50
+  - id: s-nyc-drone-permits
+    publisher: New York City Police Department
+    title: Permits for take-off and landing of unmanned aircraft
+    url: https://www.nyc.gov/site/nypd/services/law-enforcement/permits-uas-permits.page
+  - id: s-eu-nis2
+    publisher: EUR-Lex
+    title: NIS2 Directive 2022/2555
+    url: https://eur-lex.europa.eu/eli/dir/2022/2555/en
+  - id: s-vialytics-maribor
+    publisher: Vialytics
+    title: Road inspection in Maribor
+    url: https://www.vialytics.com/hubfs/230509-User-Story-Maribor-EN.pdf
+  - id: s-durst-ozmo-nyc
+    publisher: The Durst Organization
+    title: Ozmo window-cleaning robot deployment in New York
+    url: https://www.durst.org/news_items/5821
+  - id: s-epa-lahaina-sewer-robot
+    publisher: EPA
+    title: Robotic camera used to inspect Lahaina sewer lines
+    url: https://www.epa.gov/newsreleases/epa-completes-nighttime-operations-sanitary-sewer-lines-lahaina-march-2nd
+  - id: s-sellafield-spot
+    publisher: UK Government
+    title: Robot dogs at Sellafield
+    url: https://www.gov.uk/government/case-studies/how-are-robot-dogs-helping-clean-up-sellafield
+  - id: s-shenzhen-low-altitude-plan
+    publisher: Shenzhen Municipal Government
+    title: Low-altitude infrastructure development plan 2024–2026
+    url: https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_12305127.html
+  - id: s-faa-part107
+    publisher: FAA
+    title: Small UAS regulations, Part 107
+    url: https://www.faa.gov/newsroom/small-unmanned-aircraft-systems-uas-regulations-part-107
+  - id: s-faa-part108-proposal
+    publisher: FAA
+    title: Proposed Beyond Visual Line of Sight rule
+    url: https://www.faa.gov/newsroom/beyond-visual-line-sight-bvlos
+  - id: s-fhwa-nbis
+    publisher: FHWA
+    title: National Bridge Inspection Standards
+    url: https://www.fhwa.dot.gov/bridge/nbis.cfm
+  - id: s-phmsa-gas-integrity
+    publisher: PHMSA
+    title: Gas Transmission Integrity Management
+    url: https://www.phmsa.dot.gov/technical-resources/gas-transmission-integrity-management
+  - id: s-osha-confined-space
+    publisher: OSHA
+    title: Permit-required confined spaces
+    url: https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146
+  - id: s-eu-machinery-2023
+    publisher: EUR-Lex
+    title: Machinery Regulation 2023/1230
+    url: https://eur-lex.europa.eu/legal-content/EN/LSU/?uri=CELEX%3A32023R1230
+  - id: s-eu-ai-act-regulated-products
+    publisher: European Commission
+    title: High-risk AI in regulated products
+    url: https://ai-act-service-desk.ec.europa.eu/en/high-risk-ai-regulated-products
+  - id: s-us-access-board-routes
+    publisher: US Access Board
+    title: Guide to accessible routes
+    url: https://www.access-board.gov/files/ada/guides/accessible-routes.pdf
+  - id: s-f03-mndot
+    publisher: Minnesota Department of Transportation
+    title: Bridge inspection drones
+    url: https://www.dot.state.mn.us/aero/drones/index.html
+  - id: s-f03-fhwa-uas
+    publisher: Federal Highway Administration
+    title: National Bridge Inspection Standards Q&A on UAS
+    url: https://www.fhwa.dot.gov/bridge/nbis2022/qanda/08.cfm
+  - id: s-f03-phmsa-robots
+    publisher: Pipeline and Hazardous Materials Safety Administration
+    title: Report to Congress on distribution pipeline integrity assessments
+    url: https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2024-09/Report%20to%20Congress%20-%20Integrity%20Assessments%20of%20Distribution%20Pipelines.pdf
+  - id: s-f03-phmsa-inline
+    publisher: Pipeline and Hazardous Materials Safety Administration
+    title: Overview of pipeline integrity management
+    url: https://primis.phmsa.dot.gov/stakeholder-comms/IM/
+  - id: s-f03-noaa-auv
+    publisher: NOAA Ocean Exploration
+    title: What is an autonomous underwater vehicle?
+    url: https://oceanexplorer.noaa.gov/ocean-fact/auv/
+  - id: s-f03-cdot
+    publisher: Colorado Department of Transportation
+    title: Autonomous truck-mounted attenuator deployment toolkit
+    url: https://www.codot.gov/programs/innovativemobility/assets/mobility-tech-contents/atma-deployment-toolkit.pdf
+  - id: s-f03-leeds
+    publisher: University of Leeds
+    title: Research into robots that can repair roads
+    url: https://eps.leeds.ac.uk/news/article/5476/research-into-robots-that-can-repair-roads-shortlisted-for-prestigious-award
+  - id: s-f03-hydro
+    publisher: Hydro-Québec
+    title: Technological innovation in line robotics
+    url: https://www.hydroquebec.com/robots/en/
+  - id: s-f03-networkrail
+    publisher: Network Rail
+    title: Drones for railway inspection
+    url: https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/air-operations/drones-or-unmanned-aircraft-systems-uas/
+  - id: s-f03-nyc-facade
+    publisher: New York City Department of Buildings
+    title: Façade inspection technology report
+    url: https://www.nyc.gov/assets/buildings/pdf/fisp.pdf
+  - id: s-f03-japan-mlit
+    publisher: Japan Ministry of Land, Infrastructure, Transport and Tourism
+    title: Inspection support technology catalogue
+    url: https://www.mlit.go.jp/road/sisaku/inspection-support/
+  - id: s-f03-dubai-muni
+    publisher: Dubai Municipality
+    title: AI-driven urban management system launched
+    url: https://www.dm.gov.ae/ai-driven-urban-management-system-launched/
   - id: s-g03-singapore-pub-drain-drones-1
     publisher: PUB
     title: Smart Drain Inspector (Global Innovation Challenge 2023)

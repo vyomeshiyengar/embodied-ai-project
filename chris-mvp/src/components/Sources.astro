@@ -3,8 +3,8 @@
 import type { Sector } from '../lib/content';
 import { sourceMap } from '../lib/content';
 import { fmtDate } from '../lib/url';
-interface Props { ids?: string[]; sector: Sector; unconfirmed?: string[]; asOf?: string; compact?: boolean }
-const { ids = [], sector, unconfirmed = [], asOf, compact = false } = Astro.props;
+interface Props { ids?: string[]; sector: Sector; unconfirmed?: string[]; asOf?: string; compact?: boolean; illustrative?: boolean }
+const { ids = [], sector, unconfirmed = [], asOf, compact = false, illustrative = false } = Astro.props;
 const map = sourceMap(sector);
 const list = ids.map((id) => map.get(id)).filter(Boolean);
 ---
@@ -15,7 +15,9 @@ const list = ids.map((id) => map.get(id)).filter(Boolean);
   {list.map((s) => (
     <a class="src" href={s!.url} rel="noopener" target="_blank">{s!.publisher}{s!.published ? `, ${fmtDate(s!.published)}` : ''}<span class="visually-hidden"> (opens in a new tab): {s!.title}</span></a>
   ))}
-  {!list.length && <span class="chip pending" title="We haven't linked a source for this yet. It is hidden in the tested version.">Source pending</span>}
+  {!list.length && (illustrative
+    ? <span class="chip" title="A planning example, not a documented incident.">Illustrative scenario</span>
+    : <span class="chip pending" title="We haven't linked a source for this yet.">Source pending</span>)}
   {unconfirmed.length > 0 && <span class="chip pending" title={`Fact-check pending: ${unconfirmed.join('; ')}`}>Fact-check pending</span>}
   <span class="asof">As of {fmtDate(asOf ?? sector.as_of)}</span>
 </div>

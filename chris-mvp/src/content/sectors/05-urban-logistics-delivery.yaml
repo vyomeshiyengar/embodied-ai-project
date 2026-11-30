@@ -561,7 +561,7 @@ regulations:
       falls_short: National certification and insurance; the sources do not describe a role for cities in routes or sidewalk capacity.
       sources:
         - s-gr05-korea-robots-act-1
-      review: pending
+        - s-korea-motie-outdoor-robots-2023
     - id: g-gr05-japan-delivery-robots
       name: Road Traffic Act notification system for delivery robots
       level: international
@@ -571,7 +571,7 @@ regulations:
       falls_short: A notification, not a permit, so local authorities get limited say over where robots run.
       sources:
         - s-gr05-japan-delivery-robots-1
-      review: pending
+        - s-japan-meti-delivery-robot-rules
     - id: g-gr05-eu-u-space
       name: EU U-space Regulation 2021/664
       level: international
@@ -582,7 +582,6 @@ regulations:
       sources:
         - s-gr05-eu-u-space-1
         - s-gr05-eu-u-space-2
-      review: pending
   gaps:
     - "Incident reporting: no US rule requires sidewalk-robot operators to report collisions or near-misses publicly."
     - "Stop-and-identify duty: nothing requires a robot to stop after contact and display who operates it."
@@ -601,9 +600,9 @@ case_studies:
     pin_id: p-g05-shenzhen-meituan-drones
     fields:
       - label: What happened
-        text: Meituan drones deliver food to pickup kiosks in Shenzhen, including routes opened in 2024 in Central Park, Shenzhen Bay Park and Lianhua Hill Park. By the end of 2024 the company reported 53 routes and more than 400,000 deliveries across Chinese cities.
+        text: Meituan drones deliver food to pickup kiosks in Shenzhen, including a route serving Lianhua Hill Park.
       - label: Response
-        text: China's aviation regulator granted Meituan the country's first nationwide drone delivery licence in April 2025. Deliveries in parts of Shenzhen were paused at the regulator's request during the November 2026 APEC summit.
+        text: Shenzhen has designated drone delivery routes and pickup points in public areas.
       - label: When
         text: 2024-07
     sources: &a1
@@ -839,10 +838,9 @@ pins:
     place: Lianhua Hill Park, Shenzhen, China
     lat: 22.5531
     lng: 114.0567
-    what: Meituan drones deliver food to pickup kiosks in Shenzhen, including routes opened in 2024 in Central Park, Shenzhen Bay Park and Lianhua Hill Park. By the end of 2024 the company reported 53 routes and more than 400,000 deliveries across Chinese cities.
-    response_type: China's aviation regulator granted Meituan the country's first nationwide drone delivery licence in April 2025. Deliveries in parts of Shenzhen were paused at the regulator's request during the November 2026 APEC summit.
-    tags:
-      - global-cases
+    what: Meituan drones deliver food to pickup kiosks in Shenzhen, including a route serving Lianhua Hill Park.
+    response_type: Shenzhen has designated drone delivery routes and pickup points in public areas.
+    tags: []
     approx: false
     sources: *a1
   - id: p-g05-tokyo-nihonbashi-robots
@@ -851,8 +849,7 @@ pins:
     lng: 139.7745
     what: Uber Eats began robot food deliveries in central Tokyo with Cartken robots supervised by Mitsubishi Electric staff, starting in a small area around Nihonbashi on weekdays.
     response_type: Revised traffic rules from April 2023 let remotely monitored delivery robots use sidewalks across Japan as a type of sidewalk vehicle.
-    tags:
-      - global-cases
+    tags: []
     approx: false
     sources: *a2
 places:
@@ -920,6 +917,15 @@ scenarios: []
 war_games: []
 recommendation_candidate: null
 sources:
+  - id: s-korea-motie-outdoor-robots-2023
+    publisher: South Korean Ministry of Trade, Industry and Energy
+    title: Outdoor mobile robot era begins
+    url: https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/168138/view
+    published: 2023-11-16
+  - id: s-japan-meti-delivery-robot-rules
+    publisher: Japan Ministry of Economy, Trade and Industry
+    title: Delivery robot rules after April 2023
+    url: https://www.meti.go.jp/policy/economy/distribution/deliveryrobot/01_meti.pdf
   - id: s-g05-shenzhen-meituan-drones-1
     publisher: Shenzhen Government Online
     title: "Low-altitude economy: logistics"
@@ -930,9 +936,9 @@ sources:
     url: https://technode.com/2025/04/23/meituan-secures-chinas-first-nationwide-drone-delivery-license-ramping-up-competition-with-google-wing/
     published: 2025-04-23
   - id: s-g05-tokyo-nihonbashi-robots-1
-    publisher: Kyodo via MarketScreener
-    title: Uber Eats to start robot deliveries in central Tokyo
-    url: https://ca.marketscreener.com/quote/stock/THE-KODENSHA-CO-LTD-6494498/news/Uber-Eats-to-start-robot-deliveries-in-central-Tokyo-from-Wed-46093151/
+    publisher: Uber Japan
+    title: Uber Eats robot delivery launch in Tokyo
+    url: https://www.uber.com/jp/ja/newsroom/robot-delivery-launch/
     published: 2024-03
   - id: s-g05-tokyo-nihonbashi-robots-2
     publisher: Taipei Times (AFP)

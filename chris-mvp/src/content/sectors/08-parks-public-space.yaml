@@ -569,7 +569,7 @@ regulations:
       falls_short: Sets product safety for manufacturers; park rules on where machines may run stay with local authorities.
       sources:
         - s-gr08-eu-machinery-1
-      review: pending
+        - s-eu-machinery-consolidated
     - id: g-gr08-eu-u-space
       name: EU U-space Regulation 2021/664
       level: international
@@ -579,7 +579,6 @@ regulations:
       falls_short: Depends on each country designating U-space airspace.
       sources:
         - s-gr08-eu-u-space-1
-      review: pending
   gaps:
     - "Rules for the city's own drones over parks: NPS restricts drones in national parks, but most city parks have no equivalent for city-operated or DFR drones."
     - "Pre-deployment wildlife testing: there's no requirement to test mowers, drones or ground robots against wildlife before use."
@@ -814,8 +813,7 @@ pins:
     lng: 103.8435
     what: For two weeks from May 8, 2020, Spot walked a 3 km stretch of Bishan-Ang Mo Kio Park playing a recorded safe-distancing message and counting visitors with video analytics.
     response_type: The government said the robot was not for enforcement and was meant to reduce patrol staff and contact.
-    tags:
-      - global-cases
+    tags: []
     approx: false
     sources: *a1
 places:
@@ -888,6 +886,10 @@ scenarios: []
 war_games: []
 recommendation_candidate: null
 sources:
+  - id: s-eu-machinery-consolidated
+    publisher: EUR-Lex
+    title: Consolidated Regulation (EU) 2023/1230 on machinery
+    url: https://eur-lex.europa.eu/eli/reg/2023/1230/2026-07-27/eng
   - id: s-g08-singapore-spot-park-1
     publisher: GovTech Singapore
     title: NParks and SNDGG trial SPOT robot for safe distancing operations at Bishan-Ang Mo Kio Park

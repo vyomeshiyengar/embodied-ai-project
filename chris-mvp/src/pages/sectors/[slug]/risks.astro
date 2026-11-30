@@ -29,7 +29,7 @@ const typeName = new Map(s.types.map((t) => [t.id, t.name] as const));
 <Base title={`Risks: ${s.name}`} sector={s.slug} sectorPage="risks">
   <SectorFlow sector={s} step="risks" title="Risks" />
   <div class="container page">
-    <p class="risk-guide"><strong>Likely</strong> risks are problems cities could reasonably encounter as these systems are used. <strong>Black swan</strong> risks are unlikely but serious scenarios worth planning for, not predictions.</p>
+    <p class="risk-guide"><strong>Likely</strong> risks are problems cities could reasonably encounter as these systems are used. <strong>Black swan</strong> risks are unlikely but serious scenarios worth planning for, not predictions. Examples marked “Illustrative scenario” are planning exercises, not documented incidents.</p>
     {first ? (
       <div class="cats big" role="tablist" aria-label="Kinds of risk" data-switch>
         {groups.map((g) => <button role="tab" id={`tab-${g.key}`} aria-controls={`panel-${g.key}`} aria-selected={g.key === first ? 'true' : 'false'}>{g.label} <span class="n" data-group-count={g.key}>{g.risks.length}</span></button>)}
@@ -85,7 +85,7 @@ const typeName = new Map(s.types.map((t) => [t.id, t.name] as const));
                     </div>
                   )}
                   <dl class="facts">
-                    {r.case && <div><dt>{g.key === 'likely' ? 'Real case and response' : 'Happened, or nearly'}</dt><dd>{r.case}</dd></div>}
+                    {r.case && <div><dt>{r.case.startsWith('Illustrative scenario:') ? 'Planning example and possible response' : g.key === 'likely' ? 'Case and response' : 'Documented case'}</dt><dd>{r.case}</dd></div>}
                     {r.worse_over_time && <div><dt>What makes it worse</dt><dd>{r.worse_over_time}</dd></div>}
                   </dl>
                   <div class="applies">
@@ -94,7 +94,7 @@ const typeName = new Map(s.types.map((t) => [t.id, t.name] as const));
                       <ul>{r.type_ids.map((t) => <li><button type="button" class="tchip" data-tech-set={t}>{typeName.get(t)}</button></li>)}</ul>
                     )}
                   </div>
-                  <Sources ids={r.sources} sector={s} unconfirmed={r.unconfirmed} />
+                  <Sources ids={r.sources} sector={s} unconfirmed={r.unconfirmed} illustrative={!r.sources.length && r.case?.startsWith('Illustrative scenario:')} />
                 </article>
               ))}
             </div>

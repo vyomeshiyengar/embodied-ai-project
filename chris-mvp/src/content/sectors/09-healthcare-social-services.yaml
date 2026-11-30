@@ -583,7 +583,7 @@ case_studies:
     pin_id: p-g09-kenya-zipline
     fields:
       - label: What happened
-        text: Zipline opened its first Kenyan hub in Kisumu County in 2022 for on-demand deliveries of blood, vaccines and other medical supplies, later serving four counties in the Lake region.
+        text: Zipline and Kisumu County agreed in 2022 to establish drone deliveries of medical supplies. Kenya's health ministry reported drone delivery in Kisumu by 2024.
       - label: Response
         text: Drones in Kenya fall under the Civil Aviation (Unmanned Aircraft Systems) Regulations, 2020. Operators say some approvals are still slow.
       - label: When
@@ -813,18 +813,16 @@ pins:
     lng: 29.7559
     what: Rwanda launched a national drone delivery service with Zipline on Oct 14, 2016, flying blood from a hub in Muhanga to clinics that order by text message.
     response_type: The service grew to cover almost the whole country. A 2026 report found it helps, but only so much, as health needs go beyond delivery.
-    tags:
-      - global-cases
+    tags: []
     approx: true
     sources: *a1
   - id: p-g09-kenya-zipline
     place: Kisumu, Kenya
     lat: -0.0917
     lng: 34.768
-    what: Zipline opened its first Kenyan hub in Kisumu County in 2022 for on-demand deliveries of blood, vaccines and other medical supplies, later serving four counties in the Lake region.
+    what: Zipline and Kisumu County agreed in 2022 to establish drone deliveries of medical supplies. Kenya's health ministry reported drone delivery in Kisumu by 2024.
     response_type: Drones in Kenya fall under the Civil Aviation (Unmanned Aircraft Systems) Regulations, 2020. Operators say some approvals are still slow.
-    tags:
-      - global-cases
+    tags: []
     approx: true
     sources: *a2
 places:
@@ -895,14 +893,14 @@ sources:
     url: https://npr.org/2026/07/31/nx-s1-5867626/drone-delivery-helps-in-rwanda-but-only-so-much
     published: 2026-07-31
   - id: s-g09-kenya-zipline-1
-    publisher: DroneDJ
-    title: Zipline expands drone deliveries of medical supplies to Kenya
-    url: https://dronedj.com/2022/02/18/zipline-expands-drone-deliveries-of-medical-supplies-to-kenya/
+    publisher: Zipline
+    title: Zipline and Kisumu County seal partnership
+    url: https://www.zipline.com/newsroom/zipline-and-kisumu-county-seal-partnership
     published: 2022-02-18
   - id: s-g09-kenya-zipline-2
-    publisher: The Star (Kenya)
-    title: The silent aircrafts behind Kenya's fastest medical deliveries
-    url: https://www.the-star.co.ke/health/2025-11-15-the-silent-aircrafts-behind-kenyas-fastest-medical-deliveries
+    publisher: Kenya Ministry of Health
+    title: Primary Health Care Networks press release
+    url: https://health.go.ke/sites/default/files/2024-06/PRESS%20RELEASE_PRIMARY%20HEALTH%20NETWORKS%20Final.pdf
     published: 2025-11-15
   - id: s-f09-diligent-moxi2
     publisher: "Diligent Robotics"

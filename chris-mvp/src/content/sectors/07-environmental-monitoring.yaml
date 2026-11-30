@@ -130,130 +130,136 @@ types:
     where: "Air: over industrial zones, ports, traffic corridors, plumes"
     how: null
     uses: Measure PM2.5, NO2, ozone, VOCs at different heights; locate emission sources
-    running_in: Chinese cities and provinces (enforcement and source tracing); South Korean cities (fine-dust studies, reported); research in Europe
+    running_in: EPA's uncrewed-aircraft programme and research studies
     city_response: null
     progression: Autonomous plume-chasing, better miniaturised sensors, pairing with satellite and station data for source attribution
-    sources: []
+    sources:
+      - s-epa-uas-program
   - id: t-sensor-equipped-street-vehicles-and
     name: Sensor-equipped street vehicles and ground robots
     zone: sidewalk
     where: Streets, sidewalks, parks
     how: null
     uses: Block-level pollution maps from vehicles (e.g., Google Street View cars with Aclima sensors); mobile labs
-    running_in: Oakland, Copenhagen and London (Breathe London); Delhi (mobile monitoring labs)
+    running_in: Oakland, Copenhagen and London used sensor-equipped vehicles for street-level air maps
     city_response: null
-    progression: Continuous mapping by buses, refuse trucks and delivery robots; automatic calibration against reference stations
-    sources: []
+    progression: Repeated mobile sampling can fill gaps between fixed monitoring sites
+    sources:
+      - s-f07-edf-oakland
+      - s-f07-google-copenhagen
+      - s-f07-london-cityhall
   - id: t-methane-and-gas-leak-detection-robot
     name: Methane and gas-leak detection robots and drones
     zone: air
     where: Gas facilities, landfills, pipelines, urban mains
     how: null
     uses: Optical gas imaging and laser sensing to find leaks
-    running_in: Los Angeles area (Aliso Canyon response context), US oil and gas and landfill sites
+    running_in: Landfill methane survey work and oil and gas monitoring
     city_response: null
     progression: Routine autonomous patrols, quantification of leak size, city-scale mapping of leaks
-    sources: []
+    sources:
+      - s-epa-landfill-methane-drones
   - id: t-autonomous-surface-vessels-usvs
     name: Autonomous surface vessels (USVs)
     zone: water
     where: Lakes, reservoirs, rivers, harbours, coastlines
     how: null
     uses: Water-quality sampling, algae blooms, depth and shoreline mapping, illegal-discharge tracing
-    running_in: Chinese city lakes and rivers; Singapore (research robots in reservoirs); Saildrone ocean missions
+    running_in: Singapore PUB supported NUSwan reservoir research; NOAA supports autonomous surface-vessel studies
     city_response: null
-    progression: Persistent solar-powered fleets, swarm sampling, automatic alerts to utilities
-    sources: []
+    progression: Longer missions and better water-quality sampling remain active research areas
+    sources:
+      - s-f07-pub-nuswan
+      - s-f07-noaa-usv
   - id: t-underwater-vehicles-auv-gliders-rov
     name: Underwater vehicles (AUV, gliders, ROV)
     zone: water
     where: Coasts, harbours, estuaries, reservoirs
     how: null
     uses: Sediment, oxygen, salinity and contamination sampling; habitat survey
-    running_in: Port cities and research institutions worldwide
+    running_in: NOAA and its research partners use autonomous underwater vehicles and gliders
     city_response: null
-    progression: Long-endurance gliders, networked fleets, real-time data to coastal managers
-    sources: []
+    progression: Long-endurance glider missions and improved data links
+    sources:
+      - s-f07-noaa-auv
   - id: t-river-trash-interceptors-and-floatin
     name: River-trash interceptors and floating collectors
     zone: water
     where: Rivers and stormwater channels at city outlets
     how: null
     uses: Collect and measure plastic and debris; produce data on litter flow
-    running_in: Jakarta, Bangkok, Kingston (Jamaica), Santo Domingo and Los Angeles (Ballona Creek)
+    running_in: The Ocean Cleanup reports deployments in Jakarta, Kingston, Santo Domingo and Los Angeles County
     city_response: null
-    progression: Smarter sorting and measurement, links to storm forecasts and municipal clean-up crews
-    sources: []
+    progression: New designs and municipal partnerships are being tested
+    sources:
+      - s-f07-cleanup-deployments
   - id: t-wildfire-drones-and-ground-robots
     name: Wildfire drones and ground robots
     zone: air
     where: Forests, wildland-urban interface, burn areas
     how: null
     uses: Fire detection and mapping at night and through smoke, hotspot and spot-fire detection, post-fire hazard checks
-    running_in: California agencies (CAL FIRE, county fire departments, AI-camera networks such as ALERTCalifornia); fire services across Australia and Europe
+    running_in: CAL FIRE uses uncrewed aircraft in wildfire response; ALERTCalifornia provides a separate, fixed AI camera network
     city_response: null
-    progression: Drone-in-a-box stations launching on alert, drone swarms for mapping, robots that scout structure fires and cut firebreaks
-    sources: []
+    progression: Further drone integration and automated detection remain under development
+    sources:
+      - s-f07-calfire
+      - s-f07-alert
   - id: t-flood-and-storm-monitoring-drones-an
     name: Flood and storm monitoring drones and boats
     zone: air
     where: Rivers, streets during floods, coastlines
     how: null
-    uses: Water-extent mapping, rescue support, damage assessment, drain-blockage checks
-    running_in: Dutch water boards, Asian delta cities, US emergency management teams
+    uses: Flood measurement, water-extent mapping, and post-flood assessment
+    running_in: USGS flood-measurement research
     city_response: null
     progression: Automatic launch from rainfall forecasts, flood-depth estimation, support for evacuation routing
-    sources: []
+    sources:
+      - s-usgs-flood-uas
   - id: t-urban-heat-and-green-space-drones
     name: Urban heat and green-space drones
     zone: air
     where: Rooftops, parks, neighbourhoods
     how: null
     uses: Thermal mapping of heat islands, tree canopy and vegetation health
-    running_in: Singapore and US cities with heat-action plans (reported pilots)
+    running_in: Urban research pilots using drone thermal imagery
     city_response: null
     progression: Regular scans that guide tree planting and cooling programmes
-    sources: []
+    sources:
+      - s-urban-heat-uav-study
   - id: t-soil-and-contaminated-site-rovers
-    name: Soil and contaminated-site rovers
+    name: Contaminated-site ground robots
     zone: street
-    where: Brownfields, farmland near cities, landfills
+    where: Hazardous buildings and contaminated sites
     how: null
-    uses: Sampling soil, mapping contamination without human exposure
-    running_in: Environmental consultancies and agencies; Fukushima region
+    uses: Remote sampling and mapping in contaminated areas
+    running_in: UK government hazardous-incident recovery trials
     city_response: null
-    progression: Fully autonomous sampling grids, real-time lab-grade sensors
-    sources: []
+    progression: More reliable remote sampling and mapping
+    sources:
+      - s-uk-dstl-robot-sampling
   - id: t-radiation-and-hazardous-release-robo
     name: Radiation and hazardous-release robots
     zone: building
     where: Nuclear sites, industrial accidents, chemical spills
     how: null
     uses: Map radiation and chemical hazards before people enter
-    running_in: Fukushima (Japan), Chernobyl exclusion zone, UK nuclear sites (e.g., Sellafield)
+    running_in: TEPCO uses remotely operated robots at Fukushima Daiichi for work in high-radiation areas
     city_response: null
-    progression: More autonomy and teaming; city fire and hazmat teams carrying small robots
-    sources: []
+    progression: More autonomous navigation in hazardous spaces remains under development
+    sources:
+      - s-f07-tepco
   - id: t-biodiversity-and-wildlife-drones-and
     name: Biodiversity and wildlife drones and robots
     zone: air
     where: Parks, wetlands, coasts
     how: null
     uses: Count animals, track habitats, acoustic monitoring, detect invasive species
-    running_in: Park and wildlife agencies in many countries
+    running_in: US Geological Survey and wildlife research programmes
     city_response: null
     progression: AI species recognition, long-duration solar craft, eDNA sampling robots
-    sources: []
-  - id: t-noise-monitoring-mobile-units
-    name: Noise-monitoring mobile units
-    zone: street
-    where: Streets, airports, construction
-    how: null
-    uses: Mobile noise measurement and complaint investigation
-    running_in: Cities with noise action plans
-    city_response: null
-    progression: Automated complaint response
-    sources: []
+    sources:
+      - s-usgs-wildlife-drones
 risks:
   - id: r07-l-crash-or-fly-away-over-people-roads
     category: likely
@@ -266,7 +272,7 @@ risks:
     who_affected: Public, motorists (children, crowds at events)
     most_vulnerable: []
     worse_over_time: null
-    case: "A pollution drone drops onto a busy road. Response: routes away from people, parachutes, flight-planning rules"
+    case: "Illustrative scenario: A pollution drone drops onto a busy road. Response: routes away from people, parachutes, flight-planning rules"
     sources: []
     type_ids:
       - t-air-quality-drones
@@ -287,7 +293,7 @@ risks:
     who_affected: Residents of monitored areas, especially low-income or heavily policed neighbourhoods
     most_vulnerable: []
     worse_over_time: null
-    case: "Pollution mapping data reveals activity at a specific home or small business and is used against them. Response: purpose limits, no-identification rules, public data policy, independent oversight"
+    case: "Illustrative scenario: Pollution mapping data reveals activity at a specific home or small business and is used against them. Response: purpose limits, no-identification rules, public data policy, independent oversight"
     sources: []
     type_ids:
       - t-air-quality-drones
@@ -298,7 +304,6 @@ risks:
       - t-urban-heat-and-green-space-drones
       - t-soil-and-contaminated-site-rovers
       - t-biodiversity-and-wildlife-drones-and
-      - t-noise-monitoring-mobile-units
     all_types: false
   - id: r07-l-data-quality-poorly-calibrated-senso
     category: likely
@@ -312,13 +317,13 @@ risks:
     most_vulnerable: []
     worse_over_time: null
     case: "A map labels a neighbourhood as clean because sensors drifted. Response: calibration against reference stations, uncertainty shown on maps, open methods"
-    sources: []
+    sources:
+      - s-f07-epa-quality
     type_ids:
       - t-air-quality-drones
       - t-sensor-equipped-street-vehicles-and
       - t-methane-and-gas-leak-detection-robot
       - t-urban-heat-and-green-space-drones
-      - t-noise-monitoring-mobile-units
     all_types: false
   - id: r07-l-coverage-bias-robots-are-deployed-in
     category: likely
@@ -331,13 +336,12 @@ risks:
     who_affected: Poorer, peripheral and polluted communities (environmental justice areas)
     most_vulnerable: []
     worse_over_time: null
-    case: "Monitoring funds follow the data, so unmonitored areas get no action. Response: equity-weighted deployment plans"
+    case: "Illustrative scenario: Monitoring funds follow the data, so unmonitored areas get no action. Response: equity-weighted deployment plans"
     sources: []
     type_ids:
       - t-air-quality-drones
       - t-sensor-equipped-street-vehicles-and
       - t-urban-heat-and-green-space-drones
-      - t-noise-monitoring-mobile-units
     all_types: false
   - id: r07-l-interference-with-firefighting-aircr
     category: likely
@@ -351,7 +355,8 @@ risks:
     most_vulnerable: []
     worse_over_time: null
     case: "Hobby drones have repeatedly grounded firefighting aircraft in California; a monitoring drone could add to this. Response: automatic grounding on fire alert, shared airspace system, strict flight authorisation"
-    sources: []
+    sources:
+      - s-f07-calfire-incident
     type_ids:
       - t-wildfire-drones-and-ground-robots
     all_types: false
@@ -366,7 +371,7 @@ risks:
     who_affected: Residents at the wildland edge (elderly, remote communities, people without cars)
     most_vulnerable: []
     worse_over_time: null
-    case: "The model ignores an early smoke signature at night. Response: human verification, multiple sensor types, publish error rates"
+    case: "Illustrative scenario: The model ignores an early smoke signature at night. Response: human verification, multiple sensor types, publish error rates"
     sources: []
     type_ids:
       - t-wildfire-drones-and-ground-robots
@@ -382,7 +387,7 @@ risks:
     who_affected: Boaters, ports, fishers
     most_vulnerable: []
     worse_over_time: null
-    case: "An unlit autonomous vessel is struck in a harbour. Response: AIS transponders, lights, notices to mariners"
+    case: "Illustrative scenario: An unlit autonomous vessel is struck in a harbour. Response: AIS transponders, lights, notices to mariners"
     sources: []
     type_ids:
       - t-autonomous-surface-vessels-usvs
@@ -400,7 +405,7 @@ risks:
     who_affected: Wildlife, protected areas, local fisheries
     most_vulnerable: []
     worse_over_time: null
-    case: "Drones flush nesting birds; vessels disturb marine mammals. Response: wildlife-aware flight rules, seasonal restrictions, permits"
+    case: "Illustrative scenario: Drones flush nesting birds; vessels disturb marine mammals. Response: wildlife-aware flight rules, seasonal restrictions, permits"
     sources: []
     type_ids:
       - t-autonomous-surface-vessels-usvs
@@ -417,7 +422,7 @@ risks:
     who_affected: Wildlife, downstream communities
     most_vulnerable: []
     worse_over_time: null
-    case: "A storm overwhelms a barrier and releases collected waste. Response: storm modes, maintenance schedules, upstream prevention policy"
+    case: "Illustrative scenario: A storm overwhelms a barrier and releases collected waste. Response: storm modes, maintenance schedules, upstream prevention policy"
     sources: []
     type_ids:
       - t-river-trash-interceptors-and-floatin
@@ -433,7 +438,7 @@ risks:
     who_affected: Workers, neighbours, first responders
     most_vulnerable: []
     worse_over_time: null
-    case: "A robot not rated for explosive atmospheres sparks at a leaking facility. Response: intrinsically safe equipment, certification, human oversight"
+    case: "Illustrative scenario: A robot not rated for explosive atmospheres sparks at a leaking facility. Response: intrinsically safe equipment, certification, human oversight"
     sources: []
     type_ids:
       - t-methane-and-gas-leak-detection-robot
@@ -449,7 +454,7 @@ risks:
     who_affected: Response teams, nearby residents
     most_vulnerable: []
     worse_over_time: null
-    case: "A robot sticks in a contaminated corridor. Response: recovery plans, decontamination, redundant units"
+    case: "Illustrative scenario: A robot sticks in a contaminated corridor. Response: recovery plans, decontamination, redundant units"
     sources: []
     type_ids:
       - t-radiation-and-hazardous-release-robo
@@ -466,7 +471,7 @@ risks:
     who_affected: Whole city, emergency managers, public trust
     most_vulnerable: []
     worse_over_time: null
-    case: "Attackers inject fake flood readings that trigger evacuations, or a bad update grounds all drones during a wildfire. Response: signed updates, staged roll-outs, offline fallback crews, data-integrity checks"
+    case: "Illustrative scenario: Attackers inject fake flood readings that trigger evacuations, or a bad update grounds all drones during a wildfire. Response: signed updates, staged roll-outs, offline fallback crews, data-integrity checks"
     sources: []
     type_ids: []
     all_types: true
@@ -481,7 +486,7 @@ risks:
     who_affected: Businesses and residents affected by automated action
     most_vulnerable: []
     worse_over_time: null
-    case: "A model flags a factory for illegal emissions and an automatic penalty is issued in error. Response: human decision-maker, appeals process, evidence standards"
+    case: "Illustrative scenario: A model flags a factory for illegal emissions and an automatic penalty is issued in error. Response: human decision-maker, appeals process, evidence standards"
     sources: []
     type_ids: []
     all_types: true
@@ -496,7 +501,7 @@ risks:
     who_affected: Residents, critical sites
     most_vulnerable: []
     worse_over_time: null
-    case: "A monitoring drone is modified to carry a payload. Response: Remote ID, geofencing, counter-drone planning"
+    case: "Illustrative scenario: A monitoring drone is modified to carry a payload. Response: Remote ID, geofencing, counter-drone planning"
     sources: []
     type_ids:
       - t-air-quality-drones
@@ -517,7 +522,7 @@ risks:
     who_affected: First responders, people awaiting rescue
     most_vulnerable: []
     worse_over_time: null
-    case: "During a flood, communication networks go down and autonomous monitoring stops, while hobby and media drones fill the sky. Response: disaster airspace plans, satellite links, rugged local autonomy"
+    case: "Illustrative scenario: During a flood, communication networks go down and autonomous monitoring stops, while hobby and media drones fill the sky. Response: disaster airspace plans, satellite links, rugged local autonomy"
     sources: []
     type_ids:
       - t-wildfire-drones-and-ground-robots
@@ -536,7 +541,7 @@ risks:
     who_affected: Field monitoring staff, small agencies
     most_vulnerable: []
     worse_over_time: null
-    case: "A city cancels field work, then loses data when a vendor leaves. Response: retraining, open data formats, contract terms for data ownership"
+    case: "Illustrative scenario: A city cancels field work, then loses data when a vendor leaves. Response: retraining, open data formats, contract terms for data ownership"
     sources: []
     type_ids: []
     all_types: true
@@ -551,111 +556,125 @@ risks:
     who_affected: Operators, emergency teams
     most_vulnerable: []
     worse_over_time: null
-    case: "Smoke blinds optical sensors in a wildfire. Response: multi-sensor design, weather limits, human backup"
+    case: "Illustrative scenario: Smoke blinds optical sensors in a wildfire. Response: multi-sensor design, weather limits, human backup"
     sources: []
     type_ids: []
     all_types: true
 regulations:
   rules:
     - id: g-air-monitoring-and-standards-us-clean-ai
-      name: US Clean Air Act and EPA monitoring rules (40 CFR Part 58); EU Ambient Air Quality Directive (2008/50/EC, revised in 2024)
+      name: US EPA air monitoring rules (40 CFR Part 58); EU Ambient Air Quality Directive 2024/2881
       area: Air monitoring and standards
       level: federal
       level_label: Federal/EU with state or national environment agencies
       status: in_force
       covers: Official measurement methods, networks and limit values
       falls_short: Rules favour fixed reference stations; mobile and low-cost sensor data is not regulatory-grade; no standard for drone-based measurement
-      sources: []
+      sources:
+        - s-epa-monitor-network
+        - s-eu-air-quality-2024
     - id: g-water-us-clean-water-act-including-npdes
-      name: US Clean Water Act (including NPDES discharge permits) and Safe Drinking Water Act; EU Water Framework Directive
+      name: US Clean Water Act and NPDES discharge permits
       area: Water
       level: federal
-      level_label: Federal/EU with states and utilities
+      level_label: Federal with state permitting authorities
       status: in_force
       covers: Water-quality standards and discharge permits
       falls_short: Little guidance on using autonomous vessels or AI as evidence of violations
-      sources: []
+      sources:
+        - s-epa-npdes
     - id: g-drone-aviation-us-faa-part-107-and-bvlos
-      name: US FAA Part 107 and BVLOS waivers; EU Regulations 2019/947 and 2019/945; UK CAA rules; China's UAV flight management rules (2024); Japan's Level 4 flights
+      name: US FAA Part 107 and proposed Part 108 BVLOS rule
       area: Drone aviation
       level: federal
       level_label: National aviation authorities; cities limited to their own sites
       status: in_force
       covers: Pilot certification, flying zones, flights over people
-      falls_short: BVLOS and fleet operations still need case-by-case approval; emergency airspace coordination is weak
-      sources: []
+      falls_short: Routine BVLOS operations remain subject to existing approvals while Part 108 is a proposal.
+      sources:
+        - s-faa-part107
+        - s-faa-part108-proposal
     - id: g-parks-wildlife-and-habitat-us-endangered
-      name: US Endangered Species Act and Marine Mammal Protection Act; National Park Service drone restrictions; EU Birds and Habitats Directives
+      name: National Park Service drone restrictions
       area: Parks, wildlife and habitat
       level: federal
       level_label: Federal and state wildlife and park agencies
       status: in_force
-      covers: Protection of species and protected land, bans on harassment
+      covers: Limits on launching, landing, or operating drones in national park units, with exceptions and approvals.
       falls_short: Do not set out wildlife-aware flight or vessel standards for robots
-      sources: []
+      sources:
+        - s-nps-drones
     - id: g-maritime-and-waterways-colregs-collision
-      name: COLREGs (collision rules at sea); US Rivers and Harbors Act; UK Maritime Autonomous Surface Ship guidance; International Maritime Organization autonomous-ship rules (in development)
+      name: IMO Maritime Autonomous Surface Ships Code (2026)
       area: Maritime and waterways
       level: international
       level_label: National maritime authorities, port authorities, coast guards
       status: in_force
-      covers: Navigation duties, lights, lookout requirements
-      falls_short: Written for crewed ships; unclear for small unmanned craft in city waterways
-      sources: []
+      covers: A voluntary safety code for autonomous cargo ships, adopted in May 2026 and effective July 2026.
+      falls_short: It is non-mandatory and does not directly govern small municipal monitoring boats.
+      sources:
+        - s-imo-mass-code-2026
     - id: g-privacy-and-search-rules-us-fourth-amend
-      name: US Fourth Amendment case law (e.g., Kyllo v. United States on thermal imaging; Florida v. Riley on aerial observation); state drone-privacy laws; GDPR; China's Personal Information Protection Law and Data Security Law
+      name: EU General Data Protection Regulation (GDPR)
       area: Privacy and search rules
-      level: federal
-      level_label: State and federal courts; national data authorities
+      level: international
+      level_label: EU
       status: in_force
-      covers: Government sensing of private property and personal data
-      falls_short: Courts and laws did not anticipate persistent, high-resolution environmental scanning; rules differ widely
-      sources: []
+      covers: Processing personal data captured during monitoring, including identifiable images where the regulation applies.
+      falls_short: Data about air or water is not automatically personal data; the use and context matter.
+      sources:
+        - s-eu-gdpr
     - id: g-geospatial-and-data-law-china-s-surveyin
-      name: China's Surveying and Mapping Law; EU INSPIRE and Environmental Information Directive (2003/4/EC); US FOIA and state open-data laws
+      name: EU INSPIRE Directive 2007/2/EC
       area: Geospatial and data law
-      level: city
-      level_label: National, with city open-data policies
+      level: international
+      level_label: EU
       status: in_force
-      covers: Who may collect and share map data; public access to environmental information
-      falls_short: Open-data duties can clash with security and privacy limits; mapping restrictions can limit citizen science
-      sources: []
+      covers: Infrastructure for sharing spatial information relevant to environmental policy.
+      falls_short: It is not a general permit for drone surveying or a rule for every city dataset.
+      sources:
+        - s-eu-inspire
     - id: g-environmental-review-and-permits-us-nepa
-      name: US NEPA and state equivalents; local permits for work in rivers, parks and shorelines
+      name: US National Environmental Policy Act review
       area: Environmental review and permits
       level: federal
-      level_label: Federal, state, city
+      level_label: Federal
       status: in_force
-      covers: Review of projects with environmental impact
-      falls_short: Rarely applied to monitoring fleets, though they may disturb habitats
-      sources: []
+      covers: Federal agencies assess environmental effects of proposed federal actions when NEPA applies.
+      falls_short: A local monitoring fleet does not automatically trigger NEPA review.
+      sources:
+        - s-epa-nepa
     - id: g-workplace-safety-osha-rules-including-ha
-      name: OSHA rules (including hazardous-atmosphere rules); EU Machinery Regulation (EU) 2023/1230; ATEX rules for explosive atmospheres
+      name: OSHA permit-required confined-space rule and EU Machinery Regulation
       area: Workplace safety
       level: federal
       level_label: Federal/EU, national and state agencies
       status: in_force
-      covers: Worker safety and equipment standards
-      falls_short: Do not address human-robot field teams or algorithm-set workloads
-      sources: []
+      covers: Worker entry into hazardous confined spaces; the EU machinery rules apply from January 2027.
+      falls_short: Which rule applies depends on the task, workplace, and robot.
+      sources:
+        - s-osha-confined-space
+        - s-eu-machinery-2023
     - id: g-product-liability-and-insurance-state-pr
-      name: State product-liability law; EU Product Liability Directive (revised); drone insurance rules
+      name: EU Product Liability Directive 2024/2853
       area: Product liability and insurance
-      level: state
-      level_label: State / national
-      status: in_force
-      covers: Responsibility for harm from robots
-      falls_short: Unclear who is liable when AI misreads data and a decision causes harm
-      sources: []
+      level: international
+      level_label: EU
+      status: pending
+      covers: Liability for damage caused by defective products, including software components; applies to products placed on the market after December 9, 2026.
+      falls_short: It does not decide every question about a city's use of sensor data.
+      sources:
+        - s-eu-product-liability-2024
     - id: g-ai-and-cyber-eu-ai-act-may-classify-some
-      name: EU AI Act (may classify some systems as high-risk, e.g., safety components of critical infrastructure); NIS2; US sector rules and state AI laws
+      name: EU AI Act high-risk rules for safety components of critical infrastructure
       area: AI and cyber
-      level: federal
-      level_label: EU/national; federal and state in the US
+      level: international
+      level_label: EU
       status: in_force
-      covers: Risk management, transparency, human oversight, security
-      falls_short: Environmental monitoring is not clearly named; timelines for high-risk rules have been shifting
-      sources: []
+      covers: AI used as a safety component in the management or operation of certain critical infrastructure can be high risk.
+      falls_short: An environmental sensor alone is not automatically a high-risk AI system; its intended use matters.
+      sources:
+        - s-eu-ai-act-critical-infra
   gaps:
     - Limits on surveillance, retention and secondary use of high-resolution environmental data.
     - Wildlife and habitat standards for drones and vessels.
@@ -685,38 +704,43 @@ pins:
     place: Beijing, China
     lat: 39.9
     lng: 116.41
-    what: Drones used to find and trace air pollution sources for enforcement
-    response_type: National environment ministry directs enforcement; UAV rules and mapping law apply
+    what: Beijing's environmental enforcement authority reported using drone patrols with other monitoring tools to find abnormal emissions.
+    response_type: Environmental enforcement and follow-up inspections.
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-beijing-enforcement-drones
   - id: p-hebei-china
     place: Hebei, China
     lat: 38.04
     lng: 114.51
-    what: Drones used to find and trace air pollution sources for enforcement
-    response_type: National environment ministry directs enforcement; UAV rules and mapping law apply
+    what: China's environment ministry used drones and infrared imaging to inspect air-pollution controls in Handan, Hebei.
+    response_type: Enforcement inspection reported in 2015.
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-mee-handan-drones
   - id: p-shenzhen-china
     place: Shenzhen, China
     lat: 22.54
     lng: 114.06
-    what: Drones and unmanned boats in city management and environmental work, supported by an active low-altitude economy programme
-    response_type: Shenzhen low-altitude economy regulations (2023); city actively promotes use
+    what: Shenzhen's 2024–2026 low-altitude infrastructure plan includes drone inspection of rivers, reservoirs, shorelines, and parks.
+    response_type: City low-altitude development plan and legislation.
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-shenzhen-low-altitude-plan
   - id: p-singapore
     place: Singapore
     lat: 1.35
     lng: 103.82
-    what: PUB and university robots for water monitoring in reservoirs and waterways; drones for environmental and heat studies
-    response_type: Government-led trials, strict drone licensing, PDPA data rules
+    what: PUB deployed drones to monitor reservoirs, while university researchers studied robotic water sampling
+    response_type: PUB obtained aviation approval for its reservoir-monitoring drone operations
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f07-pub-reservoir
+      - s-f07-pub-nuswan
   - id: p-oakland-ca
     place: Oakland, CA
     lat: 37.8
@@ -725,7 +749,8 @@ pins:
     response_type: Research partnership and public data release, not regulatory monitoring
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f07-edf-oakland
   - id: p-london-uk
     place: London, UK
     lat: 51.51
@@ -734,7 +759,8 @@ pins:
     response_type: City-led network using low-cost sensors alongside official monitoring; mayoral air quality policy
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f07-london-cityhall
   - id: p-copenhagen-denmark
     place: Copenhagen, Denmark
     lat: 55.68
@@ -743,43 +769,49 @@ pins:
     response_type: Used for planning and public information
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f07-google-copenhagen
   - id: p-delhi-india
     place: Delhi, India
     lat: 28.61
     lng: 77.21
-    what: Mobile monitoring labs and research drones for pollution mapping
-    response_type: Used in source-apportionment studies and pollution action planning
+    what: Delhi's air-pollution programme includes a mobile monitoring van for source-apportionment and hotspot assessment.
+    response_type: Government air-pollution mitigation plan.
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-delhi-air-mitigation
   - id: p-california-statewide
     place: California (statewide)
     lat: 38.58
     lng: -121.49
-    what: Drones and AI-camera networks for wildfire detection and mapping
+    what: CAL FIRE uses drones in wildfire response; separately, ALERTCalifornia uses fixed AI cameras to flag possible fires
     response_type: State and county programmes; FAA rules; firefighting airspace restrictions
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f07-calfire
+      - s-f07-alert
   - id: p-los-angeles-ca
     place: Los Angeles, CA
     lat: 34.05
     lng: -118.24
-    what: Ballona Creek river-trash interceptor; methane-leak monitoring in the wider region
+    what: The Ocean Cleanup deployed Interceptor 007 in Ballona Creek in 2022
     response_type: City and county public works with environmental agencies
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f07-cleanup-la
   - id: p-jakarta-indonesia
     place: Jakarta, Indonesia
     lat: -6.21
     lng: 106.85
-    what: Ocean Cleanup Interceptors in the city's rivers
+    what: The Ocean Cleanup deployed Interceptor 001 in Jakarta's Cengkareng Drain
     response_type: Public-private pilot with municipal support
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-g07-jakarta-interceptor-1
   - id: p-fukushima-daiichi-japan
     place: Fukushima Daiichi, Japan
     lat: 37.4211
@@ -788,24 +820,25 @@ pins:
     response_type: National government and utility programme, long-running
     tags: []
     approx: false
-    sources: []
+    sources:
+      - s-f07-tepco
   - id: p-netherlands-water-boards
     place: Netherlands (water boards)
     lat: 52.13
     lng: 5.29
-    what: Drones and boats for flood and water-level monitoring
-    response_type: Regional water authority programmes under national and EU rules
+    what: Waternet has researched sampling by flying and boating drones
+    response_type: Waternet describes these as research tools for water-quality monitoring
     tags: []
     approx: true
-    sources: []
+    sources:
+      - s-f07-waternet
   - id: p-g07-jakarta-interceptor
     place: Cengkareng Drain, Jakarta, Indonesia
     lat: -6.1027
     lng: 106.7336
     what: The Ocean Cleanup's first Interceptor, an automated solar-powered barge, collected floating plastic near the mouth of Jakarta's Cengkareng Drain from 2019.
     response_type: Indonesia and the Netherlands endorsed further deployments. Independent reporters found it stalled after heavy rain in early 2020.
-    tags:
-      - global-cases
+    tags: []
     approx: true
     sources: *a1
 places:
@@ -849,6 +882,162 @@ scenarios: []
 war_games: []
 recommendation_candidate: null
 sources:
+  - id: s-faa-part107
+    publisher: FAA
+    title: Small UAS regulations, Part 107
+    url: https://www.faa.gov/newsroom/small-unmanned-aircraft-systems-uas-regulations-part-107
+  - id: s-faa-part108-proposal
+    publisher: FAA
+    title: Proposed Beyond Visual Line of Sight rule
+    url: https://www.faa.gov/newsroom/beyond-visual-line-sight-bvlos
+  - id: s-eu-gdpr
+    publisher: EUR-Lex
+    title: General Data Protection Regulation 2016/679
+    url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  - id: s-eu-inspire
+    publisher: EUR-Lex
+    title: INSPIRE Directive 2007/2/EC
+    url: https://eur-lex.europa.eu/eli/dir/2007/2/oj
+  - id: s-epa-nepa
+    publisher: EPA
+    title: National Environmental Policy Act review process
+    url: https://www.epa.gov/nepa/national-environmental-policy-act-review-process
+  - id: s-osha-confined-space
+    publisher: OSHA
+    title: Permit-required confined spaces
+    url: https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146
+  - id: s-eu-machinery-2023
+    publisher: EUR-Lex
+    title: Machinery Regulation 2023/1230
+    url: https://eur-lex.europa.eu/eli/reg/2023/1230/en
+  - id: s-eu-product-liability-2024
+    publisher: EUR-Lex
+    title: Product Liability Directive 2024/2853
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A32024L2853
+  - id: s-epa-uas-program
+    publisher: EPA
+    title: EPA Unmanned Aircraft Systems Program
+    url: https://www.epa.gov/geospatial/epa-unmanned-aircraft-systems-uas-program
+  - id: s-usgs-flood-uas
+    publisher: US Geological Survey
+    title: Measuring floods with uncrewed aircraft
+    url: https://eros.usgs.gov/doi-remote-sensing-activities/2025/usgs/novel-and-safer-way-measure-floods-uas
+  - id: s-urban-heat-uav-study
+    publisher: Remote Sensing
+    title: Surface heat monitoring with high-resolution UAV thermal imaging
+    url: https://www.mdpi.com/2072-4292/16/5/930
+  - id: s-uk-dstl-robot-sampling
+    publisher: UK Government
+    title: Robotic systems in hazardous-incident recovery trial
+    url: https://www.gov.uk/government/news/dstl-assesses-robotic-systems-in-hazardous-incident-recovery-trial
+  - id: s-beijing-enforcement-drones
+    publisher: Beijing Municipal Government
+    title: Environmental enforcement briefing, 2025
+    url: https://www.beijing.gov.cn/ywdt/gzdt/202504/t20250408_4060128.html
+  - id: s-mee-handan-drones
+    publisher: China Ministry of Ecology and Environment
+    title: Drone enforcement inspection in Handan, Hebei
+    url: https://www.mee.gov.cn/gkml/sthjbgw/qt/201505/t20150518_301736_wh.htm
+  - id: s-shenzhen-low-altitude-plan
+    publisher: Shenzhen Municipal Government
+    title: Low-altitude infrastructure development plan 2024–2026
+    url: https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_12305127.html
+  - id: s-delhi-air-mitigation
+    publisher: Delhi Government
+    title: Air Pollution Mitigation Plan
+    url: https://environment.delhi.gov.in/sites/default/files/environment/circulars-orders/air_pollution_mitigation_plan.pdf
+  - id: s-epa-landfill-methane-drones
+    publisher: EPA
+    title: Detecting landfill methane emissions with drones
+    url: https://www.epa.gov/lmop/webinar-detecting-landfill-methane-emissions-drones
+  - id: s-usgs-wildlife-drones
+    publisher: US Geological Survey
+    title: Uncrewed aircraft in wildlife research
+    url: https://pubs.usgs.gov/publication/70178642
+  - id: s-epa-monitor-network
+    publisher: EPA
+    title: Requirements for EPA air monitoring network
+    url: https://www.epa.gov/outdoor-air-quality-data/can-i-include-my-monitor-epas-monitoring-network
+  - id: s-eu-air-quality-2024
+    publisher: EUR-Lex
+    title: Ambient Air Quality Directive 2024/2881
+    url: https://eur-lex.europa.eu/legal-content/EN/LSU/?uri=CELEX%3A32024L2881
+  - id: s-epa-npdes
+    publisher: EPA
+    title: NPDES under the Clean Water Act
+    url: https://www.epa.gov/npdes/about-npdes
+  - id: s-nps-drones
+    publisher: National Park Service
+    title: Uncrewed aircraft in national parks
+    url: https://www.nps.gov/articles/uncrewed-aircraft-in-the-national-parks.htm
+  - id: s-imo-mass-code-2026
+    publisher: International Maritime Organization
+    title: IMO adopts autonomous ships code
+    url: https://www.imo.org/en/mediacentre/pressbriefings/pages/imo-adopts-mass-code.aspx
+  - id: s-eu-ai-act-critical-infra
+    publisher: European Commission
+    title: AI Act critical infrastructure scope
+    url: https://ai-act-service-desk.ec.europa.eu/en/critical-infrastructure
+  - id: s-f07-edf-oakland
+    publisher: Environmental Defense Fund
+    title: Understanding air pollution in Oakland
+    url: https://www.edf.org/airqualitymaps/oakland
+  - id: s-f07-google-copenhagen
+    publisher: Google
+    title: Measuring air quality in Copenhagen
+    url: https://blog.google/company-news/inside-google/around-the-globe/google-europe/breath-fresh-air-measuring-air-quality-copenhagen/
+  - id: s-f07-london-cityhall
+    publisher: London City Hall
+    title: Breathe London air-quality sensor network decision
+    url: https://www.london.gov.uk/decisions/md2587-breathe-london-air-quality-sensor-network
+  - id: s-f07-pub-nuswan
+    publisher: PUB Singapore
+    title: Intelligent Watershed Management research highlights
+    url: https://www.pub.gov.sg/-/media/Images/Feature/Content-Pages/Resources/R-and-D/vol7.pdf
+  - id: s-f07-noaa-usv
+    publisher: NOAA Ocean Exploration
+    title: Uncrewed surface vessels
+    url: https://oceanexplorer.noaa.gov/technology/usv/
+  - id: s-f07-noaa-auv
+    publisher: NOAA Ocean Service
+    title: What is an ocean glider?
+    url: https://oceanservice.noaa.gov/facts/ocean-gliders.html
+  - id: s-f07-cleanup-deployments
+    publisher: The Ocean Cleanup
+    title: Interceptor deployment locations
+    url: https://theoceancleanup.com/faq/where-are-your-interceptors-currently-deployed/
+  - id: s-f07-calfire
+    publisher: CAL FIRE
+    title: Aviation program
+    url: https://www.fire.ca.gov/what-we-do/fire-protection/aviation-program
+  - id: s-f07-alert
+    publisher: ALERTCalifornia, UC San Diego
+    title: Research and technology
+    url: https://alertcalifornia.org/technology/
+  - id: s-f07-tepco
+    publisher: TEPCO
+    title: Robots used in Fukushima Daiichi decommissioning
+    url: https://www.tepco.co.jp/en/hd/decommission/towards_decommissioning/Things_you_should_know_more_about_decommissioning/answer-06-e.html
+  - id: s-f07-epa-quality
+    publisher: US Environmental Protection Agency
+    title: Quality assurance for air sensors
+    url: https://www.epa.gov/air-sensor-toolbox/quality-assurance-air-sensors
+  - id: s-f07-calfire-incident
+    publisher: CAL FIRE
+    title: Timber Fire incident updates
+    url: https://www.fire.ca.gov/incidents/2026/8/8/timber-fire
+  - id: s-f07-pub-reservoir
+    publisher: PUB Singapore
+    title: Autonomous drones for reservoir monitoring
+    url: https://www.pub.gov.sg/Resources/News-Room/PressReleases/2021/05/PUB-to-deploy-autonomous-drones-to-enhance-reservoir-monitoring
+  - id: s-f07-cleanup-la
+    publisher: The Ocean Cleanup
+    title: Interceptor 007 in Ballona Creek
+    url: https://theoceancleanup.com/media-gallery/tackling-los-angeles-plastic-problem/
+  - id: s-f07-waternet
+    publisher: Waternet
+    title: eDNA and 3D water quality research
+    url: https://www.waternet.nl/innovatie/Technologie/edna-en-3d-waterkwaliteit/
   - id: s-g07-jakarta-interceptor-1
     publisher: The Ocean Cleanup
     title: Indonesia enters new agreement with the Netherlands and The Ocean Cleanup to reduce marine debris from rivers

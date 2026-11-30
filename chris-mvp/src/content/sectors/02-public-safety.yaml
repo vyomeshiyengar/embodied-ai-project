@@ -106,10 +106,11 @@ types:
     where: Inside buildings, SWAT scenes
     how: null
     uses: Clear rooms before officers enter, talk to suspects, break windows
-    running_in: Many SWAT teams (BRINC, Skydio)
+    running_in: BRINC markets indoor tactical drones to police and first responders
     city_response: Fewer officers entering blind; questions about drones that can break glass or carry payloads
-    progression: Swarms, autonomous room mapping
-    sources: []
+    progression: Indoor mapping and improved obstacle awareness
+    sources:
+      - s-f02-brinc-lemur
   - id: t-event-and-overwatch-drones-tethered
     name: Event and overwatch drones (tethered)
     zone: air
@@ -146,6 +147,7 @@ types:
     progression: Better manipulation arms, more autonomy
     sources:
       - s-fortune-sf-bans-killer-robots
+      - s-dallas-city-manager-2016-robot
   - id: t-robot-dogs-quadrupeds
     name: Robot dogs (quadrupeds)
     zone: street
@@ -158,8 +160,7 @@ types:
     sources:
       - s-eweek-san-bernardino-county-fire-robot-d
       - s-nbc-new-york-ny-and-ma-armed-robot-bills
-    unconfirmed:
-      - NYPD Digidog history (2021 drop, 2023 return)
+      - s-nyc-doi-2024-digidog
   - id: t-firefighting-robots
     name: Firefighting robots
     zone: building
@@ -177,10 +178,11 @@ types:
     where: Collapsed buildings, floods, mines
     how: null
     uses: Find survivors, map voids
-    running_in: Urban search and rescue teams; Ukraine
-    city_response: Mostly research and specialized teams
-    progression: Snake and legged robots with AI victim detection
-    sources: []
+    running_in: Emergency-response training and research programmes
+    city_response: Teams test mobility and sensing before using robots in dangerous environments
+    progression: More capable sensing and navigation for collapsed structures
+    sources:
+      - s-nist-response-robots
   - id: t-emergency-service-ground-robots-in-c
     name: Emergency service ground robots in conflict zones
     zone: street
@@ -200,10 +202,11 @@ types:
     where: Airspace to homes and remote areas
     how: null
     uses: Defibrillators, blood, medicines
-    running_in: Sweden (Everdrone AED pilots)
-    city_response: Faster cardiac arrest response in trials
+    running_in: Everdrone AED service in Sweden
+    city_response: Integrate drone delivery with dispatch and bystander training
     progression: Integrated with 911 dispatch
-    sources: []
+    sources:
+      - s-f02-everdrone-aed
   - id: t-autonomous-security-robots-for-polic
     name: Autonomous security robots for police
     zone: park
@@ -318,8 +321,7 @@ risks:
       - s-fortune-sf-bans-killer-robots
       - s-cbs-sf-10-1-vote
       - s-nyc-council-int-871-2026
-    unconfirmed:
-      - Dallas 2016 bomb robot use
+      - s-dallas-city-manager-2016-robot
     type_ids:
       - t-bomb-disposal-eod-robots
       - t-robot-dogs-quadrupeds
@@ -378,7 +380,7 @@ risks:
     most_vulnerable:
       - Small and rural towns
     worse_over_time: Costs of compliance, cyber and replacement fleets
-    case: "Volunteer fire departments and nonprofit SAR teams usually don't qualify for the public aircraft waiver. Paul): small cities have no budget for security staff"
+    case: "Illustrative scenario: A small agency buys a robot or drone but cannot fund training, maintenance, and monitoring. No study was found to validate a likelihood rating for this scenario."
     sources: []
     type_ids: []
     all_types: true
@@ -527,7 +529,8 @@ regulations:
       status: in_force
       covers: Drones broadcast ID and location
       falls_short: Bad actors can disable it; police need receivers
-      sources: []
+      sources:
+      - s-f02-faa-remoteid
     - id: g-safer-skies-act-fy2026-ndaa-doj-dhs-inte
       name: Safer Skies Act (FY2026 NDAA) + DOJ/DHS interim rule (July 1, 2026)
       level: federal
@@ -556,7 +559,8 @@ regulations:
       status: in_force
       covers: Limits federal purchase and federal funding of drones from covered foreign companies
       falls_short: Pushes grant-funded local agencies off Chinese drones; no privacy content
-      sources: []
+      sources:
+      - s-f02-asda-far
     - id: g-fourth-amendment-case-law-e-g-leaders-of
       name: Fourth Amendment case law (e.g., Leaders of a Beautiful Struggle v. Baltimore, 4th Cir. 2021)
       level: federal
@@ -564,7 +568,8 @@ regulations:
       status: in_force
       covers: Persistent aerial surveillance of a city can be an unconstitutional search
       falls_short: Few rulings on DFR; standards vary by circuit
-      sources: []
+      sources:
+      - s-f02-baltimore-court
     - id: g-state-drone-surveillance-laws-e-g-florid
       name: State drone surveillance laws (e.g., Florida's Freedom from Unwarranted Surveillance Act; Texas Gov't Code ch. 423)
       level: state
@@ -572,17 +577,19 @@ regulations:
       status: in_force
       covers: When police need warrants, allowed exceptions, image rules
       falls_short: Patchwork; many exceptions; written before DFR
-      sources: []
+      sources:
+      - s-florida-statute-934-50
+      - s-f02-texas-drone-law
     - id: g-state-bans-on-government-use-of-chinese
-      name: State bans on government use of Chinese drones (e.g., Florida 2023)
+      name: Florida approved-manufacturer rule for government drones
       level: state
       level_label: State
       status: in_force
-      covers: Approved-manufacturer lists
+      covers: Government agencies must use drones from approved manufacturers; the statute required discontinuing other drones by January 2023.
       falls_short: Forced costly fleet replacements
-      sources: []
-      unconfirmed:
-        - Florida's 2023 ban on government use of Chinese drones
+      sources:
+        - s-florida-statute-934-50
+        - s-florida-drone-security-rule
     - id: g-california-ab-481-military-equipment-use
       name: California AB 481 (military equipment use policies)
       level: city
@@ -599,7 +606,10 @@ regulations:
       status: in_force
       covers: Impact reports, use policies, annual reporting before using surveillance tech
       falls_short: Only some cities; enforcement weak; disclosure is not control
-      sources: []
+      sources:
+      - s-f02-nyc-post
+      - s-f02-oakland-surveillance
+      - s-f02-seattle-surveillance
     - id: g-armed-robot-bills-nyc-int-871-2026-asimo
       name: 'Armed robot bills: NYC Int. 871-2026 "Asimov Act"; NY State A399; Massachusetts bill (passed House)'
       level: city
@@ -626,18 +636,19 @@ regulations:
       status: in_force
       covers: When force is allowed
       falls_short: Almost none address robots directly
-      sources: []
+      sources:
+      - s-f02-doj-useforce
     - id: g-gr02-eu-ai-act-rbi
-      name: EU AI Act ban on real-time remote biometric identification by police
+      name: EU AI Act restrictions on real-time biometric identification by police
       level: international
       level_label: European Union
       status: in_force
-      covers: Since February 2, 2025, police may not use real-time remote biometric identification in publicly accessible spaces, apart from narrow exceptions (targeted searches for victims or missing persons, preventing specific threats, locating suspects of serious crimes). Applies to cameras on drones and robots as much as fixed cameras.
+      covers: Since February 2, 2025, real-time remote biometric identification in publicly accessible spaces for law enforcement is prohibited except in narrowly defined circumstances. The rule concerns the use of the system, regardless of whether a camera is fixed or carried by a drone or robot.
       falls_short: The exceptions are broad enough to need national rules and authorisations; the ban covers use, not placing such systems on the market.
       sources:
         - s-gr02-eu-ai-act-rbi-1
         - s-gr02-eu-ai-act-rbi-2
-      review: pending
+        - s-eu-ai-act-article-5
   gaps:
     - A national standard for DFR flight purposes, data retention and AI analytics (privacy is left to each city).
     - Any clear rule on whether robots may use force, outside a few cities' policies.
@@ -859,11 +870,12 @@ pins:
     place: Arlington, TX
     lat: 32.74
     lng: -97.11
-    what: DFR with 1.5-mile radius
+    what: Arlington Police operate a drone-as-first-responder program and publish a public mission dashboard
     response_type: FAA waiver
     tags:
       - Drones
-    sources: []
+    sources:
+      - s-f02-arlington-dfr
   - id: p-new-york-ny
     place: New York, NY
     lat: 40.71
@@ -886,7 +898,8 @@ pins:
     response_type: Court ruling
     tags:
       - Privacy
-    sources: []
+    sources:
+      - s-f02-baltimore-court
   - id: p-kansas-city-mo
     place: Kansas City, MO
     lat: 39.1
@@ -929,25 +942,24 @@ pins:
     tags:
       - Fire
       - International
-    sources: []
+    sources:
+      - s-f02-colossus
   - id: p-g02-singapore-xavier
     place: Toa Payoh Central, Singapore
     lat: 1.3324
     lng: 103.8478
     what: For three weeks from Sept 5, 2021, the government's ground robot Xavier patrolled Toa Payoh Central to spot smoking in banned areas, illegal hawking and badly parked bicycles, with officers able to speak through it remotely.
     response_type: Five agencies ran the trial. The government said the robot would not be used for enforcement during the trial.
-    tags:
-      - global-cases
+    tags: []
     approx: false
     sources: *a1
   - id: p-g02-bogota-police-drones
     place: Bogotá, Colombia
     lat: 4.5981
     lng: -74.076
-    what: Bogotá's metropolitan police fly drones over the city centre and other areas, linked to the C4 command centre and street cameras, mainly against street drug sales. Police reported more than 100 arrests after aerial patrols by August 2024.
+    what: Bogotá's metropolitan police fly drones over the city centre and other areas, linked to the C4 command centre and street cameras. The city reported 77 arrests connected with drone operations by June 2024.
     response_type: The city bought the first five drones in 2019 and added more in 2023. Public sources found say little about privacy rules.
-    tags:
-      - global-cases
+    tags: []
     approx: true
     sources: *a2
   - id: p-g02-kyiv-sesu-robot-dog
@@ -956,18 +968,16 @@ pins:
     lng: 30.5234
     what: Ukraine's State Emergency Service uses mechanized demining machines, robotic systems and drones, and a rapid response unit in the Kyiv region planned to use a robot dog to deal with explosive devices remotely.
     response_type: Equipment came largely from EU and UNDP support, with Ukrainian companies testing new remote demining systems.
-    tags:
-      - global-cases
+    tags: []
     approx: true
     sources: *a3
   - id: p-g02-massachusetts-state-police-spot
     place: Massachusetts, US
     lat: 42.3601
     lng: -71.0589
-    what: The Massachusetts State Police bomb squad tested Boston Dynamics' Spot as a mobile observation device for suspected bombs and dangerous scenes.
-    response_type: A state bill proposed in 2023 would ban weapons on robots; its status was not confirmed.
-    tags:
-      - global-cases
+    what: The Massachusetts State Police bomb squad used Boston Dynamics' Spot as a mobile observation device during a March 2024 response to a suspected explosive device.
+    response_type: The robot let officers inspect a dangerous scene remotely.
+    tags: []
     approx: true
     sources: *a4
 places: []
@@ -999,6 +1009,81 @@ war_games:
     title: a council debate on arming a robot after an officer is killed.
 recommendation_candidate: 'a shared "public safety robotics charter" cities adopt together: no weapons on robots, published flight logs, short default retention, AI analytics only with council approval, and a mutual-aid airspace plan for disasters. Joining cities could pool counter-drone capacity and replacement drone purchasing.'
 sources:
+  - id: s-nist-response-robots
+    publisher: NIST
+    title: Response robot performance standards
+    url: https://www.nist.gov/programs-projects/department-homeland-security-response-robot-performance-standards
+  - id: s-f02-brinc-lemur
+    publisher: BRINC
+    title: LEMUR 2 specifications
+    url: https://brincdrones.com/lemur-2/specifications/
+  - id: s-f02-everdrone-aed
+    publisher: Everdrone
+    title: Evidence from emergency AED drone operations
+    url: https://everdrone.com/evidence
+  - id: s-f02-arlington-dfr
+    publisher: City of Arlington Police Department
+    title: APD uncrewed aircraft systems
+    url: https://www.arlingtontx.gov/City-Services/Public-Safety/Police-Department/Police-Programs/APD-Uncrewed-Aircraft-Systems-UAS
+  - id: s-f02-baltimore-court
+    publisher: US Court of Appeals for the Fourth Circuit
+    title: Leaders of a Beautiful Struggle v. Baltimore Police Department, en banc opinion
+    url: https://www.ca4.uscourts.gov/opinions/201495A.P.pdf
+  - id: s-f02-colossus
+    publisher: Shark Robotics
+    title: Colossus firefighting robot
+    url: https://www.shark-robotics.com/colossus-firefighting-robot/
+  - id: s-f02-faa-remoteid
+    publisher: Federal Aviation Administration
+    title: Remote identification of drones
+    url: https://www.faa.gov/uas/getting_started/remote_id
+  - id: s-f02-asda-far
+    publisher: Federal Acquisition Regulation
+    title: FAR 40.202 — American Security Drone Act restrictions
+    url: https://www.acquisition.gov/node/59566/printable/print
+  - id: s-f02-texas-drone-law
+    publisher: Texas Legislature
+    title: Government Code Chapter 423
+    url: https://statutes.capitol.texas.gov/Docs/GV/htm/GV.423.htm
+  - id: s-f02-nyc-post
+    publisher: New York City Police Department
+    title: POST Act impact and use policies
+    url: https://www.nyc.gov/site/nypd/about/about-nypd/policy/post-act.page
+  - id: s-f02-oakland-surveillance
+    publisher: City of Oakland
+    title: Surveillance Technology Ordinance
+    url: https://www.oaklandca.gov/Government/Codes-Ordinances/PAC-Surveillance-Technology-Ordinance
+  - id: s-f02-seattle-surveillance
+    publisher: City of Seattle
+    title: Adopted Surveillance Impact Report Register
+    url: https://seattle.gov/tech/data-privacy/surveillance-technology/adopted-surveillance-impact-report-register
+  - id: s-f02-doj-useforce
+    publisher: US Department of Justice
+    title: Law enforcement misconduct and excessive force
+    url: https://www.justice.gov/crt/law-enforcement-misconduct
+  - id: s-dallas-city-manager-2016-robot
+    publisher: City of Dallas
+    title: July 8, 2016 memorandum on the Dallas police attack
+    url: https://dallascityhall.com/government/citymanager/Documents/FY%2015-16%20Memos/Council%20Memo%20-%2016.07.08.pdf
+    published: 2016-07-08
+  - id: s-nyc-doi-2024-digidog
+    publisher: NYC Department of Investigation
+    title: An Assessment of NYPD's Compliance with the POST Act
+    url: https://www.nyc.gov/assets/doi/reports/pdf/2024/25PostActRelease_Rpt_05_30_2024.pdf
+    published: 2024-05
+  - id: s-florida-statute-934-50
+    publisher: Florida Legislature
+    title: Florida Statutes, section 934.50
+    url: https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0900-0999%2F0934%2FSections%2F0934.50.html
+  - id: s-florida-drone-security-rule
+    publisher: Florida Department of Management Services
+    title: Florida Administrative Rule 60GG-2.0075, UAS Minimum Security Requirements
+    url: https://flrules.org/gateway/ruleno.asp?Section=0&id=60GG-2.0075
+    published: 2023-04-05
+  - id: s-eu-ai-act-article-5
+    publisher: European Commission AI Act Service Desk
+    title: AI Act Article 5, prohibited AI practices
+    url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5
   - id: s-eff-hundreds-of-dfr-programs-july-2026
     publisher: EFF
     title: hundreds of DFR programs (July 2026)
@@ -1120,7 +1205,7 @@ sources:
   - id: s-g02-singapore-xavier-1
     publisher: HTX (Home Team Science and Technology Agency)
     title: HTX ground robot on trial at Toa Payoh Central to support public officers in enhancing public health and safety
-    url: https://www.htx.gov.sg/news/media-release-htx-ground-robot-on-trial-at-toa-payoh-central-to-support-public-officers-in-enhancing-public-health-and-safety
+    url: https://www.htx.gov.sg/whats-happening/all-news---events/all-news/2021/media-release--htx-ground-robot-on-trial-at-toa-payoh-central-to-support-public-officers-in-enhancing-public-health-and-safety
     published: 2021-09
   - id: s-g02-bogota-police-drones-1
     publisher: Alcaldía de Bogotá
@@ -1140,9 +1225,9 @@ sources:
     title: Cutting-edge robotic dog to assist sappers in Kyiv region
     url: https://ukrinform.net/rubric-ato/4029516-cuttingedge-robotic-dog-to-assist-sappers-in-kyiv-region.html
   - id: s-g02-massachusetts-state-police-spot-1
-    publisher: Police Magazine
-    title: Massachusetts State Police briefly tested robot dog
-    url: https://www.policemag.com/news/massachusetts-state-police-briefly-tested-robot-dog
+    publisher: Massachusetts State Police
+    title: May 2024 All Hands Herald
+    url: https://www.mass.gov/doc/may-2024-all-hands-herald/download
   - id: s-g02-massachusetts-state-police-spot-2
     publisher: Northeastern University
     title: Mass. bill proposed to ban sales and operation of weaponized robots

@@ -125,10 +125,11 @@ types:
     where: Water and wastewater plants, substations, tunnels, boiler rooms
     how: null
     uses: Gauge reading, leak and gas detection, thermal scans
-    running_in: Utilities worldwide (overlaps Maryam's Infrastructure doc)
-    city_response: Fewer staff entering hazardous spaces
+    running_in: Industrial plants, including Woodside Energy's LNG facility
+    city_response: Operators can inspect equipment remotely while staff review findings
     progression: Scheduled autonomous rounds linked to work orders
-    sources: []
+    sources:
+      - s-boston-dynamics-woodside-spot
   - id: t-in-building-delivery-and-service-rob
     name: In-building delivery and service robots
     zone: building
@@ -161,10 +162,11 @@ types:
     where: City halls, libraries, hospitals
     how: null
     uses: Wayfinding, translation, remote staff presence
-    running_in: Some libraries and hospitals; Singapore hospitals use them with lift integration
-    city_response: Low risk, mixed usefulness
-    progression: Language AI makes them more useful for multilingual residents
-    sources: []
+    running_in: Public reception desks, including Nankan Town Hall in Japan
+    city_response: Staff need to review the quality and accessibility of information given to visitors
+    progression: Multilingual assistance is a potential use, but requires testing with residents
+    sources:
+      - s-softbank-nankan-pepper
   - id: t-multi-robot-district-platforms
     name: Multi-robot district platforms
     zone: street
@@ -184,10 +186,11 @@ types:
     where: Warehouses, large halls, roofs
     how: null
     uses: Inventory, roof and façade checks, security
-    running_in: Warehouses; some airports
+    running_in: Industrial inspection settings
     city_response: Limited city use so far
-    progression: Docked indoor security drones
-    sources: []
+    progression: More repeatable remote inspection routes
+    sources:
+      - s-flyability-elios-3
 risks:
   - id: r10-l-data-leaks-and-foreign-telemetry-rob
     category: likely
@@ -233,11 +236,10 @@ risks:
     most_vulnerable:
       - Children, older adults, wheelchair and cane users, blind visitors
     worse_over_time: More robots in crowded spaces; heavier robots
-    case: A Knightscope K5 ran over a toddler's foot at a Stanford-area mall (2016). In a station trial, a 300 kg cleaning robot collided with staff twice (Ruth's Sanitation doc). SF ordered a security robot off sidewalks (2017)
-    sources: []
-    unconfirmed:
-      - Knightscope K5 and toddler, Stanford-area mall, 2016
-      - SF order to move a security robot off sidewalks, 2017
+    case: In 2016, a Knightscope K5 collided with a toddler at Stanford Shopping Center in Palo Alto, injuring his foot. In 2017, San Francisco required an SPCA security robot to stay off public sidewalks unless it obtained permission.
+    sources:
+      - s-cpsc-knightscope-2016
+      - s-ktvu-sf-spca-robot-2017
     type_ids:
       - t-autonomous-floor-cleaning-robots
       - t-security-patrol-robots-wheeled
@@ -406,7 +408,7 @@ risks:
     who_affected: Facilities that cut staff
     most_vulnerable: []
     worse_over_time: RaaS contracts; cloud-only control
-    case: No large public case yet; common in startups. Cities that cut cleaning or security staff have no fallback
+    case: "Illustrative scenario: A vendor shutdown leaves facilities without robot services. No documented citywide robot-service shutdown was found."
     sources: []
     type_ids: []
     all_types: true
@@ -439,7 +441,9 @@ regulations:
       status: in_force
       covers: Employers must keep workplaces free of serious hazards
       falls_short: No specific standard for mobile or humanoid robots in public buildings
-      sources: []
+      sources:
+        - s-osha-robotics-standards
+        - s-osha-general-duty
     - id: g-ansi-a3-r15-08-parts-1-to-3-industrial-m
       name: ANSI/A3 R15.08 Parts 1 to 3 (industrial mobile robots; Part 3 published 2026)
       level: voluntary
@@ -450,13 +454,17 @@ regulations:
       sources:
         - s-ansi-r15-08-3-2026
     - id: g-iso-13482-personal-care-robots-ul-3300-s
-      name: ISO 13482 (personal care robots), UL 3300 (service robots), ISO 25785-1 (legged robots, draft)
+      name: ISO 13482:2014 (personal care robots) and UL 3300 (service robots)
       level: voluntary
       level_label: Voluntary international / US
-      status: pending
-      covers: Safety of robots near people
-      falls_short: Voluntary; legged and humanoid robots not fully covered yet
-      sources: []
+      status: in_force
+      covers: Published ISO 13482:2014 and UL 3300 address personal-care and service-robot safety; a revised ISO 13482 and ISO 25785-1 remain in development.
+      falls_short: These standards have different scopes and do not cover every robot in a public building; ISO 25785-1 for certain industrial mobile robots is still a draft.
+      sources:
+        - s-iso-13482
+        - s-iso-13482-revision
+        - s-iso-25785
+        - s-ul-3300
     - id: g-singapore-ss-713-2025-replaced-tr-93-202
       name: Singapore SS 713:2025 (replaced TR 93:2021)
       level: voluntary
@@ -492,55 +500,64 @@ regulations:
       status: in_force
       covers: Bans certain Chinese cameras and telecom gear in federal contracts
       falls_short: Doesn't name robots; robots may contain covered parts
-      sources: []
+      sources:
+        - s-far-889
     - id: g-state-privacy-and-biometric-laws-illinoi
       name: State privacy and biometric laws (Illinois BIPA, CCPA, others)
       level: state
       level_label: State
       status: in_force
-      covers: Face and voice data, consent, retention
-      falls_short: Government agencies often exempt
-      sources: []
+      covers: Personal data and biometric identifiers where the particular statute applies.
+      falls_short: CCPA generally does not cover government agencies; Illinois BIPA defines private entities to exclude state and local government.
+      sources:
+        - s-cppa-faq
+        - s-illinois-bipa
     - id: g-state-wiretap-and-recording-laws-e-g-pen
       name: State wiretap and recording laws (e.g., Pennsylvania all-party consent)
       level: state
       level_label: State
       status: in_force
-      covers: Recording conversations
-      falls_short: Robots with microphones may break these without anyone noticing
-      sources: []
+      covers: Recording oral communications; Pennsylvania generally requires consent from all parties, subject to statutory exceptions.
+      falls_short: Teams must check the law and exemptions in the place where a robot records audio.
+      sources:
+        - s-pa-wiretap
     - id: g-public-records-laws
       name: Public records laws
       level: state
       level_label: State
       status: in_force
-      covers: Robot video and logs may be public records
-      falls_short: Hard to redact at scale; vendor-held data
-      sources: []
+      covers: Robot video or logs documenting agency activity may be public records, subject to exemptions.
+      falls_short: Police recordings can follow separate procedures; retention and vendor access need contract review.
+      sources:
+        - s-pa-open-records
     - id: g-fire-and-building-codes-nfpa-ibc-and-ada
       name: Fire and building codes (NFPA, IBC) and ADA
       level: city
       level_label: State / local adoption
       status: in_force
       covers: Egress, accessible routes, elevators
-      falls_short: Silent on robots in egress paths and accessible routes
-      sources: []
+      falls_short: A robot in a path may obstruct required access even when the codes do not name robots.
+      sources:
+        - s-us-access-board-routes
     - id: g-city-procurement-templates-e-g-govai-coa
       name: City procurement templates (e.g., GovAI Coalition)
       level: city
       level_label: City
       status: in_force
       covers: AI vendor terms, fact sheets, incident plans
-      falls_short: Software-focused; no physical safety or robot telemetry clauses
-      sources: []
+      falls_short: The published templates focus on AI; cities should add terms for physical safety and robot telemetry.
+      sources:
+        - s-sanjose-govai-templates
     - id: g-eu-machinery-regulation-2023-1230-applie
       name: EU Machinery Regulation 2023/1230 (applies from 2027) and EU AI Act
       level: international
       level_label: EU
-      status: in_force
-      covers: Machine safety including AI-driven behavior; high-risk AI rules
-      falls_short: EU only; timelines shifting
-      sources: []
+      status: pending
+      covers: The Machinery Regulation applies from January 2027; the AI Act can classify safety components of regulated machinery as high risk.
+      falls_short: Applicability depends on the specific product and AI function.
+      sources:
+        - s-eu-machinery-2023
+        - s-eu-ai-act-regulated-products
   gaps:
     - A US standard for how robots behave in fires, outages and evacuations.
     - "Procurement clauses for robot telemetry: what data leaves the building, where it's stored, who can access it remotely."
@@ -644,9 +661,9 @@ case_studies:
     pin_id: p-g10-changi-cleaning-robots
     fields:
       - label: What happened
-        text: Changi Airport started with 11 autonomous cleaning robots in Terminals 3 and 4 in 2017 to raise cleaners' productivity, with plans for 32 units across all terminals.
+        text: Changi Airport uses autonomous cleaning robots in Terminals 2 and 4, according to its 2023/24 annual report.
       - label: Response
-        text: A 2025 university study looked at how the robots changed cleaning jobs at the airport.
+        text: The robots are part of the airport's cleaning operations.
       - label: When
         text: "2017"
     sources: &a1
@@ -716,11 +733,12 @@ pins:
     place: Huntington Park, CA
     lat: 33.98
     lng: -118.22
-    what: City park patrol robot, contract renewed
-    response_type: City contract
+    what: City Council renewed a two-year service agreement for a Knightscope K5 security robot in July 2021.
+    response_type: City contract renewal
     tags:
       - Security
-    sources: []
+    sources:
+      - s-huntington-park-council-2021
   - id: p-singapore-yy-group
     place: Singapore (YY Group)
     lat: 1.35
@@ -736,11 +754,12 @@ pins:
     place: LaGuardia Airport, NY
     lat: 40.78
     lng: -73.87
-    what: Robot dog patrol in Terminal B
+    what: ABM and the terminal operator launched an inspection robot dog pilot in Terminal B in July 2026.
     response_type: Airport operator deployment
     tags:
       - Robot dogs
-    sources: []
+    sources:
+      - s-abm-laguardia-robotics
   - id: p-washington-dc-washington-harbour
     place: Washington, DC (Washington Harbour)
     lat: 38.9
@@ -750,15 +769,15 @@ pins:
     tags:
       - Security
       - Failure
-    sources: []
+    sources:
+      - s-nyc-doi-k5-history
   - id: p-g10-changi-cleaning-robots
     place: Changi Airport, Singapore
     lat: 1.3389
     lng: 103.9837
-    what: Changi Airport started with 11 autonomous cleaning robots in Terminals 3 and 4 in 2017 to raise cleaners' productivity, with plans for 32 units across all terminals.
-    response_type: A 2025 university study looked at how the robots changed cleaning jobs at the airport.
-    tags:
-      - global-cases
+    what: Changi Airport uses autonomous cleaning robots in Terminals 2 and 4, according to its 2023/24 annual report.
+    response_type: The robots are part of the airport's cleaning operations.
+    tags: []
     approx: false
     sources: *a1
 places: []
@@ -790,6 +809,16 @@ war_games:
     title: a vendor goes bankrupt and its cloud shuts off overnight.
 recommendation_candidate: "a common robot procurement addendum for member cities: data stays local unless approved, security testing before network access, a defined fire and outage behavior, accessibility rules, labor consultation, and exit and fallback plans. It works without new laws because the city is the buyer."
 sources:
+  - id: s-cpsc-knightscope-2016
+    publisher: US Consumer Product Safety Commission
+    title: Artificial Intelligence and Machine Learning Forum, incident example
+    url: https://www.cpsc.gov/s3fs-public/2021-03-02-CPSC-Artifiical-Intelligence-and-Machine-Learning-Forum.pdf
+    published: 2021-03-02
+  - id: s-ktvu-sf-spca-robot-2017
+    publisher: KTVU
+    title: SF SPCA's robot security scaled back after criticism
+    url: https://www.ktvu.com/news/sf-spcas-robot-security-scaled-back-after-criticism.amp
+    published: 2017-12-13
   - id: s-jtc-open-digital-platform
     publisher: JTC
     title: Open Digital Platform
@@ -889,8 +918,92 @@ sources:
     url: https://www.ilo.org/resource/news/ai-and-digitalization-are-transforming-safety-and-health-work
   - id: s-g10-changi-cleaning-robots-1
     publisher: Changi Airport Group
-    title: Keeping Changi spick and span
-    url: https://www.changiairport.com/corporate/media-centre/changijourneys/the-changi-experience/keeping-changi-spick-and-span.html
+    title: Annual report 2023/24
+    url: https://www.changiairport.com/content/dam/cacorp/publications/Annual%20Reports/2024/CAG%20AR23-24_Final%20%28Full%29.pdf
+  - id: s-boston-dynamics-woodside-spot
+    publisher: Boston Dynamics
+    title: Woodside Energy integrates Spot at LNG facility
+    url: https://bostondynamics.com/case-studies/woodside-energy-integrates-spot-for-enhanced-safety-at-lng-facility/
+  - id: s-softbank-nankan-pepper
+    publisher: SoftBank Robotics
+    title: Pepper at Nankan Town Hall
+    url: https://www.softbankrobotics.com/jp/product/pepper/cases/case_nankan/
+  - id: s-flyability-elios-3
+    publisher: Flyability
+    title: Elios 3 indoor inspection drone
+    url: https://www.flyability.com/elios-3
+  - id: s-osha-robotics-standards
+    publisher: OSHA
+    title: Robotics standards and guidance
+    url: https://www.osha.gov/robotics/standards
+  - id: s-osha-general-duty
+    publisher: OSHA
+    title: Occupational Safety and Health Act, section 5
+    url: https://www.osha.gov/laws-regs/oshact/section5-duties
+  - id: s-iso-13482
+    publisher: ISO
+    title: ISO 13482:2014 personal care robot safety
+    url: https://www.iso.org/standard/53820.html
+  - id: s-iso-13482-revision
+    publisher: ISO
+    title: ISO 13482 second edition under publication
+    url: https://www.iso.org/standard/83498.html
+  - id: s-iso-25785
+    publisher: ISO
+    title: ISO 25785-1 legged robots, under development
+    url: https://www.iso.org/standard/91469.html
+  - id: s-ul-3300
+    publisher: UL Solutions
+    title: Consumer and commercial robots safety standard UL 3300
+    url: https://www.ul.com/services/consumer-and-commercial-robots
+  - id: s-far-889
+    publisher: Acquisition.gov
+    title: FAR implementation of section 889
+    url: https://www.acquisition.gov/node/61114/printable/print
+  - id: s-cppa-faq
+    publisher: California Privacy Protection Agency
+    title: Frequently asked questions about CCPA
+    url: https://cppa.ca.gov/faq
+  - id: s-illinois-bipa
+    publisher: Illinois General Assembly
+    title: Biometric Information Privacy Act
+    url: https://www.ilga.gov/legislation/ilcs/fulltext?DocName=074000140K10
+  - id: s-pa-wiretap
+    publisher: Pennsylvania General Assembly
+    title: 18 Pa.C.S. section 5704
+    url: https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/18/00.057.004.000..HTM
+  - id: s-pa-open-records
+    publisher: Pennsylvania Office of Open Records
+    title: Right-to-Know Law citizens guide
+    url: https://www.openrecords.pa.gov/RTKL/CitizensGuide.cfm
+  - id: s-us-access-board-routes
+    publisher: US Access Board
+    title: Guide to accessible routes
+    url: https://www.access-board.gov/files/ada/guides/accessible-routes.pdf
+  - id: s-sanjose-govai-templates
+    publisher: City of San José
+    title: GovAI Coalition templates and resources
+    url: https://www.sanjoseca.gov/your-government/departments-offices/information-technology/artificial-intelligence-inventory/govai-coalition/templates-resources
+  - id: s-eu-machinery-2023
+    publisher: EUR-Lex
+    title: Regulation 2023/1230 on machinery
+    url: https://eur-lex.europa.eu/legal-content/EN/LSU/?uri=CELEX%3A32023R1230
+  - id: s-eu-ai-act-regulated-products
+    publisher: European Commission
+    title: High-risk AI in regulated products
+    url: https://ai-act-service-desk.ec.europa.eu/en/high-risk-ai-regulated-products
+  - id: s-huntington-park-council-2021
+    publisher: City of Huntington Park
+    title: City Council minutes on security robot contract
+    url: https://www.hpca.gov/Archive.aspx?ADID=5216
+  - id: s-abm-laguardia-robotics
+    publisher: ABM
+    title: LaGuardia Terminal B autonomous robotics pilot
+    url: https://www.abm.com/news-events/abm-and-laguardia-launch-autonomous-robotics-pilot-at-terminal-b
+  - id: s-nyc-doi-k5-history
+    publisher: New York City Department of Investigation
+    title: Assessment of NYPD compliance with the POST Act
+    url: https://www.nyc.gov/assets/doi/reports/pdf/2024/25PostActRelease_Rpt_05_30_2024.pdf
 todos:
   - Removed interview-based text in risk case; find a public source if it should stay.
   - 'Needs source: type "Inspection robots in city plants"'

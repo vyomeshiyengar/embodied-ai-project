@@ -34,17 +34,19 @@ types:
     running_in: null
     city_response: null
     progression: null
-    sources: []
+    sources:
+      - s-f06-hilti-jaibot
   - id: t-robotic-arms-and-exoskeletons
     name: Robotic Arms and Exoskeletons
     zone: street
     where: Construction sites
-    how: A robotic exoskeleton, controlled by a trained human operator, can move heavy rubble. It can deliver the ability to do repetitive operations over long periods of time without tiring. Operating heavy portable tools or equipment, for example, can be done for much longer periods, It can also support back for carrying and sustained forward flexion; shoulder and arm support for overhead drilling, fastening and panel installation; and lower and limb support for prolonged stopping or sit-stand assistance.
-    uses: Robotic arms are used to help workers lift and balance heavy tools needed and exoskeletons help prevent workers from injuries and fatigue from repetitive strain or overexertion.
+    how: Wearable exoskeletons support some lifting and overhead tasks. Benefits and safety depend on the task and device; they do not eliminate fatigue or injury risk.
+    uses: Some devices support workers handling tools or materials; NIOSH says evidence of long-term injury prevention remains limited.
     running_in: null
     city_response: null
     progression: null
-    sources: []
+    sources:
+      - s-f06-niosh-exoskeleton
   - id: t-drones-and-uavs
     name: Drones and UAVs
     zone: air
@@ -60,12 +62,13 @@ types:
     name: 3D Printing Robots
     zone: street
     where: Public works, construction
-    how: The robots track their position against a digital plan. In multi-robot printing, a computer-designed map assigns printing sections to each robot, and precise location positioning makes sure the joints between parts overlap. The machine follows the digital model of the structure, working out where each layer goes. It's more like following a plan than reacting to surprises.The machine sits on a real site, and it needs specially designed concrete because traditional concrete mixes jam and damage the printer. Cities have started using it.
-    uses: It can be used for printing concrete, attaching welders or stack bricks and rebar. It makes many tedious tasks more automated.
+    how: A large printer follows a digital building plan and deposits suitable material in layers. Building officials still need to check the printed structure against applicable codes.
+    uses: Large 3D printers can make concrete building components, such as walls.
     running_in: null
     city_response: null
     progression: null
-    sources: []
+    sources:
+      - s-g06-dubai-office-of-the-future-1
   - id: t-ai-powered-inspection-robots
     name: AI-Powered Inspection Robots
     zone: street
@@ -75,7 +78,8 @@ types:
     running_in: null
     city_response: null
     progression: null
-    sources: []
+    sources:
+      - s-f06-boston-spot
 risks: []
 regulations:
   rules:
@@ -87,7 +91,8 @@ regulations:
       status: in_force
       covers: A new standard, ICC 1150, was approved in July 2026. It sets rules for the materials, inspection and design of 3D printed walls. Before that, builders had to use a special approval route because 3D printing was not in the building code.
       falls_short: It covers the wall, not worker safety around the printer. Cities also have to adopt it, because local governments adopt and enforce building codes.
-      sources: []
+      sources:
+      - s-iccsafe-org-building-safety-journal-bsj
     - id: g-workplace-safety-assembly-demolition-hea
       name: Workplace safety (assembly, demolition, heavy equipment)
       area: Workplace safety (assembly, demolition, heavy equipment)
@@ -96,7 +101,8 @@ regulations:
       status: in_force
       covers: OSHA has no specific standards for robotics. It uses general rules like machine safeguarding and lockout/tagout. ANSI and ISO standards act as guidance and are voluntary unless OSHA adopts them.
       falls_short: ISO 10218 does not apply to non-industrial robots, including remote-controlled ones, so demolition robots may be left out. Most standards were written for factories, not open job sites.
-      sources: []
+      sources:
+      - s-osha-gov-robotics-standards
     - id: g-drones-drones
       name: Drones
       area: Drones
@@ -104,17 +110,20 @@ regulations:
       level_label: Federal (FAA)
       status: in_force
       covers: Under Part 107, you need a remote pilot certificate or be supervised by someone who has one. Flights beyond the pilot's sight generally need case-by-case waivers.
-      falls_short: The rule meant to replace waivers (Part 108) was under White House review, with no publication date announced as of September 2026. The FAA rules cover airspace, not a drone distracting a worker on a site.
-      sources: []
+      falls_short: The FAA published a proposed Part 108 rule in August 2025; a final rule was still under development in 2026. The FAA rules cover airspace, not a drone distracting a worker on a site.
+      sources:
+      - s-f06-faa-part107
+      - s-f06-faa-part108
     - id: g-eu-machinery-regulation-2023-1230-eu-mac
       name: EU Machinery Regulation 2023/1230
       area: EU Machinery Regulation 2023/1230
       level: international
       level_label: null
       status: in_force
-      covers: It sets health and safety requirements for designing and building machinery sold in the EU. It replaces the older Machinery Directive. It also aims to cover new technologies such as autonomous mobile machinery (robots) and AI.
+      covers: It sets health and safety requirements for designing and building machinery sold in the EU. It is scheduled to replace the older Machinery Directive for most purposes on 20 January 2027 and addresses autonomous mobile machinery.
       falls_short: null
-      sources: []
+      sources:
+      - s-f06-eu-machinery
     - id: g-building-codes-and-permits-3d-printing-r
       name: Rule
       area: Building codes and permits (3D printing)
@@ -184,8 +193,7 @@ pins:
     lng: 55.283
     what: The Office of the Future, about 250 square metres, was printed in 17 days with a large printer and robotic arm and opened in May 2016 as the Dubai Future Foundation's office.
     response_type: Part of Dubai's 3D Printing Strategy to make the emirate a centre of 3D printing by 2030.
-    tags:
-      - global-cases
+    tags: []
     approx: false
     sources: *a1
 places: []
@@ -193,6 +201,30 @@ scenarios: []
 war_games: []
 recommendation_candidate: null
 sources:
+  - id: s-f06-hilti-jaibot
+    publisher: Hilti
+    title: Jaibot drilling robot
+    url: https://www.hilti.com/content/hilti/W1/US/en/business/business/trends/jaibot.html
+  - id: s-f06-niosh-exoskeleton
+    publisher: NIOSH
+    title: Exoskeletons in construction workplaces
+    url: https://www.cdc.gov/niosh/bulletin/2022/exoskeletons-construction.html
+  - id: s-f06-boston-spot
+    publisher: Boston Dynamics
+    title: Jobsite photo documentation with Spot
+    url: https://bostondynamics.com/solutions/digital-twin/site-documentation/
+  - id: s-f06-faa-part107
+    publisher: Federal Aviation Administration
+    title: Small UAS regulations, Part 107
+    url: https://www.faa.gov/newsroom/small-unmanned-aircraft-systems-uas-regulations-part-107
+  - id: s-f06-faa-part108
+    publisher: Federal Aviation Administration
+    title: Proposed beyond visual line of sight rule
+    url: https://www.faa.gov/newsroom/us-transportation-secretary-sean-p-duffy-unveils-proposed-rule-unleash-american-drone
+  - id: s-f06-eu-machinery
+    publisher: EUR-Lex
+    title: Regulation (EU) 2023/1230 summary
+    url: https://eur-lex.europa.eu/legal-content/EN/LSU/?uri=CELEX%3A32023R1230
   - id: s-parsons-com-drones
     publisher: parsons.com
     title: parsons.com

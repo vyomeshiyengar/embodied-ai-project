@@ -168,10 +168,11 @@ types:
     where: Residential and commercial streets, low speed
     how: null
     uses: Groceries, food, parcels
-    running_in: Nuro (now licensing tech), Robomart (under NHTSA exemption review 2026)
+    running_in: Nuro's R2 previously carried food and supplies on public roads in US pilot areas
     city_response: Vehicle law, not sidewalk law, applies; parking and curb conflicts
-    progression: Grows with exemptions; overlaps with sidewalk robots in Urban Logistics doc
-    sources: []
+    progression: Future growth depends on vehicle approvals and operator plans; sidewalk delivery robots follow different rules
+    sources:
+      - s-f01-nuro-r2
   - id: t-remote-operations-centers
     name: Remote operations centers
     zone: building
@@ -190,11 +191,12 @@ types:
     zone: street
     where: Everywhere
     how: null
-    uses: Driver assistance; Mercedes Drive Pilot Level 3 on some highways
-    running_in: Nationwide
-    city_response: Not robotaxis but drive public confusion and crashes
-    progression: Out of scope except as context
-    sources: []
+    uses: Level 2 assists with steering and speed while a driver monitors; Level 3 drives in limited conditions but requires a driver ready to take over
+    running_in: Level 2 assistance is available in consumer vehicles; Level 3 is much less common
+    city_response: Make clear that driver-assistance systems do not make a car driverless
+    progression: Included here only to distinguish driver assistance from robotaxis
+    sources:
+      - s-f01-nhtsa-levels
 risks:
   - id: r01-l-blocking-emergency-vehicles-and-scen
     category: likely
@@ -340,8 +342,9 @@ risks:
     most_vulnerable:
       - protesters, immigrants
     worse_over_time: Police requests for footage; more cars
-    case: Police have requested robotaxi footage as evidence. Waymo shares data with police case by case
-    sources: []
+    case: Waymo says it provides vehicle data to law enforcement in response to valid legal process, such as a warrant or subpoena
+    sources:
+      - s-f01-waymo-legal
     type_ids:
       - t-robotaxis-level-4-retrofitted-cars
       - t-purpose-built-robotaxis-no-wheel-or
@@ -359,8 +362,9 @@ risks:
     who_affected: Riders stranded, other drivers
     most_vulnerable: []
     worse_over_time: Expansion into snow cities (Denver, Pittsburgh, Boston, Detroit)
-    case: Tesla paused Austin service for days in a Jan 2026 ice storm.
-    sources: []
+    case: Snow, fog and heavy rain can interfere with perception and obscure road markings; cities should ask operators about their safe operating conditions.
+    sources:
+      - s-f01-nhtsa-weather
     type_ids:
       - t-robotaxis-level-4-retrofitted-cars
       - t-purpose-built-robotaxis-no-wheel-or
@@ -523,7 +527,7 @@ risks:
     who_affected: Crowds, events
     most_vulnerable: []
     worse_over_time: Cars that take any passenger and package
-    case: A Waymo drove a passenger into an apparent police standoff (Dec 2025), showing cars can't read danger the way people do
+    case: "Illustrative scenario: An automated vehicle is deliberately misused to harm a crowd. No documented case was found to support a specific likelihood rating."
     sources: []
     type_ids:
       - t-robotaxis-level-4-retrofitted-cars
@@ -663,21 +667,23 @@ regulations:
       sources:
         - s-boston-com-boston-ordinance-debate
     - id: g-traffic-law-school-bus-yielding-police-d
-      name: Traffic law (school bus, yielding, police directions)
+      name: School-bus stop-arm laws
       level: city
       level_label: State and local
       status: in_force
-      covers: All 50 states require stopping for school buses
-      falls_short: Written for human drivers; ticket requires a person
-      sources: []
+      covers: Every state prohibits passing a stopped school bus when its red lights flash and stop arm is extended; specific duties vary by road configuration.
+      falls_short: Automated vehicles must handle different state rules and unusual road layouts.
+      sources:
+        - s-nhtsa-school-bus-laws
     - id: g-product-liability-and-insurance
-      name: Product liability and insurance
+      name: AV insurance and financial responsibility
       level: state
       level_label: State
       status: in_force
-      covers: Who pays after a crash
-      falls_short: Unclear split between operator, maker, software supplier and remote assistant; insurers want state authority kept
-      sources: []
+      covers: California's AV permit process requires evidence of financial responsibility, including insurance or self-insurance.
+      falls_short: Insurance requirements do not by themselves settle fault among a vehicle owner, operator, or maker after a crash.
+      sources:
+        - s-california-av-insurance
     - id: g-airports
       name: Airports
       level: federal
@@ -687,24 +693,16 @@ regulations:
       falls_short: Each airport negotiates separately (Zoox at Harry Reid, Waymo at Phoenix Sky Harbor)
       sources:
         - s-fox-zoox-airport-service
-    - id: g-international-uk-automated-vehicles-act
-      name: "International: UK Automated Vehicles Act 2024; Japan Level 4 law (2023); Germany Level 4 law (2021); EU rules expected around 2028; Dubai Self-Driving Transport Strategy; Chinese city permits"
-      level: city
-      level_label: National / city
-      status: in_force
-      covers: Clear authorization paths; UK names the company legally responsible when self-driving
-      falls_short: Pace varies; China paused new licenses after Wuhan
-      sources: []
     - id: g-gr01-uk-av-act
       name: Automated Vehicles Act 2024
       level: international
       level_label: United Kingdom
       status: pending
       covers: A legal framework for automated vehicles on roads and other public places, including authorisation of vehicles for automated use, criminal liability, civil sanctions and permits for automated passenger services.
-      falls_short: Several provisions are prospective, so much of the framework depends on secondary legislation that was still to come when the sources were written.
+      falls_short: Core vehicle-authorisation provisions were still prospective in November 2026; separate commencement regulations have brought only selected provisions into force.
       sources:
         - s-gr01-uk-av-act-1
-      review: pending
+        - s-uk-av-act-commencement-2026
     - id: g-gr01-germany-level4
       name: Act on Autonomous Driving (Level 4 in approved areas)
       level: international
@@ -715,7 +713,6 @@ regulations:
       sources:
         - s-gr01-germany-level4-1
         - s-gr01-germany-level4-2
-      review: pending
     - id: g-gr01-japan-level4
       name: Road Traffic Act amendment (Level 4 permission system)
       level: international
@@ -726,18 +723,15 @@ regulations:
       sources:
         - s-gr01-japan-level4-1
         - s-gr01-japan-level4-2
-      review: pending
     - id: g-gr01-shenzhen-icv
       name: Shenzhen Special Economic Zone Intelligent Connected Vehicle Management Regulations
       level: international
       level_label: Shenzhen, China
       status: in_force
-      covers: In force since August 1, 2022, the first rules in mainland China on driverless liability. Driverless cars may run on roads designated by local transport authorities; with no driver, the owner or manager pays compensation when the vehicle is at fault.
-      falls_short: Reports differ on whether a safety operator must still be present, so how far fully driverless operation is allowed is unclear from the sources.
+      covers: In force since August 1, 2022. Fully automated vehicles without a driver may operate only on roads designated by Shenzhen's traffic police; if such a vehicle causes a crash for which it is responsible, its owner and manager must compensate those harmed.
+      falls_short: Operation is limited to designated roads, and vehicles must meet registration, insurance and data-reporting requirements.
       sources:
-        - s-gr01-shenzhen-icv-1
-        - s-gr01-shenzhen-icv-2
-      review: pending
+        - s-shenzhen-icv-official-translation
   gaps:
     - A minimum performance "driving test" for the software before it gets public streets (NHTSA says it's coming).
     - "Rules on remote assistance: where operators sit, how many cars each one watches, training, and response times."
@@ -1157,19 +1151,19 @@ pins:
     place: London, UK
     lat: 51.51
     lng: -0.13
-    what: Waymo testing for UK pilot scheme
+    what: Waymo began testing on London roads with a human driver in 2026, ahead of a proposed passenger service
     response_type: Automated Vehicles Act 2024
     tags:
       - International
-    sources: []
+    sources:
+      - s-f01-london-cityhall
   - id: p-g01-wuhan-apollo-go
     place: Wuhan, China
     lat: 30.5928
     lng: 114.3055
-    what: Baidu's Apollo Go ran about 300 fully driverless robotaxis in Wuhan in 2024, with some reports giving close to 500, covering a large share of the city's road network.
-    response_type: Wuhan allowed fully driverless commercial rides in designated areas. Human taxi drivers complained about lost income as the service grew.
-    tags:
-      - global-cases
+    what: Baidu's Apollo Go operated fully driverless commercial rides in designated parts of Wuhan in 2024.
+    response_type: Wuhan allowed commercial driverless rides in designated areas.
+    tags: []
     approx: true
     sources: *a1
     media:
@@ -1184,8 +1178,7 @@ pins:
     lng: 139.7671
     what: Waymo began driving on Tokyo's public roads in April 2025, at first driven manually by trained Nihon Kotsu drivers across seven central wards to map the city, working with Tokyo's largest taxi company and the GO app.
     response_type: Nihon Kotsu manages and services the vehicles. Waymo set up first-responder training with its partners. No commercial launch date was announced.
-    tags:
-      - global-cases
+    tags: []
     approx: true
     sources: *a2
   - id: p-g01-london-wayve-uber
@@ -1193,9 +1186,8 @@ pins:
     lat: 51.5072
     lng: -0.1276
     what: Uber launched rides in London using Wayve's driving software on Sept 3, 2026, with licensed safety drivers on board at first.
-    response_type: Transport for London granted private hire licences in August 2026. The UK government brought pilots forward to spring 2026; full deployment under the Automated Vehicles Act 2024 is expected around 2027.
-    tags:
-      - global-cases
+    response_type: The rides launched with licensed safety drivers on board. The UK's Automated Vehicles Act sets a separate framework for vehicles operating without one.
+    tags: []
     approx: true
     sources: *a3
   - id: p-g01-madrid-casa-de-campo-bus
@@ -1204,8 +1196,7 @@ pins:
     lng: -3.748
     what: Madrid's city bus company EMT ran an electric driverless minibus on a 1.8 km loop with six stops in Casa de Campo from Sept 15 to Oct 24, 2025, carrying up to 12 passengers. More than 2,600 people rode it.
     response_type: The next step EMT described is buses that can drive themselves to the depot.
-    tags:
-      - global-cases
+    tags: []
     approx: false
     sources: *a4
   - id: p-g01-madrid-mercamadrid-bus
@@ -1214,8 +1205,7 @@ pins:
     lng: -3.6619
     what: An autonomous on-demand bus run by Alsa with the city and Mercamadrid began regular service in July 2026 for workers and visitors of the wholesale food market, on a loop between the commercial zone and the parking lot.
     response_type: Timetables were coordinated with the EMT city bus lines that serve Mercamadrid.
-    tags:
-      - global-cases
+    tags: []
     approx: false
     sources: *a5
   - id: p-g01-buenos-aires-testing-rule
@@ -1224,18 +1214,16 @@ pins:
     lng: -58.3816
     what: The city government authorised tests of driverless cars and delivery robots on public roads, classing robots as automated delivery devices, with uses beyond delivery allowed.
     response_type: No named operator or route was found in the sources.
-    tags:
-      - global-cases
+    tags: []
     approx: true
     sources: *a6
   - id: p-g01-san-antonio-waymo
     place: Downtown San Antonio, Texas, US
     lat: 29.4241
     lng: -98.4936
-    what: Waymo began driverless rides for invited riders in San Antonio on Feb 24, 2026, starting downtown and kept off highways; service later opened to everyone, including airport trips.
+    what: Waymo began driverless rides for invited riders in San Antonio on Feb 24, 2026. The city confirmed driverless service in March 2026.
     response_type: The city published guidance for residents on sharing the road with driverless cars as part of Vision Zero.
-    tags:
-      - global-cases
+    tags: []
     approx: true
     sources: *a7
 places: []
@@ -1267,6 +1255,43 @@ war_games:
     title: wildfire evacuation order with robotaxis as the only ride for car-free seniors.
 recommendation_candidate: 'a shared cross-city "fleet emergency protocol" that every operator must sign before entering any member city: a 24/7 fleet-level contact, the right to order a geofenced stand-down, outage and evacuation behavior, and incident data in a common format. Pittsburgh could pilot it through the Bloomberg network even without state authority, because operators want to be in many cities.'
 sources:
+  - id: s-nhtsa-school-bus-laws
+    publisher: NHTSA
+    title: Reducing illegal passing of school buses
+    url: https://www.nhtsa.gov/school-bus-safety/reducing-illegal-passing-school-buses
+  - id: s-california-av-insurance
+    publisher: California DMV
+    title: Autonomous vehicle permit resources
+    url: https://www.dmv.ca.gov/portal/vehicle-industry-services/autonomous-vehicles/autonomous-vehicles-program-permit-resources/
+  - id: s-f01-nuro-r2
+    publisher: Nuro
+    title: R2 on the Road
+    url: https://www.nuro.ai/blog/r2-on-the-road
+  - id: s-f01-nhtsa-levels
+    publisher: NHTSA
+    title: Automated Vehicle Safety — levels of driving automation
+    url: https://www.nhtsa.gov/vehicle-safety/automated-vehicle-safety
+  - id: s-f01-waymo-legal
+    publisher: Waymo
+    title: Emergency response guide and law enforcement interaction protocol
+    url: https://storage.googleapis.com/waymo-uploads/files/documents/first-responders/Emergency%20response%20guide%20and%20law%20enforcement%20interaction%20protocol%20.pdf?loc=sf
+  - id: s-f01-nhtsa-weather
+    publisher: NHTSA
+    title: Human Factors Design Guidance for Level 2 and Level 3 Automated Driving Concepts
+    url: https://www.nhtsa.gov/sites/nhtsa.gov/files/documents/13494_812555_l2l3automationhfguidance.pdf
+  - id: s-f01-london-cityhall
+    publisher: London City Hall
+    title: Autonomous passenger vehicles in London
+    url: https://www.london.gov.uk/who-we-are/what-london-assembly-does/london-assembly-work/london-assembly-current-investigations/autonomous-passenger-vehicles-london
+  - id: s-uk-av-act-commencement-2026
+    publisher: UK Legislation
+    title: Automated Vehicles Act 2024 (Commencement No. 3) Regulations 2026
+    url: https://www.legislation.gov.uk/uksi/2026/731/made/data.html
+    published: 2026-07-01
+  - id: s-shenzhen-icv-official-translation
+    publisher: Shenzhen Municipal Justice Bureau
+    title: Regulations of Shenzhen Special Economic Zone on the Administration of Intelligent Connected Vehicles
+    url: https://sf.sz.gov.cn/fggzywyb/content/post_11216374.html
   - id: s-techcrunch-waymo-now-in-10-us-cities-feb
     publisher: TechCrunch
     title: Waymo now in 10 US cities (Feb 24, 2026)
@@ -1476,10 +1501,10 @@ sources:
     url: https://www.nbcnews.com/business/autos/gm-cruise-robotaxi-business-rcna184294
     published: 2024-12-10
   - id: s-g01-wuhan-apollo-go-1
-    publisher: People's Daily
-    title: Baidu's robotaxis orders surge, paving way for large-scale autonomous ride-hailing services
-    url: https://en.people.cn/n3/2024/0711/c90000-20192499.html
-    published: 2024-07-11
+    publisher: Baidu
+    title: Baidu 2024 second quarter results
+    url: https://ir.baidu.com/static-files/cd96c440-1fbc-4346-9d47-4248b2ef77c0
+    published: 2024-08
   - id: s-g01-wuhan-apollo-go-2
     publisher: ADAS & Autonomous Vehicle International
     title: Baidu's Apollo Go robotaxi fleet in Wuhan goes from 5 to 300 vehicles in one year
@@ -1495,9 +1520,9 @@ sources:
     url: https://waymo.com/blog/2025/04/new-beginnings-in-japan/
     published: 2025-04
   - id: s-g01-london-wayve-uber-1
-    publisher: The Star (Reuters)
-    title: Uber and AI-firm Wayve launch London's first robotaxis
-    url: https://www.thestar.com.my/tech/tech-news/2026/09/03/uber-and-ai-firm-wayve-launch-london039s-first-robotaxis
+    publisher: Wayve
+    title: Wayve and Uber launch autonomous rides in London
+    url: https://wayve.ai/press/wayve-uber-launch-autonomous-rides/
     published: 2026-09-03
   - id: s-g01-london-wayve-uber-2
     publisher: TechCrunch
@@ -1510,10 +1535,10 @@ sources:
     url: https://ctag.com/en/ctag-collaborates-with-emt-madrid-on-the-first-autonomous-bus-running-in-casa-de-campo/
     published: 2025-09
   - id: s-g01-madrid-casa-de-campo-bus-2
-    publisher: Euronews
-    title: Is this the transport of the future? Madrid tests first driverless bus made in Spain
-    url: https://www.euronews.com/2025/09/25/is-this-the-transport-of-the-future-madrid-tests-first-driverless-bus-made-in-spain
-    published: 2025-09-25
+    publisher: EMT Madrid
+    title: EMT Madrid autonomous bus trial report
+    url: https://www.emtmadrid.es/getattachment/a4adb346-7adc-4327-bbfa-ba8ee0e11b37/Almeida-se-sube-al-innovador-bus-autonomo-de-EMT-M.aspx
+    published: 2025-10
   - id: s-g01-madrid-mercamadrid-bus-1
     publisher: Alsa
     title: Autonomous bus of Mercamadrid
@@ -1524,9 +1549,9 @@ sources:
     url: https://www.research-in-germany.org/idw-news/en_US/2026/7/2026-07-08_Spain_s_First_Autonomous_On-Demand_Bus_Begins_Regular_Passenger_Service_at_Mercamadrid_Through_MOBILITIES_FOR_EU.html
     published: 2026-07-08
   - id: s-g01-buenos-aires-testing-rule-1
-    publisher: El Economista
-    title: El gobierno porteño habilitó autos sin conductor y robots de delivery
-    url: https://eleconomista.com.ar/politica/el-gobierno-porteo-habilito-autos-conductor-robots-delivery-n97582
+    publisher: Buenos Aires Official Gazette
+    title: Autonomous vehicle and delivery device testing rule
+    url: https://boletinoficial.buenosaires.gob.ar/normativaba/norma/871568
   - id: s-g01-buenos-aires-testing-rule-2
     publisher: Autoweb
     title: La Ciudad de Buenos Aires habilitó las pruebas de autos autónomos y robots de delivery en la vía pública
