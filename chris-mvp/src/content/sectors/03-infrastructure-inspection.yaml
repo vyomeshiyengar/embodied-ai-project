@@ -14,7 +14,8 @@ liable_to_change: FAA Part 108 status, EU AI Act high-risk dates, EU Machinery R
 one_liner: null
 sector_description: "Drones and robots that inspect bridges, pipes, sewers, roads, and power lines."
 overview:
-  summary: "Robots and drones help inspect infrastructure, usually with a human pilot or reviewer."
+  definition: "Infrastructure inspection and maintenance covers drones and robots that check and help maintain bridges, roads, pipes, sewers, power lines, and other city assets. They collect images and measurements so crews can find problems and plan repairs."
+  summary: "Inspection drones and pipe crawlers are established tools, usually with a human pilot or reviewer. Robots that carry out repairs and more autonomous inspection systems are generally at an earlier stage."
   points:
     - "Drones inspect bridges, building exteriors, towers, and power lines."
     - "Robots travel through pipes, sewers, and underwater spaces to collect inspection data."

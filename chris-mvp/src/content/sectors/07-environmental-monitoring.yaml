@@ -14,7 +14,8 @@ liable_to_change: EU AI Act high-risk dates, the IMO autonomous-ship rules, FAA 
 one_liner: null
 sector_description: "Drones, rovers, and robotic boats that monitor pollution, water, floods, and wildfire risks."
 overview:
-  summary: "Mobile sensors complement fixed stations, satellites, and field crews."
+  definition: "Environmental monitoring covers drones, rovers, robotic boats, and mobile sensors that measure conditions such as air quality, water pollution, heat, and flood or wildfire risks. They help collect readings in places fixed sensors cannot reach."
+  summary: "Most monitoring still relies on fixed stations, satellites, and field crews. Mobile sensing is in early commercial use, while more autonomous systems remain in trials or research; sensor readings may need further checks before official use."
   points:
     - "Drones and robots collect readings where fixed stations cannot reach."
     - "Uses include finding gas leaks, monitoring water, and detecting wildfire risks."

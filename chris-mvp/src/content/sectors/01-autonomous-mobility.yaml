@@ -14,7 +14,8 @@ liable_to_change: Waymo's city list, the status of the SELF DRIVE Act and BUILD 
 one_liner: one software system drives the whole fleet, so it fails together.
 sector_description: "Robotaxis, self-driving trucks, and autonomous buses and shuttles."
 overview:
-  summary: "Driverless rides and freight services are operating in some cities, while other services are still being tested."
+  definition: "Autonomous mobility covers vehicles that use sensors and software to move people or goods with less human driving. It includes robotaxis, self-driving trucks, and autonomous buses and shuttles, as well as driver-assistance systems that still need a human driver."
+  summary: "Driverless rides and freight services operate in selected cities and on some highway routes. Autonomous transit services are still being introduced, and where vehicles can operate depends on the technology and local rules."
   points:
     - "Robotaxis offer paid rides without a driver in selected cities."
     - "Self-driving trucks carry freight on some highway routes."

@@ -14,7 +14,8 @@ liable_to_change: null
 one_liner: null
 sector_description: "Hospital delivery robots, assistive and companion robots, and medical delivery drones."
 overview:
-  summary: "Robots support tasks in hospitals, homes, and community services."
+  definition: "Healthcare and social services covers robots that support care in hospitals, homes, and community programs. Examples include hospital delivery robots, assistive and companion robots, cleaning systems, and drones that carry medical supplies."
+  summary: "Some hospital and care services already use robots, while other applications are still being tested. Cities become involved when these systems are publicly funded, enter shared spaces, or support emergency response."
   points:
     - "Hospital robots move supplies, support care, and help clean facilities."
     - "Assistive and companion robots are used in homes and social-service programs."

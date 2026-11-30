@@ -14,7 +14,8 @@ liable_to_change: null
 one_liner: null
 sector_description: "Mobile trash bins, recycling-sorting robots, and self-driving waste trucks."
 overview:
-  summary: "This sector covers machines that collect, move, and sort waste."
+  definition: "Sanitation and waste management covers machines that collect, transport, and sort rubbish and recycling. Examples include mobile robot bins, automated recycling sorters, and self-driving waste trucks."
+  summary: "The research collected here describes several approaches to waste automation, but does not yet establish how widely each is used. Deployment and risk coverage for this sector is still being developed."
   points:
     - "Mobile robot bins can carry waste to a collection point."
     - "Sorting systems use cameras and sensors to separate waste and recycling."

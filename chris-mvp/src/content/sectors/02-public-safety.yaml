@@ -14,7 +14,8 @@ liable_to_change: FAA Part 108 (final rule under White House review, statutory d
 one_liner: a drone network turns a once-rare police tool into an always-on one, so the policy matters more than the hardware.
 sector_description: "Emergency-response drones, bomb-disposal robots, and firefighting and rescue robots."
 overview:
-  summary: "Police and fire departments already use drones; ground robots are less common."
+  definition: "Public safety and emergency response covers drones and robots used by police, firefighters, and rescue teams. They help crews see an incident, handle dangerous objects, fight fires, and reach places that are unsafe for people."
+  summary: "Drones are already widely used by police and fire departments. Ground robots are less common, and systems that operate with less direct human control are still developing."
   points:
     - "Drones can reach an emergency before crews and show responders what is happening."
     - "Bomb-disposal and firefighting robots help crews work in dangerous places."

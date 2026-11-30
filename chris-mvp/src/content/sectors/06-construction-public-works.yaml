@@ -14,7 +14,8 @@ liable_to_change: null
 one_liner: null
 sector_description: "Construction-site robots, lifting aids, surveying drones, and robotic 3D printers."
 overview:
-  summary: "This sector covers robots that move materials, support workers, and inspect construction sites."
+  definition: "Construction and public works covers robots and automated equipment used to build, repair, and inspect city projects. Examples include material-carrying robots, robotic arms, wearable lifting aids, surveying drones, and robotic 3D printers."
+  summary: "The research collected here describes a range of construction tools, but does not yet establish how widely each is used. Deployment and risk coverage for this sector is still being developed."
   points:
     - "Mobile robots carry materials and help survey worksites."
     - "Robotic arms and wearable lifting aids support physical tasks."

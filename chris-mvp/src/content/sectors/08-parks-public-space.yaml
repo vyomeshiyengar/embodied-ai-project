@@ -14,7 +14,8 @@ liable_to_change: null
 one_liner: null
 sector_description: "Robotic mowers, field-marking and cleaning robots, patrol robots, and lifeguarding drones."
 overview:
-  summary: "Robots and drones are already being used to maintain and monitor some parks."
+  definition: "Parks and public space covers robots and drones used to maintain and monitor parks, sports fields, beaches, and other shared spaces. Examples include mowers, field-marking robots, cleaning robots, patrol robots, and lifeguarding drones."
+  summary: "Some cities already use maintenance robots and drones, while other uses remain in trials. Adoption varies by task, with cities assessing how these systems affect staff, visitors, privacy, and wildlife."
   points:
     - "Mowers and field-marking robots help maintain lawns and sports grounds."
     - "Drones support inspection, monitoring, and lifeguarding."

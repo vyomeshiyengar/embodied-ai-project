@@ -17,12 +17,6 @@ export function getStaticPaths() {
 }
 const { s } = Astro.props as { s: Sector };
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
-const firstSentence = (t: string) => (t.match(/^.+?[.!?](\s|$)/) || [t])[0].trim();
-const points = (s.overview.points.length ? s.overview.points : s.overview.summary ? s.overview.summary.split(/(?<=[.!?])\s+/) : [])
-  .map(firstSentence).slice(0, 3);
-const stage = s.overview.points.length && s.overview.summary ? cap(s.overview.summary) : null;
-const players = [...new Set(s.players.map((p) => p.type))].slice(0, 8);
-
 const world = worldFor(s);
 const zoneOf = (id: string) => {
   const it = world.types.items.find((x) => x.id === id);
@@ -32,18 +26,15 @@ const zoneOf = (id: string) => {
 <Base title={s.name} sector={s.slug} sectorPage="">
   <SectorFlow sector={s} step="overview" title={s.name} />
   <div class="container page">
-    {(stage || points.length > 0) && (
-      <section class="brief" aria-label="In short">
-        {stage && <p class="stage"><span>In brief</span> {stage}</p>}
-        {points.length > 0 && <ul class="points">{points.map((p) => <li>{cap(p)}</li>)}</ul>}
-        {s.overview.why_it_matters && <p class="why"><strong>Why it matters.</strong> {cap(s.overview.why_it_matters)}</p>}
-        {players.length > 0 && <p class="who"><span class="k">Who's involved</span>{players.map((p) => <span class="chip">{p}</span>)}</p>}
-      </section>
-    )}
+    <section class="brief" aria-label="Sector overview">
+      <p><strong>What it covers.</strong> {s.overview.definition}</p>
+      {s.overview.summary && <p><strong>Current status.</strong> {s.overview.summary}</p>}
+    </section>
 
     {s.types.length > 0 ? (
       <section class="tech" aria-labelledby="tech-h" data-overview>
         <h2 id="tech-h" class="h2">Technologies</h2>
+        <p class="tech-guide">Click through each box to learn more about the different technologies and how they could be used in your city.</p>
         <ol class="type-cards" data-cards>
           {s.types.map((t, i) => (
             <li>
@@ -132,13 +123,10 @@ const zoneOf = (id: string) => {
 </script>
 
 <style>
-  .brief { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-6); max-width: 62rem; }
-  .stage { margin: 0; font-size: var(--fs-lg); color: var(--c-ink); }
-  .stage span { display: inline-block; font-size: var(--fs-xs); font-weight: 700; color: #fff; background: var(--c-heritage); border-radius: var(--radius-sm); padding: 0.15rem 0.5rem; margin-right: 0.4rem; vertical-align: middle; }
-  .points { margin: 0; padding-left: 1.1rem; display: grid; gap: var(--sp-2); color: var(--c-ink); }
-  .why { margin: 0; }
-  .who { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .who .k { font-weight: 700; font-size: var(--fs-sm); color: var(--c-ink); margin-right: var(--sp-2); }
+  .brief { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-6); max-width: 75ch; }
+  .brief p { margin: 0; }
+  .brief strong { color: var(--c-ink); }
+  .tech-guide { margin: 0 0 var(--sp-4); max-width: 75ch; }
   .h2 { font-size: var(--fs-xl); margin: 0 0 var(--sp-3); }
 
   /* Type cards (Vyomesh's chips, in EACP colors) */

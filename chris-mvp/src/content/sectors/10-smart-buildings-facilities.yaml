@@ -14,7 +14,8 @@ liable_to_change: the American Security Robotics Act and other limits on Chinese
 one_liner: a robot in a city building is a moving camera and computer that needs your doors and lifts, so you set the rules when you sign the contract.
 sector_description: "Floor-cleaning robots, security patrol robots, indoor delivery robots, and building inspection systems."
 overview:
-  summary: "Cleaning robots are established; other building uses are still developing."
+  definition: "Smart buildings and municipal facilities covers robots that clean, patrol, inspect, or move supplies inside buildings and around city-owned sites. It also includes systems that let robots use doors, elevators, and other building equipment."
+  summary: "Floor-cleaning robots are established, while security and inspection uses are less mature. Humanoid robots and systems coordinating several robots across buildings are still emerging."
   points:
     - "Floor-cleaning robots work in airports, hospitals, and some public buildings."
     - "Security and inspection robots patrol sites or check building conditions."
