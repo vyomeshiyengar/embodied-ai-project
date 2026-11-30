@@ -1,60 +1,106 @@
 ---
-/** Glossary: pick a sector, or search every term. */
+/** Every term appears once so search, sector filters, and deep links share the same destination. */
 import Base from '../layouts/Base.astro';
-import { sectors } from '../lib/content';
+import { sectors, type Sector } from '../lib/content';
 import { termAnchor } from '../lib/glossary';
+import { sectorHref } from '../lib/url';
 const withTerms = sectors.filter((s) => s.terms.length);
+const total = withTerms.reduce((n, s) => n + s.terms.length, 0);
+function usePage(s: Sector, term: string) {
+  const words = term.replace(/\([^)]*\)/g, '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 4);
+  const uses = [
+    { content: s.types.map((x) => [x.name, x.where, x.running_in, x.city_response]), page: '', label: 'Overview' },
+    { content: s.risks.map((x) => [x.title, x.detail, x.case, x.worse_over_time]), page: 'risks', label: 'Risks' },
+    { content: s.regulations.rules.map((x) => [x.name, x.covers, x.falls_short]), page: 'regulations', label: 'Regulations' },
+    { content: s.pins.map((x) => [x.place, x.what]), page: 'map', label: 'Map' },
+  ];
+  const match = uses.find((u) => words.some((w) => JSON.stringify(u.content).toLowerCase().includes(w)));
+  return { href: sectorHref(s.slug, match?.page), label: match ? `See it in ${s.short_name} ${match.label}` : `Explore ${s.short_name}` };
+}
 ---
 <Base title="Glossary">
-  <div class="container page">
+  <div class="container page" data-glossary>
     <div class="page-intro">
       <h1>Glossary</h1>
-      <label class="search">Search all terms <input type="search" data-gsearch placeholder="e.g. geofence, BVLOS" /></label>
+      <p class="lede">Plain-language definitions for terms used across the playbook. Browse all terms, choose a sector, or search.</p>
+      <label class="search">Search terms <input type="search" data-gsearch placeholder="e.g. geofence, BVLOS" /></label>
     </div>
-    <div class="cats" role="tablist" aria-label="Terms by sector" data-switch>
-      {withTerms.map((s, i) => <button role="tab" id={`tab-g${s.id}`} aria-controls={`panel-g${s.id}`} aria-selected={i === 0 ? 'true' : 'false'}>{s.id} {s.short_name} <span class="n">{s.terms.length}</span></button>)}
+    <div class="filters" role="group" aria-label="Filter terms by sector">
+      <button type="button" data-gsector="" aria-pressed="true">All terms</button>
+      {withTerms.map((s) => <button type="button" data-gsector={s.id} aria-pressed="false">{s.short_name}</button>)}
     </div>
-    {withTerms.map((s, i) => (
-      <section role="tabpanel" id={`panel-g${s.id}`} aria-labelledby={`tab-g${s.id}`} hidden={i !== 0}>
-        <dl class="terms">{s.terms.map((t) => <div id={termAnchor(s.id, t.term)}><dt>{t.term}</dt><dd>{t.definition}</dd></div>)}</dl>
-      </section>
-    ))}
-    <section class="results" data-gresults hidden aria-live="polite">
-      <h2 class="h3" data-gcount></h2>
-      <dl class="terms" data-glist></dl>
-    </section>
+    <p class="count small muted" data-gcount aria-live="polite">Showing all {total} terms</p>
+    <div data-gsections>
+      {withTerms.map((s) => (
+        <section class="sector-terms" data-gsection={s.id} aria-labelledby={`gh-${s.id}`}>
+          <h2 id={`gh-${s.id}`}>{s.name}</h2>
+          <dl class="terms">
+            {s.terms.map((t) => {
+              const use = usePage(s, t.term);
+              return <div id={termAnchor(s.id, t.term)} data-gterm data-search={`${t.term} ${t.definition} ${s.name}`.toLowerCase()}>
+                <dt>{t.term}</dt>
+                <dd>{t.definition}</dd>
+                <dd class="context"><span>{s.short_name}</span><a href={use.href}>{use.label}</a></dd>
+              </div>;
+            })}
+          </dl>
+        </section>
+      ))}
+    </div>
+    <p class="empty muted" data-gempty hidden>No terms match your search. Try another word or choose All terms.</p>
   </div>
 </Base>
 <script>
   document.addEventListener('astro:page-load', () => {
-    const input = document.querySelector<HTMLInputElement>('[data-gsearch]');
-    if (!input || input.dataset.ready) return;
-    input.dataset.ready = '1';
-    const all = [...document.querySelectorAll<HTMLElement>('[role="tabpanel"] .terms > div')];
-    const res = document.querySelector<HTMLElement>('[data-gresults]')!;
-    const list = document.querySelector<HTMLElement>('[data-glist]')!;
-    const count = document.querySelector<HTMLElement>('[data-gcount]')!;
-    const tabs = document.querySelector<HTMLElement>('[data-switch]')!;
-    input.addEventListener('input', () => {
-      const q = input.value.trim().toLowerCase();
-      const panels = document.querySelectorAll<HTMLElement>('[role="tabpanel"]');
-      if (!q) { res.hidden = true; tabs.hidden = false; panels.forEach((p) => { p.style.display = ''; }); return; }
-      tabs.hidden = true;
-      panels.forEach((p) => { p.style.display = 'none'; });
-      const hits = all.filter((d) => d.textContent!.toLowerCase().includes(q));
-      list.replaceChildren(...hits.map((h) => h.cloneNode(true)));
-      count.textContent = `${hits.length} term${hits.length === 1 ? '' : 's'} found`;
-      res.hidden = false;
-    });
+    const root = document.querySelector<HTMLElement>('[data-glossary]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const input = root.querySelector<HTMLInputElement>('[data-gsearch]')!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-gsector]')];
+    const sections = [...root.querySelectorAll<HTMLElement>('[data-gsection]')];
+    const count = root.querySelector<HTMLElement>('[data-gcount]')!;
+    const empty = root.querySelector<HTMLElement>('[data-gempty]')!;
+    let sector = '';
+    const apply = () => {
+      const search = input.value.trim().toLowerCase();
+      let shown = 0;
+      for (const section of sections) {
+        let inSection = 0;
+        for (const term of section.querySelectorAll<HTMLElement>('[data-gterm]')) {
+          term.hidden = !!search && !term.dataset.search!.includes(search);
+          if (!term.hidden) inSection++;
+        }
+        section.hidden = (!!sector && section.dataset.gsection !== sector) || inSection === 0;
+        if (!section.hidden) shown += inSection;
+      }
+      buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.gsector === sector)));
+      count.textContent = search ? `${shown} matching term${shown === 1 ? '' : 's'}` : sector ? `${shown} terms in this sector` : `Showing all ${shown} terms`;
+      empty.hidden = shown > 0;
+    };
+    buttons.forEach((button) => button.addEventListener('click', () => { sector = button.dataset.gsector || ''; apply(); }));
+    input.addEventListener('input', () => { sector = ''; apply(); });
+    apply();
   });
 </script>
 <style>
-  .search { display: grid; gap: 4px; font-size: var(--fs-sm); font-weight: 600; color: var(--c-ink); }
-  .search input { font: var(--fs-md) var(--font-sans); padding: 0.55rem 0.8rem; border: 1px solid #9aa9be; border-radius: var(--radius-pill); min-width: min(80vw, 20rem); min-height: 44px; }
-  .terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--sp-3); margin-top: var(--sp-5); }
-  .terms > div { background: var(--c-surface-alt); border-radius: var(--radius-md); padding: var(--sp-4); }
+  .page-intro { display: grid; gap: var(--sp-3); }
+  .page-intro h1, .page-intro p { margin: 0; }
+  .search { display: grid; gap: 4px; max-width: 26rem; font-size: var(--fs-sm); font-weight: 600; color: var(--c-ink); }
+  .search input { font: var(--fs-md) var(--font-sans); padding: 0.55rem 0.8rem; border: 1px solid var(--c-line); border-radius: var(--radius-pill); min-height: 44px; }
+  .filters { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-5); }
+  .filters button { min-height: 44px; border: var(--border); border-radius: var(--radius-pill); background: var(--c-surface); color: var(--c-ink); padding: 0.4rem 0.85rem; font: 600 var(--fs-sm) var(--font-sans); cursor: pointer; }
+  .filters button[aria-pressed='true'] { background: var(--c-selected); border-color: var(--c-selected); color: var(--c-surface); }
+  .count { margin: var(--sp-3) 0 0; }
+  .sector-terms { margin-top: var(--sp-6); }
+  .sector-terms h2 { font-size: var(--fs-xl); margin-bottom: var(--sp-2); }
+  .terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-6); margin: 0; }
+  .terms > div { padding: var(--sp-3) 0; border-bottom: var(--border); }
   dt { font-weight: 700; color: var(--c-ink); }
   dd { margin: 0.2rem 0 0; font-size: var(--fs-sm); }
-  .h3 { font-size: var(--fs-lg); }
-  @media print { .cats, .search { display: none; } [role='tabpanel'][hidden] { display: block !important; } }
+  .context { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: baseline; margin-top: var(--sp-2); color: var(--c-muted); font-size: var(--fs-xs); }
+  .context a { font-weight: 600; }
+  .empty { margin-top: var(--sp-5); }
+  [hidden] { display: none !important; }
+  @media (max-width: 700px) { .terms { grid-template-columns: 1fr; } }
+  @media print { .filters, .search, .count { display: none; } [data-gsection], [data-gterm] { display: block !important; } }
 </style>

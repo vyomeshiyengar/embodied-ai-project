@@ -25,11 +25,11 @@ const first = groups[0]?.key ?? (hasOutlook ? 'outlook' : '');
 const applies = (r: Risk, typeId: string) => r.all_types || r.type_ids.includes(typeId);
 const techs = s.risks.length ? s.types.map((t) => ({ ...t, n: s.risks.filter((r) => applies(r, t.id)).length })).filter((t) => t.n > 0) : [];
 const typeName = new Map(s.types.map((t) => [t.id, t.name] as const));
-const bars = (l: Risk['likelihood']) => (l === 'high' ? 3 : l === 'medium' ? 2 : l === 'low' ? 1 : 0);
 ---
 <Base title={`Risks: ${s.name}`} sector={s.slug} sectorPage="risks">
   <SectorFlow sector={s} step="risks" title="Risks" />
   <div class="container page">
+    <p class="risk-guide"><strong>Likely</strong> risks are problems cities could reasonably encounter as these systems are used. <strong>Black swan</strong> risks are unlikely but serious scenarios worth planning for, not predictions.</p>
     {first ? (
       <div class="cats big" role="tablist" aria-label="Kinds of risk" data-switch>
         {groups.map((g) => <button role="tab" id={`tab-${g.key}`} aria-controls={`panel-${g.key}`} aria-selected={g.key === first ? 'true' : 'false'}>{g.label} <span class="n" data-group-count={g.key}>{g.risks.length}</span></button>)}
@@ -47,7 +47,7 @@ const bars = (l: Risk['likelihood']) => (l === 'high' ? 3 : l === 'medium' ? 2 :
         <p class="visually-hidden" aria-live="polite" data-tf-status></p>
       </div>
     )}
-    {groups.length > 0 && <p class="legend small muted" aria-hidden="true"><span class="mb"><i class="on"></i><i class="on"></i><i></i></span> likelihood <span class="mb sev"><i class="on"></i><i class="on"></i><i></i></span> severity</p>}
+    {groups.length > 0 && <p class="legend small muted">The ratings below describe <strong>how likely</strong> a risk is and <strong>how serious</strong> its impact could be. They are the research team's judgment, not statistical estimates.</p>}
 
     {groups.map((g) => {
       return (
@@ -56,10 +56,7 @@ const bars = (l: Risk['likelihood']) => (l === 'high' ? 3 : l === 'medium' ? 2 :
             {g.risks.map((r, i) => (
               <button role="tab" id={`tab-${r.id}`} aria-controls={`panel-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-types={r.all_types ? '*' : r.type_ids.join(' ')}>
                 <span class="rt">{r.title}</span>
-                <span class="mini" aria-hidden="true" title={`Likelihood ${r.likelihood ?? 'not rated'}, severity ${r.severity ?? 'not rated'}`}>
-                  <span class="mb">{[1, 2, 3].map((k) => <i class:list={{ on: k <= bars(r.likelihood) }}></i>)}</span>
-                  <span class="mb sev">{[1, 2, 3].map((k) => <i class:list={{ on: k <= bars(r.severity) }}></i>)}</span>
-                </span>
+                <span class="mini">How likely: {r.likelihood ?? 'not rated'} · How serious: {r.severity ?? 'not rated'}</span>
               </button>
             ))}
           </div>
@@ -77,8 +74,8 @@ const bars = (l: Risk['likelihood']) => (l === 'high' ? 3 : l === 'medium' ? 2 :
                   </div>
                   {r.detail && <p class="small muted">{r.detail}</p>}
                   <div class="levels">
-                    <Level kind="Likelihood" level={r.likelihood} label={r.likelihood_label} />
-                    <Level kind="Severity" level={r.severity} label={r.severity_label} />
+                    <Level kind="How likely" level={r.likelihood} label={r.likelihood_label} />
+                    <Level kind="How serious" level={r.severity} label={r.severity_label} />
                   </div>
                   {(r.who_affected || r.most_vulnerable.length > 0) && (
                     <div class="people">
@@ -200,6 +197,8 @@ const bars = (l: Risk['likelihood']) => (l === 'high' ? 3 : l === 'medium' ? 2 :
 
 <style>
   .rp { margin-top: var(--sp-5); }
+  .risk-guide { max-width: 75ch; margin: 0 0 var(--sp-4); color: var(--c-text); }
+  .risk-guide strong { color: var(--c-ink); }
   .layout { margin-top: var(--sp-4); }
   .layout[hidden] { display: none; }
   /* Risk cards across the top: wrap on wide screens, scroll sideways on narrow ones. */
@@ -215,17 +214,8 @@ const bars = (l: Risk['likelihood']) => (l === 'high' ? 3 : l === 'medium' ? 2 :
     .cards [role='tab'] { flex: 0 0 13rem; scroll-snap-align: start; }
   }
   .rt { font-weight: 600; }
-  .mini { display: inline-flex; gap: 6px; flex: none; }
-  .mb { display: inline-flex; gap: 2px; align-items: flex-end; vertical-align: middle; }
-  .mb i { width: 4px; border-radius: 1px; background: rgb(0 45 114 / 0.18); }
-  .mb i:nth-child(1) { height: 5px; } .mb i:nth-child(2) { height: 8px; } .mb i:nth-child(3) { height: 11px; }
-  .mb i.on { background: var(--c-medium); }
-  .mb.sev i.on { background: var(--c-heritage); }
-  [aria-selected='true'] .mb i { background: rgb(255 255 255 / 0.3); }
-  [aria-selected='true'] .mb i.on { background: #fff; }
-  [aria-selected='true'] .mb.sev i.on { background: var(--c-gold); }
+  .mini { display: block; font-size: var(--fs-xs); font-weight: 500; }
   .legend { margin: var(--sp-3) 0 0; display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
-  .legend .sev { margin-left: var(--sp-2); }
   .detail { max-width: 62rem; }
   .pn { display: inline-flex; gap: var(--sp-2); }
   .btn.small { min-height: 36px; padding: 0 0.9rem; font-size: var(--fs-sm); }
