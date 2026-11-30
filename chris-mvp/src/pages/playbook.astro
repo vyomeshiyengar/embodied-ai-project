@@ -2,7 +2,7 @@
 /** Playbook: choose a sector (ten tiles), then explore its technologies, risks, regulations, and examples. */
 import Base from '../layouts/Base.astro';
 import { sectors } from '../lib/content';
-import { href, sectorHref } from '../lib/url';
+import { sectorHref } from '../lib/url';
 
 // Simple line pictograms (24x24, stroke = currentColor). Drawn for this project.
 const ICONS: Record<string, string> = {
@@ -22,7 +22,6 @@ const ICONS: Record<string, string> = {
   <div class="container page">
     <div class="intro">
       <h1>Choose a sector</h1>
-      <a class="maplink" href={href('/map/')}>Global map</a>
     </div>
     <p class="onboarding">Choose a sector to learn how robots, drones, and other embodied AI systems are used in cities. Explore the technologies, understand their risks and regulations, and see examples from other places. Then visit the Toolkit to plan your next steps.</p>
     <ul class="tiles">
@@ -49,7 +48,6 @@ const ICONS: Record<string, string> = {
   .intro { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-5); }
   .intro h1 { font-size: var(--fs-2xl); margin: 0; }
   .onboarding { max-width: 72ch; margin: 0 0 var(--sp-5); }
-  .maplink { font-weight: 600; }
   .tiles { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); }
   .tile { position: relative; display: flex; flex-direction: column; gap: var(--sp-2); height: 100%; min-height: 12rem; padding: var(--sp-5); border-radius: var(--radius-md); background: var(--c-surface-alt); color: var(--c-ink); text-decoration: none; overflow: hidden; transition: background-color var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out); }
   .top { display: flex; justify-content: space-between; align-items: center; }
