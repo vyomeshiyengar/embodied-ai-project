@@ -313,6 +313,111 @@ case_studies:
         text: A simpler technology may address collection capacity without adding a moving robot to public space.
     sources:
       - s-c04-tokyo-bins
+  - id: c04-boao-beach
+    title: Beach-cleaning robot demonstrated at Bo’ao
+    place: Bo’ao, Hainan, China
+    kind: international
+    pittsburgh: false
+    pin_id: p-bo-ao-hainan-china
+    fields:
+      - label: What happened
+        text: A robot collected litter on Bo’ao’s coastline during the 2026 Boao Forum.
+      - label: Limit
+        text: The report documents an event demonstration, not a continuous municipal service.
+    sources:
+      - s-c04-boao-cctv
+  - id: c04-guangzhou-sorting
+    title: AI sorting at a waste transfer station
+    place: Guangzhou, China
+    kind: international
+    pittsburgh: false
+    pin_id: p-guangzhou-china
+    fields:
+      - label: What happened
+        text: Baiyun District reported that its Xinke waste station was trialing robotic sorting of recyclable materials.
+      - label: City connection
+        text: The district described the station as a test site while seeking partners for a larger waste complex.
+    sources:
+      - s-f04-guangzhou
+  - id: c04-xiamen-plastics
+    title: Plastics sorting at a public-private facility
+    place: Xiamen, China
+    kind: international
+    pittsburgh: false
+    pin_id: p-xiamen-china
+    fields:
+      - label: What happened
+        text: A Xiamen sorting center uses optical sorters and AI cameras to separate low-value plastics and other recyclables.
+      - label: City connection
+        text: UNDP describes the facility as a partnership involving a city-owned company and a private recycler.
+    sources:
+      - s-f04-xiamen
+  - id: c04-york-sorting
+    title: Robot on a recycling line in York County
+    place: York County, PA
+    kind: case
+    pittsburgh: false
+    pin_id: p-york-county-pa
+    fields:
+      - label: What happened
+        text: Penn Waste added robotic sorting to its single-stream recycling facility in York County.
+      - label: What it shows
+        text: A facility can add robotic quality control to an existing sorting line.
+    sources:
+      - s-c04-penn-waste
+  - id: c04-seattle-sorting
+    title: Robots sort recyclables in Seattle
+    place: Seattle, WA
+    kind: case
+    pittsburgh: false
+    pin_id: p-seattle-wa
+    fields:
+      - label: What happened
+        text: Recology installed AI-enabled robotic sorters at its King County materials recovery facility in Seattle.
+      - label: What it shows
+        text: The robots work inside a plant to identify and pick materials on sorting lines.
+    sources:
+      - s-c04-recology-seattle
+  - id: c04-san-francisco-sorting
+    title: Robotic sorters at Recycle Central
+    place: San Francisco, CA
+    kind: case
+    pittsburgh: false
+    pin_id: p-san-francisco-ca
+    fields:
+      - label: What happened
+        text: Recology installed robotic sorters at its Pier 96 recycling facility, including a robot that removes contaminants from the paper line.
+      - label: City connection
+        text: The facility sorts recyclables collected in San Francisco.
+    sources:
+      - s-c04-recology-sf
+  - id: c04-sarasota-sorting
+    title: Robot recovers recyclables in Sarasota
+    place: Sarasota, FL
+    kind: case
+    pittsburgh: false
+    pin_id: p-sarasota-fl
+    fields:
+      - label: What happened
+        text: Circular Services added a Glacier robot to the residue line of its Sarasota recycling facility to pick recyclable items that other sorting steps missed.
+      - label: City connection
+        text: The facility processes materials from Sarasota County and nearby communities.
+    sources:
+      - s-f04-sarasota
+      - s-c04-circular-sarasota
+  - id: c04-barcelona-wastebot
+    title: Wastebot sorting pilot near Barcelona
+    place: Els Hostalets de Pierola, Spain
+    kind: international
+    pittsburgh: false
+    pin_id: p-barcelona-spain
+    fields:
+      - label: What happened
+        text: A robot was tested at Ecoparc 4 to sort municipal waste with AI-guided picking arms.
+      - label: Location
+        text: Ecoparc 4 is in Els Hostalets de Pierola in Barcelona province, outside Barcelona city.
+    sources:
+      - s-f04-barcelona
 pins:
   - id: p-shenzhen-china
     place: Shenzhen, China
@@ -328,12 +433,12 @@ pins:
     place: Bo'ao, Hainan, China
     lat: 19.16
     lng: 110.58
-    what: Autonomous beach-cleaning robots
-    response_type: A robot was shown collecting beach litter on Bo’ao beaches in 2026; continuous day-and-night service was not established.
+    what: Beach-cleaning robot demonstrated during the 2026 Boao Forum
+    response_type: A news crew documented the robot collecting coastal litter; continuous city service was not established.
     tags: []
     approx: true
     sources:
-      - s-f04-boao
+      - s-c04-boao-cctv
   - id: p-guangzhou-china
     place: Guangzhou, China
     lat: 23.13
@@ -359,51 +464,52 @@ pins:
     lat: 39.74
     lng: -104.99
     what: Glacier AI robotic sorting arms
-    response_type: Installed at Republic Services' facility; uses computer vision to track and pick up to 70 recyclable items per minute off conveyor belts.
+    response_type: Republic Services installed two robotic arms at its north Denver recycling facility.
     tags: []
     approx: true
     sources:
-      - s-youtube-com-watch-v-6eoexbpgfa0
+      - s-c04-denver-report
   - id: p-york-county-pa
     place: York County, PA
     lat: 39.96
     lng: -76.73
     what: Glacier AI sorting robots
-    response_type: Operating on Penn Waste's single-stream fiber line to identify and pull cardboard and PET plastics.
+    response_type: Penn Waste reports robotic sorting as part of its York County facility upgrades.
     tags: []
     approx: true
     sources:
-      - s-recyclingproductnews-com-article-43761-g
+      - s-c04-penn-waste
   - id: p-seattle-wa
     place: Seattle, WA
     lat: 47.61
     lng: -122.33
     what: Glacier AI computer-vision sorters
-    response_type: Partnered with Recology King County to sort 70+ types of recyclables and remove contamination on processing lines.
+    response_type: Recology reports AI-enabled robotic sorters at its King County facility in Seattle.
     tags: []
     approx: true
     sources:
-      - s-elementalimpact-com-glaciers-ai-is-reima
+      - s-c04-recology-seattle
   - id: p-san-francisco-ca
     place: San Francisco, CA
     lat: 37.77
     lng: -122.42
-    what: Optical sorters & Oscar Sort stations
-    response_type: Uses automated optical sorting lines at Recology facilities alongside interactive AI-vision kiosks at public hubs (like the Ferry Building) that scan trash and guide users to the right bin.
+    what: Robotic sorting arms at Recology’s Pier 96 facility
+    response_type: Recology installed robots on recycling lines, including one that removes contaminants from the paper stream.
     tags: []
     approx: true
     sources:
-      - s-govtech-com-artificial-intelligence-loca
+      - s-c04-recology-sf
   - id: p-sarasota-fl
     place: Sarasota, FL
     lat: 27.34
     lng: -82.53
     what: High-speed AI robotic sorting arms
-    response_type: Deployed at Circular Services to scan waste streams and mechanically pull missed recyclables.
+    response_type: A Glacier robot on Circular Services’ residue line picks recyclable items missed by earlier sorting steps.
     tags: []
     approx: true
     sources:
       - s-f04-sarasota
+      - s-c04-circular-sarasota
   - id: p-detroit-mi
     place: Detroit, MI
     lat: 42.33
@@ -419,17 +525,17 @@ pins:
     lat: 35.68
     lng: 139.69
     what: SmaGO solar-powered compacting bins
-    response_type: Smart street receptacles equipped with internal sensors and automated mechanical compactors that crush trash every 5 minutes to increase capacity fivefold.
+    response_type: Stationary bins use a fullness sensor to trigger compaction and report when collection is needed. They are related waste automation, not mobile robots.
     tags: []
     approx: true
     sources:
-      - s-goodnewsnetwork-org-tokyo-tackles-trash
+      - s-c04-tokyo-bins
   - id: p-barcelona-spain
-    place: Barcelona, Spain
-    lat: 41.39
-    lng: 2.17
-    what: Robotic waste-separation systems
-    response_type: Integrates AI-guided robotic arms into municipal sorting plants to handle mixed waste streams.
+    place: Els Hostalets de Pierola, Spain
+    lat: 41.53
+    lng: 1.78
+    what: AI-guided waste-sorting robot at Ecoparc 4
+    response_type: The documented Wastebot pilot took place at Ecoparc 4 in Barcelona province, outside Barcelona city.
     tags: []
     approx: true
     sources:
@@ -443,56 +549,7 @@ pins:
     tags: []
     approx: true
     sources: *a1
-places:
-  - place: Shenzhen, China
-    note: Autonomous street-cleaning robots & unmanned sweepers — Shenzhen is introducing a common identification and oversight system for AI sanitation robots operating in the city.
-    sources: []
-    flag: Compiled with an AI tool in the research doc. Needs the original sources.
-  - place: Bo'ao Town (Hainan), China
-    note: Autonomous beach-cleaning robots — A robot was shown collecting beach litter on Bo’ao beaches in 2026; continuous day-and-night service was not established.
-    sources: []
-    flag: Compiled with an AI tool in the research doc. Needs the original sources.
-  - place: Guangzhou & Xiamen, China
-    note: AI optical & infrared sorting lines — A Guangzhou waste station uses AI sorting, while Xiamen has an automated plastics sorting facility.
-    sources: []
-    flag: Compiled with an AI tool in the research doc. Needs the original sources.
-  - place: Denver, Colorado
-    note: Glacier AI robotic sorting arms — Installed at Republic Services' facility; uses computer vision to track and pick up to 70 recyclable items per minute off conveyor belts.
-    sources:
-      - s-youtube-com-watch-v-6eoexbpgfa0
-    flag: Compiled with an AI tool in the research doc. Needs the original sources.
-  - place: York County, Pennsylvania
-    note: Glacier AI sorting robots — Operating on Penn Waste's single-stream fiber line to identify and pull cardboard and PET plastics.
-    sources:
-      - s-recyclingproductnews-com-article-43761-g
-    flag: Compiled with an AI tool in the research doc. Needs the original sources.
-  - place: Seattle, Washington
-    note: Glacier AI computer-vision sorters — Partnered with Recology King County to sort 70+ types of recyclables and remove contamination on processing lines.
-    sources:
-      - s-elementalimpact-com-glaciers-ai-is-reima
-    flag: Compiled with an AI tool in the research doc. Needs the original sources.
-  - place: San Francisco, California
-    note: Optical sorters & Oscar Sort stations — Uses automated optical sorting lines at Recology facilities alongside interactive AI-vision kiosks at public hubs (like the Ferry Building) that scan trash and guide users to the right bin.
-    sources:
-      - s-govtech-com-artificial-intelligence-loca
-    flag: Compiled with an AI tool in the research doc. Needs the original sources.
-  - place: Sarasota, Florida
-    note: High-speed AI robotic sorting arms — Deployed at Circular Services to scan waste streams and mechanically pull missed recyclables.
-    sources: []
-    flag: Compiled with an AI tool in the research doc. Needs the original sources.
-  - place: Detroit, Michigan
-    note: Sidewalk delivery/collection bots (Ottonomy) — Detroit permitted a Corktown pilot to test robot pickup of household food waste for composting.
-    sources: []
-    flag: Compiled with an AI tool in the research doc. Needs the original sources.
-  - place: Tokyo, Japan
-    note: SmaGO solar-powered compacting bins — Smart street receptacles equipped with internal sensors and automated mechanical compactors that crush trash every 5 minutes to increase capacity fivefold.
-    sources:
-      - s-goodnewsnetwork-org-tokyo-tackles-trash
-    flag: Compiled with an AI tool in the research doc. Needs the original sources.
-  - place: Barcelona, Spain
-    note: Robotic waste-separation systems — Integrates AI-guided robotic arms into municipal sorting plants to handle mixed waste streams.
-    sources: []
-    flag: Compiled with an AI tool in the research doc. Needs the original sources.
+places: []
 scenarios:
   - horizon: 5
     label: 5 years from now
@@ -530,10 +587,6 @@ sources:
     publisher: Shenzhen Municipal Government
     title: Identification system for AI sanitation robots
     url: https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/post_12999467.html
-  - id: s-f04-boao
-    publisher: CGTN Europe
-    title: Beach-cleaning robot shown in Hainan
-    url: https://www.youtube.com/watch?v=3Hq4SFDmQco
   - id: s-f04-guangzhou
     publisher: Guangzhou Baiyun District Government
     title: AI sorting at a waste compression station
@@ -558,26 +611,6 @@ sources:
     publisher: EUR-Lex
     title: Consolidated Regulation (EU) 2023/1230 on machinery
     url: https://eur-lex.europa.eu/eli/reg/2023/1230/2026-07-27/eng
-  - id: s-youtube-com-watch-v-6eoexbpgfa0
-    publisher: youtube.com
-    title: youtube.com
-    url: https://www.youtube.com/watch?v=6eOEXbPgfa0
-  - id: s-recyclingproductnews-com-article-43761-g
-    publisher: recyclingproductnews.com
-    title: recyclingproductnews.com
-    url: https://www.recyclingproductnews.com/article/43761/glacier-deploys-ai-sorting-robots-at-penn-waste-mrf
-  - id: s-elementalimpact-com-glaciers-ai-is-reima
-    publisher: elementalimpact.com
-    title: elementalimpact.com
-    url: https://elementalimpact.com/glaciers-ai-is-reimagining-recycling/
-  - id: s-govtech-com-artificial-intelligence-loca
-    publisher: govtech.com
-    title: govtech.com
-    url: https://www.govtech.com/artificial-intelligence/local-governments-integrate-ai-in-recycling-initiatives
-  - id: s-goodnewsnetwork-org-tokyo-tackles-trash
-    publisher: goodnewsnetwork.org
-    title: goodnewsnetwork.org
-    url: https://www.goodnewsnetwork.org/tokyo-tackles-trash-troubles-with-new-generation-of-robotic-street-waste-bins/
   - id: s-g04-helsinki-zenrobotics-1
     publisher: ZenRobotics (Terex)
     title: Kuljetusrinki Ltd invests in fully autonomous robot sorting station
@@ -622,5 +655,24 @@ sources:
     publisher: Tokyo Metropolitan Government
     title: IoT smart trash cans to help reduce city garbage
     url: https://www.tokyoupdates.metro.tokyo.lg.jp/en/post-1329/
-todos:
-  - Verify legacy place notes copied from an AI-assisted city table against their original articles before reusing those notes.
+  - id: s-c04-boao-cctv
+    publisher: CCTV+
+    title: Robots and AI at the Boao Forum venue
+    url: https://www.cctvplus.com/news/20260327/8472046.shtml
+  - id: s-c04-penn-waste
+    publisher: Penn Waste
+    title: Recycling facility tour and 2023 upgrades
+    url: https://www.pennwaste.com/recycling/recycling-facility-tour
+  - id: s-c04-recology-seattle
+    publisher: Recology
+    title: Resource recovery and AI-enabled robotics at the King County facility
+    url: https://www.recology.com/resource-recovery/
+  - id: s-c04-recology-sf
+    publisher: Recology
+    title: 2023 Sustainability Report, robotic sorting at Recycle Central
+    url: https://www.recology.com/wp-content/uploads/2023/09/Recology_SR_2023-1.pdf
+  - id: s-c04-circular-sarasota
+    publisher: Circular Services
+    title: Sarasota materials recovery facility
+    url: https://circularservices.com/locations/sarasota-fl/
+todos: []
