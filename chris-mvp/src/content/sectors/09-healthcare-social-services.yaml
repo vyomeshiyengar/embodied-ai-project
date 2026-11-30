@@ -12,10 +12,14 @@ source_doc:
   drive_url: https://docs.google.com/document/d/1auDVTxGDFy2VTZyjqdNL2RS_fj33l63Qm1M8SMUaqaE/edit
 liable_to_change: null
 one_liner: null
+sector_description: "Hospital delivery robots, assistive and companion robots, and medical delivery drones."
 overview:
-  summary: "Currently, physical AI has already begun to be implemented in this space. The governance questions that are important happen in three instances: where a hospital robot leaves the building (sidewalks, airspace, homes), where a care device becomes a public service (agency-funded companions), and where it touches emergency response."
-  points: []
-  why_it_matters: null
+  summary: "Robots support tasks in hospitals, homes, and community services."
+  points:
+    - "Hospital robots move supplies, support care, and help clean facilities."
+    - "Assistive and companion robots are used in homes and social-service programs."
+    - "Medical delivery and emergency drones connect healthcare with public streets and airspace."
+  why_it_matters: "Cities need to understand their role when care robots become a public service or interact with public space and emergency response."
   core_shift: null
 players: []
 terms: []

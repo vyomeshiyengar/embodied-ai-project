@@ -97,6 +97,7 @@ export const Sector = z.object({
   source_doc: z.object({ path: z.string(), drive_url: z.string().nullable() }),
   liable_to_change: text,
   one_liner: text,
+  sector_description: z.string().min(1),
   overview: z.object({ summary: text, points: z.array(z.string()).default([]), why_it_matters: text, core_shift: text }),
   players: z.array(z.object({ type: z.string(), who: z.string() })).default([]),
   terms: z.array(z.object({ term: z.string(), definition: z.string(), sources: refs })).default([]),

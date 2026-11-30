@@ -12,10 +12,14 @@ source_doc:
   drive_url: https://docs.google.com/document/d/1zTLJQ-Jo5V7tfszyAWp0kKYZhAMn1Y4djQ9_oqaYg0A/edit
 liable_to_change: null
 one_liner: null
+sector_description: "Sidewalk delivery robots, delivery drones, and robots that move and sort packages."
 overview:
-  summary: "Currently, physical AI is already operating at commercial scale in this space. The governance questions that are important happen in three instances: where delivery robots use shared public space for private commercial trips (sidewalks, curb ramps, bike lanes, low airspace), where state law limits what cities can do, and where robots cross paths with emergency response."
-  points: []
-  why_it_matters: null
+  summary: "Delivery robots and drones already carry goods in some cities."
+  points:
+    - "Sidewalk robots share paths and crossings with pedestrians."
+    - "Delivery vehicles and drones use streets, pickup areas, and low-altitude airspace."
+    - "Warehouse robots move and sort packages before they reach the street."
+  why_it_matters: "Cities need to protect public access and emergency routes while understanding which rules they can set under state law."
   core_shift: null
 players: []
 terms: []

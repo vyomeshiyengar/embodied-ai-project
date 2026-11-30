@@ -64,8 +64,7 @@ const asOf = fmtDate(toolkit.as_of);
       <h2 id="kit-h" class="h2">Tools</h2>
       <div class="filters">
         <div class="fgroup" role="group" aria-label="Step">
-          <button type="button" aria-pressed="true" data-fstep="">All steps</button>
-          {steps.map((s) => <button type="button" aria-pressed="false" data-fstep={s.n}><span class="fnum" aria-hidden="true">{s.n}</span>{SHORT[s.n - 1]}</button>)}
+          {steps.map((s) => <button type="button" aria-pressed={s.n === 1 ? "true" : "false"} data-fstep={s.n}><span class="fnum" aria-hidden="true">{s.n}</span>{SHORT[s.n - 1]}</button>)}
         </div>
         <div class="fgroup" role="group" aria-label="Status">
           <button type="button" aria-pressed="true" data-fstatus="">Any status</button>
@@ -77,12 +76,12 @@ const asOf = fmtDate(toolkit.as_of);
       <div class="kit-grid">
         <ul class="tools" data-tools>
           {tools.map((t) => (
-            <li data-steps={t.steps.join(' ')} data-status={t.status}>
+            <li data-steps={t.steps.join(' ')} data-status={t.status} hidden={t.steps[0] !== 1}>
               <button type="button" class:list={['tool', t.status]} data-tool={t.id} data-tip={t.oneliner} data-tip-title={t.examples[0] ? `${t.examples.map((e) => e.place).join('; ')}` : 'Proposed by the team'} aria-pressed="false">
                 <span class="tname">{t.name}</span>
                 <span class="tmeta">
                   <span class:list={['chip', 'st', t.status]}>{STATUS_LABEL[t.status]}</span>
-                  <span class="tsteps" aria-label={`Steps ${t.steps.join(', ')}`}>{[1, 2, 3, 4].map((n) => <span class:list={['d', { on: t.steps.includes(n) }]} aria-hidden="true">{n}</span>)}</span>
+                  <span class="tsteps" aria-label={`Step ${t.steps[0]}: ${stepName(t.steps[0])}`}>{t.steps.map((n) => <span class:list={['d', { on: t.steps.includes(n) }]} aria-hidden="true">{n}</span>)}</span>
                 </span>
               </button>
             </li>
@@ -137,7 +136,7 @@ const asOf = fmtDate(toolkit.as_of);
     const kit = document.querySelector<HTMLElement>('[data-kit]');
     if (!kit) return;
     const cycle = document.querySelector<HTMLElement>('[data-cycle]')!;
-    let fStep = '', fStatus = '';
+    let fStep = '1', fStatus = '';
     const items = [...kit.querySelectorAll<HTMLElement>('[data-tools] > li')];
     const count = kit.querySelector<HTMLElement>('[data-count]')!;
 
@@ -148,7 +147,9 @@ const asOf = fmtDate(toolkit.as_of);
         li.hidden = !on;
         if (on) n++;
       }
-      count.textContent = `${n} tool${n === 1 ? '' : 's'}`;
+      count.textContent = n ? `${n} tool${n === 1 ? '' : 's'}` : 'No tools match this step and status. Choose another status or step.';
+      const selected = kit.querySelector<HTMLElement>('[data-tool][aria-pressed="true"]');
+      if (selected?.closest('li')?.hidden) show(null);
       kit.querySelectorAll<HTMLElement>('[data-fstep]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fstep === fStep)));
       kit.querySelectorAll<HTMLElement>('[data-fstatus]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fstatus === fStatus)));
     };
@@ -201,9 +202,14 @@ const asOf = fmtDate(toolkit.as_of);
     document.addEventListener('click', onCycle);
     cycle.addEventListener('keydown', onKey);
     const untip = bindTips(kit, '[data-tool]', (el) => ({ title: el.dataset.tipTitle, body: el.dataset.tip! }));
-    apply();
     const want = new URLSearchParams(location.search).get('tool');
-    if (want && kit.querySelector(`[data-tool="${CSS.escape(want)}"]`)) show(want, false);
+    const linkedTool = want ? kit.querySelector<HTMLElement>(`[data-tool="${CSS.escape(want)}"]`) : null;
+    if (linkedTool) {
+      fStep = linkedTool.closest('li')!.dataset.steps!;
+      select(document.getElementById(`tab-step-${fStep}`)!);
+    }
+    apply();
+    if (linkedTool && want) show(want, false);
     cleanup = () => { kit.removeEventListener('click', onClick); document.removeEventListener('click', onCycle); cycle.removeEventListener('keydown', onKey); untip(); };
   }
   document.addEventListener('astro:page-load', mount);
@@ -239,6 +245,11 @@ const asOf = fmtDate(toolkit.as_of);
   /* Tools */
   .filters { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-bottom: var(--sp-2); }
   .fgroup { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fgroup + .fgroup { border-left: 1px solid var(--c-line); padding-left: var(--sp-3); }
+  @media (max-width: 860px) {
+    .filters { flex-direction: column; }
+    .fgroup + .fgroup { border-left: 0; border-top: 1px solid var(--c-line); padding-left: 0; padding-top: var(--sp-3); }
+  }
   .fgroup button { border: var(--border); background: #fff; border-radius: var(--radius-pill); padding: 0.35rem 0.85rem; font: 600 var(--fs-sm) var(--font-sans); color: var(--c-ink); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
   .fgroup button[aria-pressed='true'] { background: var(--c-selected); border-color: var(--c-selected); color: #fff; }
   .fnum { font-size: var(--fs-xs); opacity: 0.8; }

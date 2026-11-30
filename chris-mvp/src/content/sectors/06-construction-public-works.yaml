@@ -12,10 +12,14 @@ source_doc:
   drive_url: https://docs.google.com/document/d/1NKyV2OJuDvTyK0FunOeqRFLA1-JvJIUdUeAizbs6Uys/edit
 liable_to_change: null
 one_liner: null
+sector_description: "Construction-site robots, lifting aids, surveying drones, and robotic 3D printers."
 overview:
-  summary: null
-  points: []
-  why_it_matters: null
+  summary: "This sector covers robots that move materials, support workers, and inspect construction sites."
+  points:
+    - "Mobile robots carry materials and help survey worksites."
+    - "Robotic arms and wearable lifting aids support physical tasks."
+    - "Drones, inspection robots, and 3D printers support building and public works projects."
+  why_it_matters: "These tools change how people and machines share a worksite; the risk research for this sector is still in progress."
   core_shift: null
 players: []
 terms: []
@@ -234,7 +238,6 @@ sources:
     title: Office of the Future
     url: https://www.thorntontomasetti.com/project/office-future
 todos:
-  - Overview summary missing.
   - 'Needs source: type "Autonomous mobile robots"'
   - 'Needs source: type "Robotic Arms and Exoskeletons"'
   - 'Needs source: type "3D Printing Robots"'

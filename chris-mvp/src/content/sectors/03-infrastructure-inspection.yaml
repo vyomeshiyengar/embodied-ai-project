@@ -12,15 +12,14 @@ source_doc:
   drive_url: https://docs.google.com/document/d/1LDzrI8kjftJjE9ogg_0V1k0KpJOcIrSUVBtI0ZHpIMI/edit
 liable_to_change: FAA Part 108 status, EU AI Act high-risk dates, EU Machinery Regulation start date, and each city's current program.
 one_liner: null
+sector_description: "Drones and robots that inspect bridges, pipes, sewers, roads, and power lines."
 overview:
-  summary: Inspection is one of the most developed use of embodied AI in city infrastructure.
+  summary: "Robots and drones help inspect infrastructure, usually with a human pilot or reviewer."
   points:
-    - Drones are widely used and often routine for bridges, façades, towers and power lines.
-    - Pipe and sewer crawlers have been commercial for decades--AI is now used to read footage.
-    - Legged robots, climbing robots and underwater vehicles are in pilots and early deployment.
-    - Robots that repair things (pothole filling, crack sealing, façade cleaning, live-gas-main repair) are earlier stage, mostly pilots and niche commercial products.
-    - Fully autonomous, citywide inspection fleets do not yet exist--most systems still have a human pilot or reviewer.
-  why_it_matters: Many cities have ageing infrastructure, tight budgets and a shortage of inspectors. Robots replace dangerous work (confined spaces, heights, live roads), make inspections cheaper and more frequent, and produce data that supports predictive maintenance. They also bring new things onto streets and into the air, create large data sets (images of private property), and make the city dependent on software, vendors and networks.
+    - "Drones inspect bridges, building exteriors, towers, and power lines."
+    - "Robots travel through pipes, sewers, and underwater spaces to collect inspection data."
+    - "Robots that carry out repairs are generally less established than inspection tools."
+  why_it_matters: "These tools can reduce dangerous work and help cities inspect aging infrastructure more often, but cities still need to check the data and manage vendor dependence."
   core_shift: null
 players: []
 terms:

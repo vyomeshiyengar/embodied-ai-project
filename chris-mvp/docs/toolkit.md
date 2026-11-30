@@ -8,7 +8,7 @@ How the app uses this file: the YAML block below became `src/data/toolkit.json` 
 
 Rules followed:
 - `status`: `in_place` (a real example is running or in force), `piloting` (in a trial or not yet fully in force), `proposed` (the team's proposals).
-- `steps` lists which steps of the cycle a tool serves: 1 Understand, 2 Assess, 3 Experiment, 4 Decide.
+- `steps` contains exactly one primary step of the cycle for each tool: 1 Understand, 2 Assess, 3 Experiment, 4 Decide.
 - Examples say only what the sources say. No people are named. No interview material. "As of" for the whole file is Nov 27, 2026.
 
 ## Open questions for reviewers
@@ -51,7 +51,7 @@ tools:
   - id: test-bed
     name: Test bed or regulatory sandbox
     oneliner: A defined place and set of rules where new machines can be tried under supervision before wider use.
-    steps: [1, 3]
+    steps: [3]
     status: in_place
     examples:
       - place: Singapore
@@ -86,7 +86,7 @@ tools:
   - id: emergency-geofencing
     name: Emergency geofencing and a first-responder line
     oneliner: First responders can order driverless vehicles out of an area and reach a human at the company right away.
-    steps: [2, 3]
+    steps: [3]
     status: in_place
     examples:
       - place: California, US
@@ -98,7 +98,7 @@ tools:
   - id: incident-reporting
     name: Mandatory incident reporting
     oneliner: Operators must report crashes and incidents quickly, so problems show up early.
-    steps: [3, 4]
+    steps: [4]
     status: in_place
     examples:
       - place: United States
@@ -110,7 +110,7 @@ tools:
   - id: activity-log
     name: Public activity log
     oneliner: Publish where and why each machine operated, so residents can see how it is used.
-    steps: [2, 4]
+    steps: [4]
     status: in_place
     examples:
       - place: Chula Vista, California, US
@@ -135,7 +135,7 @@ tools:
   - id: council-approval
     name: Council approval of use policies
     oneliner: Elected officials approve or limit how agencies may use robots, with time for the public to weigh in.
-    steps: [2, 4]
+    steps: [2]
     status: in_place
     examples:
       - place: San Francisco, California, US
@@ -147,7 +147,7 @@ tools:
   - id: procurement-terms
     name: Shared procurement terms and fact sheets
     oneliner: Standard contract clauses and vendor fact sheets that cities can reuse when buying AI systems.
-    steps: [1, 2]
+    steps: [1]
     status: in_place
     examples:
       - place: San José, California, US
@@ -159,7 +159,7 @@ tools:
   - id: time-boxed-pilot
     name: Time-boxed pilot with an end date
     oneliner: A pilot that ends on a set date unless the city decides to continue, so the decision is made on evidence.
-    steps: [3, 4]
+    steps: [3]
     status: in_place
     examples:
       - place: Washington, DC, US
@@ -188,7 +188,7 @@ tools:
   - id: safety-certification
     name: Safety certification before access
     oneliner: Machines must pass a safety test before they get access to public space.
-    steps: [1, 3]
+    steps: [1]
     status: in_place
     examples:
       - place: South Korea
@@ -241,7 +241,7 @@ tools:
   - id: data-standard
     name: Shared data standard
     oneliner: One data format for operators to report where machines are and what they do.
-    steps: [1, 4]
+    steps: [1]
     status: piloting
     examples:
       - place: Los Angeles, California, US
@@ -254,7 +254,7 @@ tools:
     name: A shared fleet emergency protocol
     status: proposed
     sector: "01"
-    steps: [2, 3]
+    steps: [3]
 
   - id: robotics-charter
     name: A public safety robotics charter
@@ -266,5 +266,5 @@ tools:
     name: A common robot procurement addendum
     status: proposed
     sector: "10"
-    steps: [1, 2]
+    steps: [1]
 ```

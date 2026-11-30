@@ -48,7 +48,6 @@
       "name": "Test bed or regulatory sandbox",
       "oneliner": "A defined place and set of rules where new machines can be tried under supervision before wider use.",
       "steps": [
-        1,
         3
       ],
       "status": "in_place",
@@ -130,7 +129,6 @@
       "name": "Emergency geofencing and a first-responder line",
       "oneliner": "First responders can order driverless vehicles out of an area and reach a human at the company right away.",
       "steps": [
-        2,
         3
       ],
       "status": "in_place",
@@ -156,7 +154,6 @@
       "name": "Mandatory incident reporting",
       "oneliner": "Operators must report crashes and incidents quickly, so problems show up early.",
       "steps": [
-        3,
         4
       ],
       "status": "in_place",
@@ -181,7 +178,6 @@
       "name": "Public activity log",
       "oneliner": "Publish where and why each machine operated, so residents can see how it is used.",
       "steps": [
-        2,
         4
       ],
       "status": "in_place",
@@ -236,8 +232,7 @@
       "name": "Council approval of use policies",
       "oneliner": "Elected officials approve or limit how agencies may use robots, with time for the public to weigh in.",
       "steps": [
-        2,
-        4
+        2
       ],
       "status": "in_place",
       "examples": [
@@ -262,8 +257,7 @@
       "name": "Shared procurement terms and fact sheets",
       "oneliner": "Standard contract clauses and vendor fact sheets that cities can reuse when buying AI systems.",
       "steps": [
-        1,
-        2
+        1
       ],
       "status": "in_place",
       "examples": [
@@ -287,8 +281,7 @@
       "name": "Time-boxed pilot with an end date",
       "oneliner": "A pilot that ends on a set date unless the city decides to continue, so the decision is made on evidence.",
       "steps": [
-        3,
-        4
+        3
       ],
       "status": "in_place",
       "examples": [
@@ -348,8 +341,7 @@
       "name": "Safety certification before access",
       "oneliner": "Machines must pass a safety test before they get access to public space.",
       "steps": [
-        1,
-        3
+        1
       ],
       "status": "in_place",
       "examples": [
@@ -460,8 +452,7 @@
       "name": "Shared data standard",
       "oneliner": "One data format for operators to report where machines are and what they do.",
       "steps": [
-        1,
-        4
+        1
       ],
       "status": "piloting",
       "examples": [
@@ -485,7 +476,6 @@
       "name": "A shared fleet emergency protocol",
       "status": "proposed",
       "steps": [
-        2,
         3
       ],
       "sector": {
@@ -518,8 +508,7 @@
       "name": "A common robot procurement addendum",
       "status": "proposed",
       "steps": [
-        1,
-        2
+        1
       ],
       "sector": {
         "id": "10",

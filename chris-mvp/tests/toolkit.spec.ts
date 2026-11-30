@@ -3,8 +3,11 @@ import { test, expect } from '@playwright/test';
 test('toolkit: the cycle filters tools, a tool shows its sources, and ?tool= deep-links', async ({ page }) => {
   await page.goto('/toolkit/', { waitUntil: 'load' });
   await expect(page.locator('[data-cycle] [role="tab"]')).toHaveCount(4);
-  const all = await page.locator('[data-tools] > li:visible').count();
+  await expect(page.getByRole('button', { name: 'All steps', exact: true })).toHaveCount(0);
+  await expect(page.locator('[data-fstep="1"]')).toHaveAttribute('aria-pressed', 'true');
+  const all = await page.locator('[data-tools] > li').count();
   expect(all).toBeGreaterThan(10);
+  for (const li of await page.locator('[data-tools] > li').all()) expect((await li.getAttribute('data-steps'))!.split(' ')).toHaveLength(1);
   // Step 4 in the cycle shows its points and narrows the tools.
   await page.locator('#tab-step-4').click();
   await expect(page.locator('#panel-step-4')).toBeVisible();
@@ -24,12 +27,17 @@ test('toolkit: the cycle filters tools, a tool shows its sources, and ?tool= dee
   await expect(detail.locator('.chip.review')).toHaveText('Pending team review');
   await expect(page).toHaveURL(/\?tool=roll-back$/);
   // Status filter: the team's proposals.
-  await page.locator('[data-fstep=""]').click();
+  await page.locator('[data-fstep="2"]').click();
   await page.locator('[data-fstatus="proposed"]').click();
-  await expect(page.locator('[data-tools] > li:visible')).toHaveCount(3);
+  await expect(page.locator('[data-tools] > li:visible')).toHaveCount(1);
+  await expect(detail).toBeHidden();
+  await page.locator('[data-fstep="4"]').click();
+  await expect(page.locator('[data-count]')).toContainText('No tools match');
   // Deep link
   await page.goto('/toolkit/?tool=emergency-geofencing', { waitUntil: 'load' });
   await expect(page.locator('#tool-emergency-geofencing')).toBeVisible();
+  await expect(page.locator('[data-tool="emergency-geofencing"]')).toBeVisible();
+  await expect(page.locator('[data-fstep="3"]')).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('old Recommendations page redirects to the Toolkit', async ({ page }) => {
@@ -55,6 +63,7 @@ test('On the map stays inside the playbook, locked to the sector', async ({ page
   await expect(page).toHaveURL(/\/sectors\/public-safety\/map\/$/);
   await expect(page.locator('.flow-head h1')).toHaveText('On the map');
   await expect(page.locator('header.site nav.primary a', { hasText: 'Playbook' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('link', { name: 'Go to Toolkit', exact: true })).toHaveAttribute('href', '/toolkit/');
   const map = page.locator('[data-gmap]');
   await expect(map).toHaveAttribute('data-sector', '02');
   await expect(map.locator('.chips[aria-label="Show sector"]')).toBeHidden();

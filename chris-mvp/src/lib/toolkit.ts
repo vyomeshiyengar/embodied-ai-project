@@ -13,7 +13,7 @@ const Tool = z.object({
   id: z.string(),
   name: z.string(),
   oneliner: z.string(),
-  steps: z.array(z.number().int().min(1).max(4)).min(1),
+  steps: z.array(z.number().int().min(1).max(4)).length(1),
   status: z.enum(['in_place', 'piloting', 'proposed']),
   examples: z.array(Example),
   review: z.literal('pending').optional(),

@@ -12,10 +12,14 @@ source_doc:
   drive_url: https://docs.google.com/document/d/17tYaBxs297eOR9eVDEq3atIwu98uUSIlIstaPd4MeO0/edit
 liable_to_change: null
 one_liner: null
+sector_description: "Robotic mowers, field-marking and cleaning robots, patrol robots, and lifeguarding drones."
 overview:
-  summary: "Currently, physical AI has already begun to show up in parks, mostly as maintenance robots and drones. The governance questions that are important happen in three instances: where a robot or drone takes on work staff used to do (mowing, inspection, lifeguarding), where it watches the public (patrol robots, police drones), and where it shares space with wildlife and visitors who never agreed to it."
-  points: []
-  why_it_matters: null
+  summary: "Robots and drones are already being used to maintain and monitor some parks."
+  points:
+    - "Mowers and field-marking robots help maintain lawns and sports grounds."
+    - "Drones support inspection, monitoring, and lifeguarding."
+    - "Patrol and cleaning robots share public spaces with visitors and wildlife."
+  why_it_matters: "Cities need to consider staff roles, public privacy, and safe access for people who share these spaces."
   core_shift: null
 players: []
 terms: []

@@ -12,15 +12,14 @@ source_doc:
   drive_url: https://docs.google.com/document/d/1-y8_1V4efKtLMZxPOTpuhSndlJECMlOo6u3T2i-Bkmk/edit
 liable_to_change: EU AI Act high-risk dates, the IMO autonomous-ship rules, FAA BVLOS rule status, and each city's current programme
 one_liner: null
+sector_description: "Drones, rovers, and robotic boats that monitor pollution, water, floods, and wildfire risks."
 overview:
-  summary: Most environmental monitoring is still done by fixed stations, satellites and human field crews.
+  summary: "Mobile sensors complement fixed stations, satellites, and field crews."
   points:
-    - "Embodied AI adds mobile sensing: drones, ground rovers, surface and underwater vehicles, and sensor-equipped vehicles that reach places stations cannot and fill gaps between them."
-    - Drones with air and thermal sensors, and unmanned boats for lakes, rivers and coasts, are in early commercial use.
-    - Wildfire detection and response, methane leak finding and river-trash interceptors are the most developed city-facing uses.
-    - Swarms, long-duration autonomous vessels and robots that sample soil and water without a human are mostly pilots or research.
-    - Data from low-cost mobile sensors is usually not regulatory-grade, so it supports screening and enforcement leads rather than official compliance decisions.
-  why_it_matters: "Cities are legally and politically accountable for air, water, heat, flood and fire risk, but have too few measurements at neighborhood level. Mobile robots can map pollution block by block, find illegal discharges, track floods and fires as they move, and enter places too dangerous for people (radiation, toxic plumes, flooded areas). They also raise new issues: surveillance of private land, data that can trigger enforcement or property-value effects, wildlife disturbance, airspace and waterway conflicts, and unequal coverage of neighborhoods."
+    - "Drones and robots collect readings where fixed stations cannot reach."
+    - "Uses include finding gas leaks, monitoring water, and detecting wildfire risks."
+    - "Low-cost sensor readings usually need further checks before they support official enforcement decisions."
+  why_it_matters: "Cities need reliable local data without creating new privacy, wildlife, or neighborhood-coverage problems."
   core_shift: null
 players: []
 terms:

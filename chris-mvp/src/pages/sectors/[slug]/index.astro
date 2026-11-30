@@ -34,9 +34,9 @@ const zoneOf = (id: string) => {
   <div class="container page">
     {(stage || points.length > 0) && (
       <section class="brief" aria-label="In short">
-        {stage && <p class="stage"><span>Stage</span> {stage}</p>}
+        {stage && <p class="stage"><span>In brief</span> {stage}</p>}
         {points.length > 0 && <ul class="points">{points.map((p) => <li>{cap(p)}</li>)}</ul>}
-        {s.overview.why_it_matters && <p class="why"><strong>Why it matters.</strong> {cap(firstSentence(s.overview.why_it_matters))}</p>}
+        {s.overview.why_it_matters && <p class="why"><strong>Why it matters.</strong> {cap(s.overview.why_it_matters)}</p>}
         {players.length > 0 && <p class="who"><span class="k">Who's involved</span>{players.map((p) => <span class="chip">{p}</span>)}</p>}
       </section>
     )}

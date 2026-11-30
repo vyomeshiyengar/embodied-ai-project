@@ -12,10 +12,14 @@ source_doc:
   drive_url: https://docs.google.com/document/d/1iFF4CkVmne1f_DUB0e3cD3G28SF48PqarKtpArWTP3g/edit
 liable_to_change: null
 one_liner: null
+sector_description: "Mobile trash bins, recycling-sorting robots, and self-driving waste trucks."
 overview:
-  summary: null
-  points: []
-  why_it_matters: null
+  summary: "This sector covers machines that collect, move, and sort waste."
+  points:
+    - "Mobile robot bins can carry waste to a collection point."
+    - "Sorting systems use cameras and sensors to separate waste and recycling."
+    - "Self-driving waste trucks automate parts of collection."
+  why_it_matters: "Explore how these systems fit into collection routes and waste facilities; the risk research for this sector is still in progress."
   core_shift: null
 players: []
 terms: []
@@ -292,7 +296,6 @@ sources:
     title: Regulation (EU) 2023/1230 on machinery
     url: https://osha.europa.eu/en/legislation/directive/regulation-20231230eu-machinery
 todos:
-  - Overview summary missing.
   - City table (places) cites a Gemini prompt in the doc. Replace with original articles before showing in strict mode.
   - 'Needs source: type "Bin Bot (Autonomous roaming trash bin)"'
   - 'Needs source: type "AI-powered robots and machines (Automated recycling sorting "'

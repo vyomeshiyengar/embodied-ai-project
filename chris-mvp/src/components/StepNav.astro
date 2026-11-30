@@ -8,13 +8,13 @@ const { sector: s, step } = Astro.props;
 const steps = stepsFor(s);
 const i = steps.findIndex((x) => x.key === step);
 const prev = i > 0 ? steps[i - 1] : { label: 'Playbook', href: href('/playbook/') };
-const next = i < steps.length - 1 ? steps[i + 1] : null;
+const next = i < steps.length - 1 ? steps[i + 1] : step === 'map' ? { label: 'Go to Toolkit', href: href('/toolkit/') } : null;
 ---
 <nav class="stepnav no-print" aria-label="Next and previous step">
   <div class="container inner">
     <a class="back" href={prev.href} data-nav-dir="back"><span class="k">Back:</span> <span class="v">{prev.label}</span></a>
     <span class="pos">Step {i + 1} of {steps.length}</span>
-    {next ? <a class="next" href={next.href}><span class="k">Next:</span> <span class="v">{next.label}</span></a> : <span class="spacer"></span>}
+    {next ? <a class="next" href={next.href}>{step !== 'map' && <span class="k">Next:</span>} <span class="v">{next.label}</span></a> : <span class="spacer"></span>}
   </div>
 </nav>
 <style>

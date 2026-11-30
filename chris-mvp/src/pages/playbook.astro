@@ -1,5 +1,5 @@
 ---
-/** Playbook: choose a sector (ten tiles), then walk its six steps. Hover or focus shows the takeaway. */
+/** Playbook: choose a sector (ten tiles), then explore its technologies, risks, regulations, and examples. */
 import Base from '../layouts/Base.astro';
 import { sectors } from '../lib/content';
 import { href, sectorHref } from '../lib/url';
@@ -24,9 +24,9 @@ const ICONS: Record<string, string> = {
       <h1>Choose a sector</h1>
       <a class="maplink" href={href('/map/')}>Global map</a>
     </div>
+    <p class="onboarding">Choose a sector to learn how robots, drones, and other embodied AI systems are used in cities. Explore the technologies, understand their risks and regulations, and see examples from other places. Then visit the Toolkit to plan your next steps.</p>
     <ul class="tiles">
       {sectors.map((s) => {
-        const swans = s.risks.filter((r) => r.category === 'black_swan').length;
         return (
           <li>
             <a class="tile" href={sectorHref(s.slug)} data-sector-tile={s.id}>
@@ -35,7 +35,7 @@ const ICONS: Record<string, string> = {
                 <span class="id num">{s.id}</span>
               </span>
               <span class="name">{s.name}</span>
-              <span class="counts">{s.types.length} types, {s.risks.length - swans} likely and {swans} black swan risks</span>
+              <span class="description">{s.sector_description}</span>
             </a>
           </li>
         );
@@ -48,6 +48,7 @@ const ICONS: Record<string, string> = {
 <style>
   .intro { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-5); }
   .intro h1 { font-size: var(--fs-2xl); margin: 0; }
+  .onboarding { max-width: 72ch; margin: 0 0 var(--sp-5); }
   .maplink { font-weight: 600; }
   .tiles { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); }
   .tile { position: relative; display: flex; flex-direction: column; gap: var(--sp-2); height: 100%; min-height: 12rem; padding: var(--sp-5); border-radius: var(--radius-md); background: var(--c-surface-alt); color: var(--c-ink); text-decoration: none; overflow: hidden; transition: background-color var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out); }
@@ -55,8 +56,8 @@ const ICONS: Record<string, string> = {
   svg { width: 40px; height: 40px; fill: none; stroke: var(--c-heritage); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--dur-med) var(--ease); }
   .id { font-family: var(--font-serif); font-size: var(--fs-lg); color: var(--c-muted); }
   .name { font-family: var(--font-serif); font-size: var(--fs-lg); font-weight: 600; line-height: 1.2; }
-  .counts { font-size: var(--fs-xs); color: var(--c-muted); margin-top: auto; }
+  .description { font-size: var(--fs-xs); color: var(--c-muted); margin-top: auto; }
   .tile:hover, .tile:focus-visible { background: var(--c-selected); color: #fff; transform: translateY(-4px); }
   .tile:hover svg, .tile:focus-visible svg { stroke: #fff; }
-  .tile:hover .counts, .tile:focus-visible .counts, .tile:hover .id, .tile:focus-visible .id { color: #fff; }
+  .tile:hover .description, .tile:focus-visible .description, .tile:hover .id, .tile:focus-visible .id { color: #fff; }
 </style>
