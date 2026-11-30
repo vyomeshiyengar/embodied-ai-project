@@ -195,14 +195,14 @@ risks:
   - id: r10-l-data-leaks-and-foreign-telemetry-rob
     category: likely
     title: Data leaks and foreign telemetry
-    detail: robots sending video, audio and maps to the vendor or abroad
+    detail: Robots sending video, audio and maps to the vendor or abroad
     likelihood: high
     likelihood_label: High
     severity: high
     severity_label: High
     who_affected: Staff, visitors
     most_vulnerable:
-      - people in sensitive spaces (courts, police, libraries with kids)
+      - People in sensitive spaces (courts, police, libraries with kids)
     worse_over_time: Cheap imported robots; cloud-dependent designs
     case: Researchers found Unitree's G1 humanoid sends sensor data to servers in China every few minutes (2025). Senators proposed banning federal purchase of such robots (Mar 2026).
     sources:
@@ -254,7 +254,7 @@ risks:
     likelihood_label: High
     severity: medium
     severity_label: Medium
-    who_affected: workers
+    who_affected: Workers
     most_vulnerable:
       - Immigrants at city offices, unhoused people in libraries and stations
     worse_over_time: Plate readers, face recognition add-ons
@@ -378,7 +378,7 @@ risks:
   - id: r10-b-espionage-in-sensitive-facilities-ma
     category: black_swan
     title: Espionage in sensitive facilities
-    detail: mapping, audio, Wi-Fi sniffing in police HQ, courts, election offices
+    detail: Mapping, audio, Wi-Fi sniffing in police HQ, courts, election offices
     likelihood: low
     likelihood_label: Low
     severity: high
@@ -400,7 +400,7 @@ risks:
   - id: r10-b-vendor-collapse-or-remote-shutdown-r
     category: black_swan
     title: Vendor collapse or remote shutdown
-    detail: robots and the building platform stop working overnight
+    detail: Robots and the building platform stop working overnight
     likelihood: medium
     likelihood_label: Medium
     severity: medium
@@ -419,9 +419,9 @@ risks:
     likelihood_label: Low
     severity: high
     severity_label: High
-    who_affected: Occupants, especially
+    who_affected: Building occupants
     most_vulnerable:
-      - people who can't use stairs
+      - People who can't use stairs
     worse_over_time: Robots given control of elevator and door systems
     case: Not reported yet; the reason Singapore and Korea set safety standards for robot-lift data exchange
     sources:

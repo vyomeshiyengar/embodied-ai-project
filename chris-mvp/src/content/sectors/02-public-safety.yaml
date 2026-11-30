@@ -276,7 +276,7 @@ risks:
     severity_label: High
     who_affected: People below
     most_vulnerable:
-      - aircrews, firefighters
+      - Aircrews, firefighters
     worse_over_time: More drones in disaster airspace
     case: "Palisades fire (Jan 9, 2025): a hobbyist drone punched a hole in a Super Scooper firefighting plane, grounding one of only two in the fight for days. Pilot pleaded guilty and paid about $65K"
     sources:
@@ -298,7 +298,7 @@ risks:
     severity_label: Medium
     who_affected: Police, fire and SAR teams, that can't afford replacements
     most_vulnerable:
-      - small and rural agencies
+      - Small and rural agencies
     worse_over_time: FCC exemptions expiring; possible retroactive bans
     case: Over 80% of state and local public safety agencies relied on DJI. FCC added all new foreign drones to the Covered List Dec 22, 2025. Existing drones still fly; Blue UAS exemptions extended in July 2026. Florida forced agencies to ground Chinese drones in 2023
     sources:
@@ -341,7 +341,7 @@ risks:
     likelihood_label: Medium
     severity: high
     severity_label: High
-    who_affected: officers relying on it
+    who_affected: Officers relying on it
     most_vulnerable:
       - People misidentified
     worse_over_time: AI weapon and face detection added to drones
@@ -363,7 +363,7 @@ risks:
     severity_label: Medium
     who_affected: Police legitimacy
     most_vulnerable:
-      - communities with low trust
+      - Communities with low trust
     worse_over_time: Programs launched without public process
     case: NYPD's K5 robot needed escorts and was pulled after months
     sources:
@@ -382,7 +382,7 @@ risks:
     likelihood_label: High
     severity: medium
     severity_label: Medium
-    who_affected: volunteer fire departments
+    who_affected: Volunteer fire departments
     most_vulnerable:
       - Small and rural towns
     worse_over_time: Costs of compliance, cyber and replacement fleets
@@ -413,7 +413,7 @@ risks:
   - id: r02-b-hijacked-or-compromised-public-safet
     category: black_swan
     title: Hijacked or compromised public safety fleet
-    detail: drones or robots used against the city, or video leaked
+    detail: Drones or robots used against the city, or video leaked
     likelihood: low
     likelihood_label: Low
     severity: high
@@ -429,7 +429,7 @@ risks:
   - id: r02-b-mass-grounding-during-a-disaster-bad
     category: black_swan
     title: Mass grounding during a disaster
-    detail: bad update, GPS jamming, regulatory order
+    detail: Bad update, GPS jamming, regulatory order
     likelihood: low
     likelihood_label: Low
     severity: high
@@ -450,7 +450,7 @@ risks:
   - id: r02-b-lethal-robot-incident-gone-wrong-wro
     category: black_swan
     title: Lethal robot incident gone wrong
-    detail: wrong target, bystander killed
+    detail: Wrong target, bystander killed
     likelihood: low
     likelihood_label: Very low
     severity: high
@@ -469,7 +469,7 @@ risks:
   - id: r02-b-responder-airspace-gridlock-police-f
     category: black_swan
     title: Responder airspace gridlock
-    detail: police, fire, media, hobby and delivery drones over one emergency
+    detail: Police, fire, media, hobby and delivery drones over one emergency
     likelihood: medium
     likelihood_label: Medium
     severity: high

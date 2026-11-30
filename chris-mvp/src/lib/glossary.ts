@@ -28,9 +28,22 @@ const SKIP = new Set(['sensors', 'perception', 'recall', 'recall (software)', 'w
 function forms(term: string): string[] {
   const out = new Set<string>();
   const paren = /\(([^)]*)\)/.exec(term)?.[1];
+  const beforeParen = term.split('(')[0].trim();
   const base = term.replace(/\(.*?\)/g, '').trim();
   for (const part of base.split(/\s*\/\s*/)) if (part) out.add(part.trim());
-  if (paren && !/^e\.g\./i.test(paren)) for (const part of paren.split(/\s*\/\s*/)) out.add(part.trim());
+  // Parentheses may be qualifiers, not synonyms: "Recall (software)" must not match "software".
+  if (paren && !/^e\.g\./i.test(paren)) {
+    const normalized = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const initials = (s: string) => {
+      const words = s.split(/[^a-z0-9]+/i).filter(Boolean);
+      return [words.map((w) => w[0]).join(''), words.filter((w) => !['a', 'an', 'as', 'of', 'the'].includes(w.toLowerCase())).map((w) => w[0]).join('')];
+    };
+    const abbreviation = beforeParen.split(/\s*\/\s*/).at(-1)?.trim() ?? '';
+    const equivalent = normalized(abbreviation) === normalized(paren)
+      || initials(abbreviation).includes(normalized(paren))
+      || (/^[A-Z][A-Z0-9-]{1,9}$/.test(abbreviation) && initials(paren).includes(normalized(abbreviation)));
+    if (equivalent) out.add(paren.trim());
+  }
   return [...out].filter((f) => f.length >= 3 && !SKIP.has(f.toLowerCase()) && !/\bvs\.?\b/i.test(f));
 }
 

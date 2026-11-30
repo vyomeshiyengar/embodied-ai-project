@@ -13,6 +13,13 @@ test('glossary starts with all terms and search keeps sector context', async ({ 
   await expect(page.locator('[data-gsection]:visible')).toHaveCount(1);
 });
 
+test('glossary hover does not define generic words from parenthetical qualifiers', async ({ page }) => {
+  await page.goto('/sectors/autonomous-mobility/');
+  await expect(page.locator('a.term', { hasText: /^software$/i })).toHaveCount(0);
+  await page.goto('/');
+  await expect(page.locator('.welcome .full a.term')).toHaveCount(0);
+});
+
 test('risks explains categories and ratings in plain language', async ({ page }) => {
   await page.goto('/sectors/autonomous-mobility/risks/');
   await expect(page.locator('.risk-guide')).toContainText('Black swan');

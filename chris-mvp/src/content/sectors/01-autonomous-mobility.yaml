@@ -201,14 +201,14 @@ risks:
   - id: r01-l-blocking-emergency-vehicles-and-scen
     category: likely
     title: Blocking emergency vehicles and scenes
-    detail: stalling, entering fire scenes, ignoring police directions
+    detail: Stalling, entering fire scenes, ignoring police directions
     likelihood: high
     likelihood_label: High
     severity: high
     severity_label: High
     who_affected: Firefighters, EMS, police
     most_vulnerable:
-      - people waiting for emergency care
+      - People waiting for emergency care
     worse_over_time: More cars per city; each new city has untrained crews; heavy events
     case: "SF fire department logged dozens of interferences in 2023. Austin's dashboard shows 7 cases of ignoring police direction in 2026. Response: Austin's 1,000 ft geofence expectation, Texas FRIPs, California emergency hotline and \"do not enter\" zones (July 2026)"
     sources:
@@ -229,7 +229,7 @@ risks:
     likelihood_label: Medium
     severity: high
     severity_label: High
-    who_affected: crossing guards, bus drivers
+    who_affected: Crossing guards, bus drivers
     most_vulnerable:
       - Children
     worse_over_time: Expansion into suburbs with more bus routes; software updates that regress
@@ -251,7 +251,7 @@ risks:
     likelihood_label: Medium
     severity: high
     severity_label: High
-    who_affected: cyclists
+    who_affected: Cyclists
     most_vulnerable:
       - Pedestrians, people with disabilities, older adults
     worse_over_time: Faster speeds and freeways; denser downtowns; night operations
@@ -278,7 +278,7 @@ risks:
     severity_label: Medium
     who_affected: Police, courts
     most_vulnerable:
-      - crash victims seeking compensation
+      - Crash victims seeking compensation
     worse_over_time: More operators with different procedures
     case: California created "notices of noncompliance" from July 2026; repeated notices can cost a permit
     sources:
@@ -299,7 +299,7 @@ risks:
     severity_label: Low to Medium
     who_affected: Transit riders, delivery drivers
     most_vulnerable:
-      - wheelchair users needing curb access
+      - Wheelchair users needing curb access
     worse_over_time: Fleet growth; airport and event demand
     case: DC's bill adds a 15 cents per mile fee to discourage empty driving. Austin asks for event pickup zones
     sources:
@@ -316,7 +316,7 @@ risks:
     likelihood_label: Medium now, High later
     severity: medium
     severity_label: Medium
-    who_affected: often immigrants
+    who_affected: Taxi, rideshare and truck drivers
     most_vulnerable:
       - Taxi, rideshare and truck drivers
     worse_over_time: Cheaper vehicles; trucking scale-up
@@ -340,7 +340,7 @@ risks:
     severity_label: Medium
     who_affected: Everyone on the street
     most_vulnerable:
-      - protesters, immigrants
+      - Protesters, immigrants
     worse_over_time: Police requests for footage; more cars
     case: Waymo says it provides vehicle data to law enforcement in response to valid legal process, such as a warrant or subpoena
     sources:
@@ -392,7 +392,7 @@ risks:
   - id: r01-l-accessibility-gaps-riders-who-can-t
     category: likely
     title: Accessibility gaps
-    detail: riders who can't use the app or vehicle
+    detail: Riders who can't use the app or vehicle
     likelihood: medium
     likelihood_label: Medium
     severity: medium
@@ -412,14 +412,14 @@ risks:
   - id: r01-b-fleet-wide-freeze-software-bug-or-lo
     category: black_swan
     title: Fleet-wide freeze
-    detail: software bug or lost connection stops hundreds of cars mid-traffic
+    detail: Software bug or lost connection stops hundreds of cars mid-traffic
     likelihood: medium
     likelihood_label: Low to Medium
     severity: high
     severity_label: High
     who_affected: Riders stranded on highways, all road users
     most_vulnerable:
-      - people needing ambulances
+      - People needing ambulances
     worse_over_time: Bigger fleets per city; reliance on cloud and cell networks
     case: "Wuhan, Mar 31, 2026: 100+ Apollo Go robotaxis froze, some on elevated roads, riders could not reach customer service. Police blamed a system failure. China then paused new robotaxi licenses"
     sources:
@@ -437,7 +437,7 @@ risks:
   - id: r01-b-city-wide-outage-cascade-power-or-ce
     category: black_swan
     title: City-wide outage cascade
-    detail: power or cell network down, cars can't read signals or reach remote help
+    detail: Power or cell network down, cars can't read signals or reach remote help
     likelihood: medium
     likelihood_label: Medium
     severity: high
@@ -460,7 +460,7 @@ risks:
   - id: r01-b-bad-update-across-the-fleet-a-recall
     category: black_swan
     title: Bad update across the fleet
-    detail: a recall fix creates new failures everywhere at once
+    detail: A recall fix creates new failures everywhere at once
     likelihood: medium
     likelihood_label: Medium
     severity: high
@@ -476,7 +476,7 @@ risks:
   - id: r01-b-hijacked-fleet-or-remote-ops-center
     category: black_swan
     title: Hijacked fleet or remote ops center
-    detail: cyberattack or insider takes control
+    detail: Cyberattack or insider takes control
     likelihood: low
     likelihood_label: Low
     severity: high
@@ -498,12 +498,12 @@ risks:
   - id: r01-b-evacuation-failure-fleet-blocks-road
     category: black_swan
     title: Evacuation failure
-    detail: fleet blocks roads during wildfire, flood or hurricane, or refuses to enter risk zones
+    detail: Fleet blocks roads during wildfire, flood or hurricane, or refuses to enter risk zones
     likelihood: low
     likelihood_label: Low
     severity: high
     severity_label: Very high
-    who_affected: who rely on rides
+    who_affected: Residents who rely on rides
     most_vulnerable:
       - People without cars, older adults, disabled residents
     worse_over_time: Cities becoming dependent on robotaxis for car-free residents
@@ -519,7 +519,7 @@ risks:
   - id: r01-b-mass-casualty-misuse-vehicle-used-to
     category: black_swan
     title: Mass-casualty misuse
-    detail: vehicle used to carry explosives or rammed into crowds
+    detail: Vehicle used to carry explosives or rammed into crowds
     likelihood: low
     likelihood_label: Very low
     severity: high
@@ -539,7 +539,7 @@ risks:
   - id: r01-b-legal-whiplash-federal-preemption-wi
     category: black_swan
     title: Legal whiplash
-    detail: federal preemption wipes out city and state safeguards overnight
+    detail: Federal preemption wipes out city and state safeguards overnight
     likelihood: medium
     likelihood_label: Medium
     severity: high
