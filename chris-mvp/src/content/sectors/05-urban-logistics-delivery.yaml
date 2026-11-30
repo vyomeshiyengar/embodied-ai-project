@@ -23,7 +23,35 @@ overview:
   why_it_matters: "Cities need to protect public access and emergency routes while understanding which rules they can set under state law."
   core_shift: null
 players: []
-terms: []
+terms:
+  - term: Personal delivery device (PDD)
+    definition: A small ground robot that carries goods along sidewalks or other permitted routes. State laws may define where and how it can operate.
+    page: overview
+    sources: []
+  - term: Sidewalk delivery robot
+    definition: A small robot that brings goods to customers while traveling on pedestrian routes, usually with remote supervision.
+    page: overview
+    sources: []
+  - term: Hybrid delivery robot
+    definition: A delivery robot designed for more than one kind of route, such as sidewalks and bike lanes, where rules allow.
+    page: overview
+    sources: []
+  - term: Delivery drone
+    definition: An unmanned aircraft that carries a package to a delivery point.
+    page: overview
+    sources: []
+  - term: Curb ramp
+    definition: The sloped connection between a sidewalk and a street. A robot blocking it can prevent someone from crossing safely.
+    page: risks
+    sources: []
+  - term: Right-of-way
+    definition: Public space reserved for travel or access, such as streets and sidewalks, where a city may manage use under applicable law.
+    page: regulations
+    sources: []
+  - term: Drone locker
+    definition: A designated station where a delivery drone can leave a package for pickup.
+    page: overview
+    sources: []
 types:
   - id: t-sidewalk-delivery-robots
     name: Sidewalk delivery robots

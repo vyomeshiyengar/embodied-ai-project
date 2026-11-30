@@ -41,49 +41,55 @@ players:
     who: Ukraine's State Emergency Service and Defense Ministry (Brave1), Singapore Police and SCDF, Dubai Police, Israel
 terms:
   - term: DFR (Drone as First Responder)
-    definition: drones launched from docks to a 911 call, flown remotely, often with AI auto-routing.
+    definition: "A program that sends a drone to an emergency call before or alongside ground responders, often launching from a fixed dock."
     sources: []
   - term: Drone-in-a-box / dock
-    definition: a weatherproof station on a rooftop where the drone lives, charges and launches by itself.
+    definition: "A weatherproof station where a drone can be stored, charged, and launched remotely."
     sources: []
   - term: VLOS / BVLOS
-    definition: visual line of sight (pilot can see it) vs. beyond visual line of sight. BVLOS is what makes DFR possible and needs FAA permission.
+    definition: "Visual line of sight means the pilot or observer can see the drone directly. Beyond visual line of sight means it flies outside that view and generally needs special authorization in the US."
     sources: []
   - term: Part 107
-    definition: "the FAA's basic small drone rules. Part 91 public aircraft operations + COA/waiver: how government agencies fly beyond normal limits. Part 108: the pending rule for routine BVLOS flights."
+    definition: "The US Federal Aviation Administration rules for many nonrecreational operations of small drones, including pilot certification and operating limits."
+    sources: []
+  - term: Part 91 public aircraft operations
+    definition: A separate set of US aviation rules that can apply when a government agency flies a drone as a public aircraft.
+    sources: []
+  - term: Part 108
+    definition: "A US Federal Aviation Administration rulemaking effort for routine drone flights beyond visual line of sight; check its current status before planning operations."
     sources: []
   - term: Remote ID
-    definition: a broadcast "license plate" every drone must send so police can identify it.
+    definition: "A broadcast of a drone's identification and location information. Most registered drones must use it, with exceptions for certain flight areas."
     sources: []
   - term: Counter-UAS (C-UAS)
-    definition: "tools to detect, track and stop drones: radio detection, jamming, taking control of the drone, nets or kinetic takedown."
+    definition: "Systems used to detect, track, identify, or counter drones. Disabling a drone is subject to separate legal limits."
     sources: []
   - term: Blue UAS
-    definition: the Defense Department's list of approved, mostly US- or ally-made drones. Now the main exemption from the FCC ban on new foreign drones.
+    definition: "A US Defense Department program that assesses selected drones for government use and maintains a list of systems that meet its requirements."
     sources: []
   - term: Covered List (FCC)
-    definition: list of equipment that can't get FCC approval, so new models can't be imported or sold. All new foreign-made drones were added in Dec 2025.
+    definition: "The Federal Communications Commission's list of communications equipment and services considered to pose an unacceptable national-security risk. Listing can affect approval of new devices."
     sources: []
   - term: UGV (unmanned ground vehicle)
-    definition: any ground robot, from a bomb robot to a robot dog to a firefighting tank.
+    definition: Any ground robot, from a bomb robot to a robot dog to a firefighting tank.
     sources: []
   - term: Quadruped / robot dog
-    definition: four-legged robot that climbs stairs and rubble. Used for scouting dangerous rooms.
+    definition: "A four-legged robot that can move over some stairs or rough ground; its abilities depend on the model."
     sources: []
   - term: Teleoperated vs. autonomous
-    definition: most public safety robots are still driven by a person. Autonomy is creeping in through auto-flight, auto-tracking and AI object detection.
+    definition: "Teleoperated robots are driven remotely by a person. Autonomous robots carry out at least some actions without continuous human control."
     sources: []
   - term: Computer vision analytics
-    definition: AI that recognizes people, cars, license plates or weapons in drone video. This is where drones turn into surveillance systems.
+    definition: "Software that identifies or classifies objects and patterns in images or video, such as vehicles or license plates."
     sources: []
   - term: Use-of-force policy
-    definition: rules on when police can use force. The open question is whether robots can ever be a "force option."
+    definition: "An agency's rules for when and how its officers may use physical force, including any limits on using equipment remotely."
     sources: []
   - term: CCOPS / surveillance technology ordinance
-    definition: local laws (ACLU model) that make police get council approval and publish use policies before buying surveillance tech. California's AB 481 does this for "military equipment," including robots.
+    definition: "Local rules that require public review, approval, or use policies before an agency acquires certain surveillance technologies."
     sources: []
   - term: Double-tap strike
-    definition: attacking the same place twice to hit rescuers. The reason Ukraine sends robots in first.
+    definition: "A second attack on the same location after an initial strike, potentially endangering responders who arrived to help."
     sources: []
 types:
   - id: t-dfr-drones-dock-based-bvlos

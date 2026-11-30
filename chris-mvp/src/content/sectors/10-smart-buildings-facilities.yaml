@@ -41,46 +41,46 @@ players:
     who: SEIU (janitors and building service workers), AFSCME (public employees), privacy and disability advocates
 terms:
   - term: AMR (autonomous mobile robot)
-    definition: a robot that drives itself around a building using sensors and a map, as opposed to following tape or rails.
+    definition: "A robot that moves through a building using sensors and navigation software rather than a fixed track."
     sources: []
   - term: ASR (autonomous security robot)
-    definition: industry term for patrol robots with cameras, alarms and sometimes license plate readers.
+    definition: "A mobile robot used to patrol or monitor an area and report observations to people."
     sources: []
   - term: Quadruped
-    definition: four-legged robot ("robot dog") that can handle stairs and uneven floors.
+    definition: "A four-legged robot that can move over some stairs or uneven ground; its abilities depend on the model."
     sources: []
   - term: Humanoid
-    definition: robot shaped like a person so it can use human spaces and tools (door handles, buttons, mops). Still unreliable outside demos.
+    definition: "A robot with a human-like body shape designed to interact with spaces, objects, or tools built for people."
     sources: []
   - term: Robot-lift integration
-    definition: software link that lets a robot call an elevator, ride it and get off on the right floor. Singapore's standard for this is SS 713.
+    definition: "A software connection that lets a robot request and use an elevator while coordinating with the building's lift system."
     sources: []
   - term: Fleet manager / middleware (e.g., Open-RMF)
-    definition: software that coordinates robots from different makers so they don't block each other at doors and lifts.
+    definition: "Software that assigns tasks and coordinates multiple robots and shared building resources, such as doors or lifts."
     sources: []
   - term: Digital twin
-    definition: a live 3D model of the building that robots use to navigate and that managers use to see where everything is.
+    definition: "A digital representation of a specific physical building or system that can be updated with information from the real one."
     sources: []
   - term: BMS (building management system)
-    definition: the system that runs HVAC, lights, access control and alarms. Robots increasingly connect to it.
+    definition: "Software and controls that monitor or operate building systems such as heating, ventilation, lighting, and access."
     sources: []
   - term: Robot-as-a-Service (RaaS)
-    definition: leasing robots with maintenance and software included, the usual model for cities. Knightscope calls it Machine-as-a-Service.
+    definition: "A contract model in which an organization pays for use of a robot and related services, often including software and maintenance."
     sources: []
   - term: Keep-out zone
-    definition: an area mapped as off-limits for the robot (Pittsburgh airport's pilot uses them).
+    definition: "An area marked in a robot's operating map as off-limits."
     sources: []
   - term: Telemetry
-    definition: "data the robot sends back to its maker: location, camera, audio, status. Where it goes matters."
+    definition: "Operational data a robot sends to another system, such as location, status, or error reports. Images and audio may be sent separately."
     sources: []
   - term: OT (operational technology) security
-    definition: cybersecurity for physical systems like lifts and doors, different from office IT.
+    definition: "Protection of systems that monitor or control physical equipment, such as lifts, doors, and ventilation."
     sources: []
   - term: Fire service mode / elevator recall
-    definition: what lifts and doors do in a fire. Robots need to know too.
+    definition: "Emergency elevator controls that move lifts to designated floors or reserve them for firefighters when a fire alarm is triggered."
     sources: []
   - term: Embodied AI training data
-    definition: recordings of humans doing tasks so robots can learn them. Some operators pay cleaners to wear sensors.
+    definition: "Examples of actions and sensor readings used to train AI systems that control robots in physical spaces."
     sources: []
 types:
   - id: t-autonomous-floor-cleaning-robots

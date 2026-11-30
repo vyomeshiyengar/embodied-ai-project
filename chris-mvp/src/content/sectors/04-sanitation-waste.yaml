@@ -23,7 +23,35 @@ overview:
   why_it_matters: "Explore how these systems fit into collection routes and waste facilities; the risk research for this sector is still in progress."
   core_shift: null
 players: []
-terms: []
+terms:
+  - term: Mobile waste robot
+    definition: A small robot that carries rubbish or a bin between a person and a collection point. Its route and level of autonomy depend on the system.
+    page: overview
+    sources: []
+  - term: Automated recycling sorting
+    definition: Equipment that identifies and separates materials on a waste line, often using cameras and robotic arms.
+    page: overview
+    sources: []
+  - term: Contamination (recycling)
+    definition: Material in a recycling stream that does not belong there and can make sorting or reuse harder.
+    page: overview
+    sources: []
+  - term: Automated side-loading arm
+    definition: A truck-mounted arm that lifts and empties curbside bins while a person drives the truck.
+    page: overview
+    sources: []
+  - term: Driverless waste truck
+    definition: A refuse truck that drives without a person at the wheel. This is different from a human-driven truck with an automated lifting arm.
+    page: overview
+    sources: []
+  - term: Autonomous street sweeper
+    definition: A vehicle or mobile robot that cleans public paths or streets with some self-navigation; supervision still varies by system.
+    page: map
+    sources: []
+  - term: Machinery Regulation
+    definition: A European Union product-safety law for machinery, including some autonomous machines. It does not itself set local street-use rules.
+    page: regulations
+    sources: []
 types:
   - id: t-bin-bot-autonomous-roaming-trash-bin
     name: Bin Bot (Autonomous roaming trash bin)

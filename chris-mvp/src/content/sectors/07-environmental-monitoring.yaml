@@ -25,103 +25,115 @@ overview:
 players: []
 terms:
   - term: UAS / UAV / drone
-    definition: "unmanned aircraft. Drone-in-a-box: a drone that lives in a weatherproof station and launches on its own."
+    definition: "Names for an unmanned aircraft or aircraft system. UAS includes the aircraft and the equipment used to control it."
+    sources: []
+  - term: Drone-in-a-box
+    definition: A drone stored in a weatherproof dock that can launch, land, and recharge with little on-site handling.
     sources: []
   - term: USV / ASV
-    definition: "unmanned or autonomous surface vessel. AUV: autonomous underwater vehicle. Glider: a long-range underwater vehicle that moves by changing buoyancy."
+    definition: "An unmanned or autonomous surface vessel: a boat that travels on the water with remote control or some self-navigation."
+    sources: []
+  - term: AUV
+    definition: Autonomous underwater vehicle; an untethered robot that follows a programmed underwater mission.
+    sources: []
+  - term: Underwater glider
+    definition: A robot that travels long distances underwater by changing its buoyancy instead of using a conventional propeller.
     sources: []
   - term: Rover / UGV
-    definition: unmanned ground vehicle.
+    definition: "A rover is a mobile ground robot; UGV means unmanned ground vehicle."
     sources: []
   - term: Interceptor
-    definition: a floating, solar-powered device that captures river debris.
+    definition: "A floating device designed to collect debris moving through a river or other waterway."
     sources: []
   - term: Swarm
-    definition: many robots coordinating on one task.
+    definition: Many robots coordinating on one task.
     sources: []
   - term: Mobile sensing platform
-    definition: any vehicle (including buses and refuse trucks) that carries sensors as it moves.
+    definition: Any vehicle (including buses and refuse trucks) that carries sensors as it moves.
     sources: []
   - term: PM2.5 / PM10
-    definition: particles smaller than 2.5 or 10 micrometers; key air-pollution measures.
+    definition: "Airborne particles with diameters of 2.5 micrometers or less, or 10 micrometers or less, respectively."
     sources: []
   - term: NO2, O3, VOCs
-    definition: nitrogen dioxide, ozone, volatile organic compounds.
+    definition: "Common air-pollution measures: nitrogen dioxide (NO2), ozone (O3), and volatile organic compounds (VOCs)."
     sources: []
   - term: Low-cost sensor
-    definition: inexpensive sensor that is useful for mapping but less accurate than a regulatory instrument.
+    definition: "A relatively inexpensive sensor used to estimate environmental conditions. Its readings may need calibration and quality checks before official use."
     sources: []
   - term: Reference monitor / FRM / FEM
-    definition: official, regulatory-grade equipment and approved methods.
+    definition: "A reference monitor uses an EPA-designated federal reference method (FRM) or equivalent method (FEM) for regulatory air measurements."
     sources: []
   - term: Calibration and drift
-    definition: correcting a sensor against a known reference; drift is the gradual loss of accuracy.
+    definition: "Calibration checks or adjusts a sensor against a reference; drift is a change in its readings over time even when conditions are the same."
     sources: []
   - term: OGI
-    definition: optical gas imaging; cameras that show invisible gas leaks.
+    definition: Optical gas imaging; cameras that show invisible gas leaks.
     sources: []
   - term: Multispectral / hyperspectral / thermal
-    definition: imaging in many wavelengths used for vegetation, water quality and heat.
+    definition: "Multispectral and hyperspectral cameras record light in several wavelength bands; thermal cameras measure emitted heat."
     sources: []
   - term: eDNA
-    definition: environmental DNA; traces of genetic material used to detect species in water or soil.
+    definition: Environmental DNA; traces of genetic material used to detect species in water or soil.
     sources: []
   - term: Bioacoustics
-    definition: monitoring wildlife by sound.
+    definition: Monitoring wildlife by sound.
     sources: []
   - term: LiDAR
-    definition: laser scanning used for terrain, flood and canopy models.
+    definition: Laser scanning used for terrain, flood and canopy models.
     sources: []
   - term: VLOS / BVLOS
-    definition: visual line of sight / beyond visual line of sight; BVLOS is the key legal step for routine autonomous monitoring.
+    definition: "Visual line of sight means the drone remains directly visible to the pilot or observer; beyond visual line of sight means it flies outside that view."
     sources: []
   - term: Remote ID
-    definition: "a broadcast 'digital license plate' for drones. Geofence: a software boundary that keeps robots out of an area."
+    definition: "A broadcast of a drone's identification and location information; it does not itself authorize a flight."
+    sources: []
+  - term: Geofence
+    definition: A software-defined geographic boundary used to limit where a robot or drone may operate.
     sources: []
   - term: AIS
-    definition: automatic identification system, a transponder used by ships and used on autonomous vessels.
+    definition: Automatic identification system, a transponder used by ships and used on autonomous vessels.
     sources: []
   - term: Persistent autonomy
-    definition: robots that stay deployed for days or months.
+    definition: Robots that stay deployed for days or months.
     sources: []
   - term: Human-in-the-loop / on-the-loop
-    definition: a person approves decisions / monitors and can intervene.
+    definition: "In the loop means a person approves an action before it happens; on the loop means a person monitors the system and can intervene."
     sources: []
   - term: Edge AI
-    definition: processing on the robot instead of in the cloud.
+    definition: Processing on the robot instead of in the cloud.
     sources: []
   - term: Sensor fusion
-    definition: combining data from several sensors, satellites and stations.
+    definition: Combining data from several sensors, satellites and stations.
     sources: []
   - term: Digital twin
-    definition: a live digital model of a river basin, city or forest that is updated by sensor data.
+    definition: "A digital representation of a specific physical system, such as a river basin, that can be updated with measurements from the real system."
     sources: []
   - term: Source apportionment
-    definition: working out which sources (traffic, industry, fires) cause the pollution.
+    definition: Working out which sources (traffic, industry, fires) cause the pollution.
     sources: []
   - term: Regulatory-grade vs screening-grade data
-    definition: whether data can be used for legal decisions or only for indication.
+    definition: "Regulatory-grade measurements meet methods and quality rules for official decisions; screening data helps identify patterns or places needing further investigation."
     sources: []
   - term: Environmental justice
-    definition: the principle that pollution burdens should not fall unfairly on certain communities.
+    definition: "Fair treatment and meaningful involvement of all people in environmental decisions, including who faces pollution and who receives protection."
     sources: []
   - term: Wildland-urban interface (WUI)
-    definition: where homes meet fire-prone vegetation.
+    definition: Where homes meet fire-prone vegetation.
     sources: []
   - term: NPDES
-    definition: US permit system for pollutant discharge into water.
+    definition: "National Pollutant Discharge Elimination System; the US permit program for certain discharges of pollutants from point sources into regulated waters."
     sources: []
   - term: Incidental data
-    definition: information captured by accident, such as people in an aerial image.
+    definition: Information captured by accident, such as people in an aerial image.
     sources: []
   - term: Citizen science
-    definition: public participation in data collection.
+    definition: Public participation in data collection.
     sources: []
   - term: Dual use
-    definition: technology that can serve both civilian and hostile purposes.
+    definition: Technology that can serve both civilian and hostile purposes.
     sources: []
   - term: Black swan
-    definition: a rare, severe event that is hard to predict.
+    definition: "An unlikely but potentially severe scenario considered for contingency planning; it is not a prediction or a documented incident."
     sources: []
 types:
   - id: t-air-quality-drones

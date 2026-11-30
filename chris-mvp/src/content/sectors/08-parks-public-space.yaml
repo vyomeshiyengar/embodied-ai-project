@@ -23,7 +23,31 @@ overview:
   why_it_matters: "Cities need to consider staff roles, public privacy, and safe access for people who share these spaces."
   core_shift: null
 players: []
-terms: []
+terms:
+  - term: Field-marking robot
+    definition: A robot that follows a digital field plan to paint sports lines.
+    page: overview
+    sources: []
+  - term: Autonomous mower
+    definition: A mower that follows a programmed area and navigates without continuous steering by a person.
+    page: overview
+    sources: []
+  - term: Patrol robot
+    definition: A mobile robot used to observe an area and report what it detects; it does not replace an emergency responder.
+    page: overview
+    sources: []
+  - term: Wildlife disturbance
+    definition: Stress or disruption to animals caused by a robot or drone's noise, movement, or presence.
+    page: risks
+    sources: []
+  - term: Surveillance technology ordinance
+    definition: A local rule requiring review or approval before a public agency acquires or uses certain monitoring technologies.
+    page: regulations
+    sources: []
+  - term: Drone takeoff permit
+    definition: Local permission to launch or land a drone from a park or other city-managed property; airspace rules still apply.
+    page: regulations
+    sources: []
 types:
   - id: t-line-painting-robots
     name: Line-painting robots

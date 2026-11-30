@@ -45,70 +45,70 @@ players:
     who: Teamsters and rideshare driver unions, disability advocates, NACTO, Advocates for Highway and Auto Safety, AVIA (industry)
 terms:
   - term: Sensors
-    definition: cameras, LiDAR (laser 3D scanning), radar and microphones. Waymo uses all of them. Tesla uses cameras only.
+    definition: "Devices that collect information about a vehicle's surroundings, such as cameras, radar, and LiDAR."
     sources: []
   - term: Perception
-    definition: AI that turns sensor data into "that is a child, that is a school bus with its stop arm out."
+    definition: "Software that interprets sensor data to identify nearby people, vehicles, road markings, and other objects."
     sources: []
   - term: Prediction and planning
-    definition: the "driver" software that guesses what others will do and picks a path.
+    definition: "Prediction estimates what nearby road users may do; planning chooses the vehicle's next path or action."
     sources: []
   - term: End-to-end driving models
-    definition: newer systems that learn driving from huge amounts of video in one large neural network instead of hand-written rules. Easier to scale, harder to explain after a crash.
+    definition: "Driving systems that learn to produce driving actions directly from sensor inputs, with fewer separately designed perception and planning stages."
     sources: []
   - term: World models
-    definition: AI that learns how the physical world behaves and can simulate it. Used to generate rare scenarios (a kid running out from behind a van) for training and testing.
+    definition: "Computer models that predict how a scene may change after an action. They can help simulate driving situations for testing."
     sources: []
   - term: Vision-language(-action) models
-    definition: models that connect what a camera sees to language and actions, so a car can "read" a hand-written detour sign or a police officer's gestures.
+    definition: "AI models that connect visual input, language instructions, and possible physical actions."
     sources: []
   - term: HD maps
-    definition: detailed maps of each lane, curb and signal that most robotaxis depend on. This is why services launch city by city.
+    definition: "High-detail maps of road features, such as lanes, curbs, and signals, used by some automated vehicles to help navigate."
     sources: []
   - term: Remote assistance
-    definition: humans in a control center who answer the car's questions when it is stuck ("can I go around this?"). They do not usually steer. Waymo has about 70 agents on duty for about 3,000 robotaxis, some based in the Philippines.
+    definition: "A person in a control center provides guidance when an automated vehicle needs help. The vehicle remains responsible for driving."
     sources: []
   - term: Remote driving / teleoperation
-    definition: a human actually drives the car from far away. Tesla has disclosed crashes while teleoperators were driving.
+    definition: "A person controls a vehicle's driving movements from another location through a communications link."
     sources: []
   - term: SAE Levels 0 to 5
-    definition: the industry scale for automation. Level 2 = driver assistance, the human is still driving (Tesla FSD for consumers). Level 4 = no driver needed inside a defined area and conditions (Waymo). Level 5 = anywhere, any conditions (does not exist).
+    definition: "A scale for driving automation. At Level 2 a person must supervise; at Level 4 the system drives within defined conditions without a human fallback; at Level 5 it can drive under all conditions a person could."
     sources: []
   - term: ADS
-    definition: automated driving system, the regulatory term for the Level 3 to 5 "driver" software.
+    definition: "Automated driving system; hardware and software that can perform the full driving task under defined conditions."
     sources: []
   - term: ODD (operational design domain)
-    definition: "where and when the system is allowed to drive: which streets, speeds, weather, times. Most local rules work by shrinking or expanding the ODD."
+    definition: "The conditions in which an automated driving system is designed to work, such as road type, weather, speed, and time of day."
     sources: []
   - term: Geofence
-    definition: a digital boundary the vehicle will not cross. Austin expects operators to keep cars 1,000 ft from emergencies.
+    definition: "A software-defined geographic boundary used to limit where a vehicle or robot may operate."
     sources: []
   - term: Minimal risk condition / fallback
-    definition: what the car does when it cannot continue, usually stopping. The trouble is that "stop" in the wrong place blocks fire trucks.
+    definition: "The safe state an automated vehicle aims to reach when it cannot continue driving, such as pulling over and stopping."
     sources: []
   - term: Safety driver / safety monitor
-    definition: a human inside the vehicle who can take over.
+    definition: "An onboard person assigned to watch automated driving and, when the vehicle allows it, take control."
     sources: []
   - term: Disengagement
-    definition: when the system hands control back to a human.
+    definition: "An event in which an automated driving system stops controlling the vehicle and a human takes over or the vehicle enters a fallback state."
     sources: []
   - term: FMVSS
-    definition: federal vehicle safety standards, written assuming a steering wheel and pedals. Vehicles without them need an exemption (Part 555).
+    definition: "Federal Motor Vehicle Safety Standards; US requirements for the design and performance of motor vehicles and equipment."
     sources: []
   - term: SGO (Standing General Order)
-    definition: NHTSA's rule that operators report crashes. The main public crash data source.
+    definition: "Standing General Order; an NHTSA reporting requirement for certain crashes involving automated driving or driver-assistance systems."
     sources: []
   - term: Recall (software)
-    definition: a fix pushed over the air to the whole fleet. Waymo's school bus recall covered 3,067 vehicles.
+    definition: "A safety recall addressed through a software update, rather than only through a physical repair."
     sources: []
   - term: First Responder Interaction Plan (FRIP)
-    definition: a document explaining how police and fire can stop, move and access a vehicle. Required in Texas.
+    definition: "A plan explaining how emergency workers can identify, stop, access, and move an automated vehicle safely."
     sources: []
   - term: Notice of AV noncompliance
-    definition: California's version of a traffic ticket for a car with no driver, sent to the company.
+    definition: "A formal notice issued to an automated-vehicle operator about a vehicle's apparent traffic-rule violation."
     sources: []
   - term: Preemption
-    definition: a higher level of government blocking a lower one from making its own rules.
+    definition: "When a higher level of government limits a lower level's power to make or enforce a rule in the same area."
     sources: []
 types:
   - id: t-robotaxis-level-4-retrofitted-cars

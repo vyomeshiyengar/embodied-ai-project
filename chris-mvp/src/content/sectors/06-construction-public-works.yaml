@@ -23,7 +23,35 @@ overview:
   why_it_matters: "These tools change how people and machines share a worksite; the risk research for this sector is still in progress."
   core_shift: null
 players: []
-terms: []
+terms:
+  - term: Autonomous mobile robot (AMR)
+    definition: A robot that moves around a worksite using sensors and a map instead of following a fixed track.
+    page: overview
+    sources: []
+  - term: SLAM
+    definition: Simultaneous localization and mapping; a method a robot uses to map an area and estimate its position within that map.
+    page: overview
+    sources: []
+  - term: Exoskeleton
+    definition: A wearable device that supports a worker during certain physical tasks. Its benefits and limits depend on the task and device.
+    page: overview
+    sources: []
+  - term: Surveying drone
+    definition: A drone that collects images or measurements of a site for maps, models, or progress checks.
+    page: overview
+    sources: []
+  - term: Robotic 3D printing
+    definition: Making a building component by depositing material in layers according to a digital design.
+    page: overview
+    sources: []
+  - term: Machine safeguarding
+    definition: Barriers and other controls that keep workers away from moving parts or other machine hazards.
+    page: regulations
+    sources: []
+  - term: Building permit
+    definition: Local approval required for construction work under applicable building rules.
+    page: regulations
+    sources: []
 types:
   - id: t-autonomous-mobile-robots
     name: Autonomous mobile robots

@@ -23,7 +23,35 @@ overview:
   why_it_matters: "Cities need to understand their role when care robots become a public service or interact with public space and emergency response."
   core_shift: null
 players: []
-terms: []
+terms:
+  - term: Hospital logistics robot
+    definition: A robot that moves supplies, meals, or other items through a hospital.
+    page: overview
+    sources: []
+  - term: Telepresence robot
+    definition: A mobile device with a camera and screen that lets a person speak with and see others from another location.
+    page: overview
+    sources: []
+  - term: Companion robot
+    definition: A robot designed for conversation or social interaction, often used in care settings or homes.
+    page: overview
+    sources: []
+  - term: Assistive robot
+    definition: A robot that helps a person carry out a physical task or daily activity.
+    page: overview
+    sources: []
+  - term: UV-C disinfection robot
+    definition: A robot that uses ultraviolet-C light to disinfect surfaces or air; rooms must be managed to avoid exposing people to the light.
+    page: overview
+    sources: []
+  - term: HIPAA
+    definition: US federal rules that govern how covered health organizations and their partners protect and share health information.
+    page: regulations
+    sources: []
+  - term: Medical device
+    definition: A product used for a medical purpose that may be regulated by the FDA according to its intended use and risk.
+    page: regulations
+    sources: []
 types:
   - id: t-autonomous-logistics-robots
     name: Autonomous logistics robots

@@ -25,103 +25,115 @@ overview:
 players: []
 terms:
   - term: UAS / UAV / RPAS
-    definition: unmanned aircraft system, unmanned aerial vehicle, remotely piloted aircraft system. Three names for drones, used by different regulators.
+    definition: "UAS means unmanned aircraft system (aircraft plus control equipment); UAV means unmanned aerial vehicle; RPAS means remotely piloted aircraft system."
     sources: []
   - term: ROV
-    definition: "remotely operated vehicle (underwater, tethered, human-driven). AUV: autonomous underwater vehicle (untethered, runs a mission by itself)."
+    definition: "Remotely operated vehicle; an underwater robot controlled by a person, usually through a tether."
+    sources: []
+  - term: AUV
+    definition: Autonomous underwater vehicle; an untethered robot that follows a programmed underwater mission.
     sources: []
   - term: Crawler
-    definition: a wheeled or tracked robot that travels inside a pipe or along a surface.
+    definition: A wheeled or tracked robot that travels inside a pipe or along a surface.
     sources: []
   - term: Tethered drone
-    definition: a drone attached by cable for power or safety.
+    definition: A drone attached by cable for power or safety.
     sources: []
   - term: Drone-in-a-box
-    definition: a drone that lives in a weatherproof station, launches and recharges without a person on site.
+    definition: A drone that lives in a weatherproof station, launches and recharges without a person on site.
     sources: []
   - term: Legged robot
-    definition: a walking robot (for example Spot) able to handle stairs and rough ground.
+    definition: A walking robot (for example Spot) able to handle stairs and rough ground.
     sources: []
   - term: VLOS
-    definition: "visual line of sight; the pilot can see the drone. BVLOS: beyond visual line of sight; the key legal step for routine autonomous inspection."
+    definition: "Visual line of sight; a drone flight where the pilot or observer can see the aircraft directly."
+    sources: []
+  - term: BVLOS
+    definition: Beyond visual line of sight; a drone flight outside the pilot's or observer's direct view.
     sources: []
   - term: Remote ID
-    definition: a broadcast 'digital licence plate' for drones.
+    definition: "A broadcast of a drone's identification and location information; it does not itself authorize a flight."
     sources: []
   - term: Geofence
-    definition: a software boundary that stops a robot entering an area.
+    definition: "A software-defined geographic boundary used to limit where a robot or drone may operate."
     sources: []
   - term: UTM
-    definition: unmanned traffic management; software to coordinate many drones.
+    definition: "Unmanned aircraft system traffic management; services designed to help coordinate drone flights, especially at low altitude."
     sources: []
   - term: Teleoperation
-    definition: "a human controls the robot remotely. Human-in-the-loop: a person approves key decisions. Human-on-the-loop: a person monitors and can intervene."
+    definition: "A person controls a robot from another location through a communications link."
+    sources: []
+  - term: Human-in-the-loop
+    definition: A person must review or approve a system's decision before it takes an action.
+    sources: []
+  - term: Human-on-the-loop
+    definition: A person monitors an operating system and can intervene when needed.
     sources: []
   - term: Autonomy level
-    definition: a scale from fully manual to fully automatic mission execution.
+    definition: "A description of how much a robot can do without continuous human control, from remote operation to carrying out a mission on its own."
     sources: []
   - term: LiDAR
-    definition: laser scanning that builds a 3D point cloud.
+    definition: "Light detection and ranging; a sensor that measures distance using laser light and can build a 3D map."
     sources: []
   - term: SLAM
-    definition: simultaneous localisation and mapping; how a robot builds a map and finds itself where GPS does not work.
+    definition: Simultaneous localisation and mapping; how a robot builds a map and finds itself where GPS does not work.
     sources: []
   - term: Photogrammetry
-    definition: building 3D models from overlapping photos.
+    definition: Building 3D models from overlapping photos.
     sources: []
   - term: Thermography / infrared
-    definition: heat imaging used to find leaks, delamination and electrical faults.
+    definition: Heat imaging used to find leaks, delamination and electrical faults.
     sources: []
   - term: GPR
-    definition: ground-penetrating radar for what is under a surface.
+    definition: Ground-penetrating radar for what is under a surface.
     sources: []
   - term: NDT / NDE
-    definition: non-destructive testing or evaluation (ultrasonic, magnetic, eddy-current methods) that checks condition without damaging the asset.
+    definition: Non-destructive testing or evaluation (ultrasonic, magnetic, eddy-current methods) that checks condition without damaging the asset.
     sources: []
   - term: Computer vision / defect detection
     definition: AI that classifies cracks, corrosion, spalling, root intrusion and so on.
     sources: []
   - term: Edge AI
-    definition: processing on the robot itself rather than in the cloud.
+    definition: Processing on the robot itself rather than in the cloud.
     sources: []
   - term: Anomaly detection
-    definition: finding patterns that differ from normal without being told exactly what to look for.
+    definition: Finding patterns that differ from normal without being told exactly what to look for.
     sources: []
   - term: Digital twin
-    definition: a live digital copy of an asset updated by robot data.
+    definition: "A digital representation of a specific physical asset or system that can be updated with information from the real one."
     sources: []
   - term: SHM
-    definition: structural health monitoring, combining permanent sensors and robot scans.
+    definition: "Structural health monitoring; repeated measurements used to track the condition of a bridge, building, or other structure."
     sources: []
   - term: Predictive / condition-based maintenance
-    definition: repairing when data says a failure is coming, rather than on a fixed schedule.
+    definition: Repairing when data says a failure is coming, rather than on a fixed schedule.
     sources: []
   - term: ILI
-    definition: in-line inspection; tools that travel inside a pipeline.
+    definition: In-line inspection; tools that travel inside a pipeline.
     sources: []
   - term: BIM
-    definition: building information modelling; the digital model of a building or structure.
+    definition: Building information modelling; the digital model of a building or structure.
     sources: []
   - term: CCTV / NASSCO coding
-    definition: standard way to label sewer defects, which AI is being trained to apply.
+    definition: "CCTV is video inspection of a sewer. NASSCO coding is a standardized way to record the condition and defects visible in that footage."
     sources: []
   - term: Part 107 / specific category / certified category
-    definition: US and EU drone regulatory classes.
+    definition: "Part 107 is a US rule for many small drone flights. Specific and certified are European Union categories for drone operations with different risk and approval requirements."
     sources: []
   - term: Waiver / exemption
-    definition: permission to go beyond standard rules.
+    definition: Permission to go beyond standard rules.
     sources: []
   - term: Critical infrastructure
-    definition: assets whose failure would badly hurt society (energy, water, transport); a trigger for tighter security.
+    definition: "Systems and assets, such as water, energy, and transport networks, whose disruption would seriously affect public services or safety."
     sources: []
   - term: Incidental data
-    definition: information captured by accident, such as people in an inspection photo.
+    definition: Information captured by accident, such as people in an inspection photo.
     sources: []
   - term: Dual use
-    definition: technology that can serve both civilian and hostile purposes.
+    definition: Technology that can serve both civilian and hostile purposes.
     sources: []
   - term: Black swan
-    definition: a rare, severe event that is hard to predict.
+    definition: "An unlikely but potentially severe scenario considered for contingency planning; it is not a prediction or a documented incident."
     sources: []
 types:
   - id: t-inspection-drones-uas

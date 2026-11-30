@@ -2,11 +2,17 @@
 /** Every term appears once so search, sector filters, and deep links share the same destination. */
 import Base from '../layouts/Base.astro';
 import { sectors, type Sector } from '../lib/content';
-import { termAnchor } from '../lib/glossary';
-import { sectorHref } from '../lib/url';
+import { sharedTerms, termAnchor } from '../lib/glossary';
+import { href, sectorHref } from '../lib/url';
 const withTerms = sectors.filter((s) => s.terms.length);
-const total = withTerms.reduce((n, s) => n + s.terms.length, 0);
-function usePage(s: Sector, term: string) {
+const total = sharedTerms.length + withTerms.reduce((n, s) => n + s.terms.length, 0);
+function usePage(s: Sector, entry: Sector['terms'][number]) {
+  if (entry.page) {
+    const page = entry.page === 'overview' ? '' : entry.page;
+    const label = entry.page === 'overview' ? 'Overview' : entry.page[0].toUpperCase() + entry.page.slice(1);
+    return { href: sectorHref(s.slug, page), label: `See it in ${s.short_name} ${label}` };
+  }
+  const term = entry.term;
   const words = term.replace(/\([^)]*\)/g, '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 4);
   const uses = [
     { content: s.types.map((x) => [x.name, x.where, x.running_in, x.city_response]), page: '', label: 'Overview' },
@@ -27,16 +33,27 @@ function usePage(s: Sector, term: string) {
     </div>
     <div class="filters" role="group" aria-label="Filter terms by sector">
       <button type="button" data-gsector="" aria-pressed="true">All terms</button>
+      <button type="button" data-gsector="shared" aria-pressed="false">Across the playbook</button>
       {withTerms.map((s) => <button type="button" data-gsector={s.id} aria-pressed="false">{s.short_name}</button>)}
     </div>
     <p class="count small muted" data-gcount aria-live="polite">Showing all {total} terms</p>
     <div data-gsections>
+      <section class="sector-terms" data-gsection="shared" aria-labelledby="gh-shared">
+        <h2 id="gh-shared">Across the playbook</h2>
+        <dl class="terms">
+          {sharedTerms.map((t) => <div id={termAnchor('shared', t.term)} data-gterm data-search={`${t.term} ${t.definition} ${t.label}`.toLowerCase()}>
+            <dt>{t.term}</dt>
+            <dd>{t.definition}</dd>
+            <dd class="context"><span>Across the playbook</span><a href={href(t.page)}>See it in {t.label}</a></dd>
+          </div>)}
+        </dl>
+      </section>
       {withTerms.map((s) => (
         <section class="sector-terms" data-gsection={s.id} aria-labelledby={`gh-${s.id}`}>
           <h2 id={`gh-${s.id}`}>{s.name}</h2>
           <dl class="terms">
             {s.terms.map((t) => {
-              const use = usePage(s, t.term);
+              const use = usePage(s, t);
               return <div id={termAnchor(s.id, t.term)} data-gterm data-search={`${t.term} ${t.definition} ${s.name}`.toLowerCase()}>
                 <dt>{t.term}</dt>
                 <dd>{t.definition}</dd>

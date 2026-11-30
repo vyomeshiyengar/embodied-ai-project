@@ -5,6 +5,16 @@
  */
 import { sectors } from './content';
 
+/** Concepts used across the sector pages and the toolkit. */
+export const sharedTerms = [
+  { term: 'Embodied AI', definition: 'AI used in a physical system that senses its surroundings and takes actions in the world, such as a robot or automated vehicle.', page: '/playbook/', label: 'Playbook' },
+  { term: 'Use case', definition: 'A specific task a technology is used for, in a particular place or service.', page: '/playbook/', label: 'Playbook' },
+  { term: 'Likelihood', definition: 'A judgment about how plausible a risk is. The playbook ratings are not statistical probabilities.', page: '/sectors/autonomous-mobility/risks/', label: 'Risks' },
+  { term: 'Severity', definition: 'A judgment about how serious the harm could be if a risk occurs.', page: '/sectors/autonomous-mobility/risks/', label: 'Risks' },
+  { term: 'Pilot', definition: 'A limited trial used to learn whether a technology works in a real setting before wider use.', page: '/toolkit/', label: 'Toolkit' },
+  { term: 'Time-boxed experiment', definition: 'A trial with a set end date, clear questions to answer, and a decision point to continue, change, or stop.', page: '/toolkit/', label: 'Toolkit' },
+] as const;
+
 export interface GlossaryEntry { term: string; definition: string; sector: string; slug: string; anchor: string; match: string[] }
 
 export const termAnchor = (sectorId: string, term: string) =>
@@ -25,6 +35,7 @@ function forms(term: string): string[] {
 }
 
 export function glossaryEntries(): GlossaryEntry[] {
-  return sectors.flatMap((s) => s.terms.map((t) => ({ term: t.term, definition: t.definition, sector: s.id, slug: s.slug, anchor: termAnchor(s.id, t.term), match: forms(t.term) })))
+  return [...sharedTerms.map((t) => ({ term: t.term, definition: t.definition, sector: 'shared', slug: '', anchor: termAnchor('shared', t.term), match: forms(t.term) })),
+    ...sectors.flatMap((s) => s.terms.map((t) => ({ term: t.term, definition: t.definition, sector: s.id, slug: s.slug, anchor: termAnchor(s.id, t.term), match: forms(t.term) })))]
     .filter((e) => e.match.length && e.definition);
 }
