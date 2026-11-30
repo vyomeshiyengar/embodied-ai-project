@@ -35,10 +35,14 @@ export function useLayout(dept: Department) {
         const a = z.area ?? { x: 0, z: 0, w: 4, d: 4 };
         const items = dept.types.items.filter((it) => it.zoneId === z.id);
         const front = z.setting === 'air' || z.setting === 'water' ? 0 : a.d * 0.12;
+        const columns = Math.max(1, Math.min(items.length, Math.floor((a.w - 2) / 2.8)));
+        const rows = Math.ceil(items.length / columns);
         items.forEach((it, k) => {
+          const row = Math.floor(k / columns);
+          const inRow = Math.min(columns, items.length - row * columns);
           placed.push({
             item: it,
-            pos: [a.x + (k - (items.length - 1) / 2) * 2.2, 0.04, a.z + front],
+            pos: [a.x + (k % columns - (inRow - 1) / 2) * 2.8, 0.06, a.z + front + (row - (rows - 1) / 2) * 2.2],
             // look down from higher up over airspace zones so towers/trees below don't block the view
             view: z.setting === 'air' ? [1.5, 8, 6.5] : undefined,
           });

@@ -30,12 +30,13 @@ test('overview: technology cards above the 3D world drive the detail panel', asy
   await expect(page.locator('[data-intro]')).toBeVisible();
 });
 
-test('overview: sectors without a hand-made scene get the tile world', async ({ page }) => {
+test('overview: sectors without a hand-made scene get a connected landscape', async ({ page }) => {
   await page.goto('/sectors/public-safety/?type=t-robot-dogs-quadrupeds', { waitUntil: 'load' });
   await expect(page.locator('[data-type="t-robot-dogs-quadrupeds"]')).toHaveAttribute('aria-pressed', 'true');
   await page.locator('[data-world]').scrollIntoViewIfNeeded();
   await expect(page.locator('[data-world] canvas')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('[data-world]')).toHaveAttribute('data-selected', 't-robot-dogs-quadrupeds');
+  await expect(page.locator('[data-world]')).toHaveAttribute('data-layout', 'landscape');
   // Every place gets its numbered label, including the first one.
   await expect(page.locator('[data-world] .zone-tag').first()).toHaveText(/^1\. /, { timeout: 15_000 });
 });

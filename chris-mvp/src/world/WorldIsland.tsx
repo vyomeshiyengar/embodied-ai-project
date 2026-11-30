@@ -29,7 +29,7 @@ export default function WorldIsland({ dept, initial }: { dept: WorldDept; initia
     window.dispatchEvent(new CustomEvent('eacp-world-picked', { detail: id ?? null }));
   };
   return (
-    <div className="world-wrap" data-world data-selected={sel ?? ''}>
+    <div className="world-wrap" data-world data-layout={dept.types.layout} data-selected={sel ?? ''}>
       <Boundary>
         <Suspense fallback={<p className="world-hint static">Loading the 3D world</p>}>
           <CityWorld dept={dept} selectedId={sel} onSelect={choose} resetKey={resetKey} />

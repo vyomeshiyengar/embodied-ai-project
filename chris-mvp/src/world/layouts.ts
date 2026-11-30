@@ -4,7 +4,7 @@
  *
  * - Sectors Vyomesh laid out (01, 05, 06, 08, 09) keep his landscape: ground, roads, theme and zones.
  *   Each of our types goes to the zone where his matching machine stands, or a zone of the same kind.
- * - Other sectors use his tile layout, one tile per kind of place our types use.
+ * - Other sectors use a connected city landscape sized for their technologies.
  */
 import type { Sector } from '../lib/content';
 import type { ModelKind, TypeItem, Zone, ZoneSetting, Department } from './schema';
@@ -66,11 +66,11 @@ const FITS: Record<Sector['types'][number]['zone'], ZoneSetting[]> = {
   water: ['water', 'beach'],
 };
 
-/** Tile settings for sectors without a hand-made landscape. */
-const TILE_SETTING: Record<string, Partial<Record<Sector['types'][number]['zone'], ZoneSetting>>> = {
+/** Local scenery for sectors without a hand-made landscape. */
+const SECTOR_SETTING: Record<string, Partial<Record<Sector['types'][number]['zone'], ZoneSetting>>> = {
   '02': { building: 'downtown' },
   '03': { building: 'utility', street: 'utility' },
-  '04': { building: 'industrial' },
+  '04': { building: 'industrial', park: 'industrial' },
   '07': { building: 'utility' },
   '10': { building: 'office' },
 };
@@ -106,9 +106,42 @@ export function worldFor(s: Sector): WorldDept {
     });
     return { id: s.slug, accent: ACCENT, types: { ...base.types, intro: '', items } };
   }
-  // Tile layout: one tile per kind of place, in a steady order.
-  const order: Sector['types'][number]['zone'][] = ['street', 'sidewalk', 'building', 'park', 'water', 'air'];
+  // Neighbourhoods share one ground slab and a connected street network.
+  // Reserve enough space for the models, including their animation paths.
+  const order: Sector['types'][number]['zone'][] = ['building', 'air', 'street', 'sidewalk', 'park', 'water'];
   const used = order.filter((z) => s.types.some((t) => t.zone === z));
-  const zones: Zone[] = used.map((z) => ({ id: `z-${z}`, name: PLACE_NAME[z], setting: TILE_SETTING[s.id]?.[z] ?? DEFAULT_SETTING[z] }));
-  return { id: s.slug, accent: ACCENT, types: { intro: '', zones, items: s.types.map((t) => item(t, `z-${t.zone}`)) } };
+  const columns = Math.min(2, used.length);
+  const rows = Math.ceil(used.length / columns);
+  const blockWidth = 18;
+  const blockDepth = 10;
+  const streetWidth = 3;
+  const width = columns * blockWidth + (columns - 1) * streetWidth + 2;
+  const depth = rows * blockDepth + (rows - 1) * streetWidth + 2;
+  const zones: Zone[] = used.map((z, i) => ({
+    id: `z-${z}`,
+    name: s.id === '04' && z === 'park' ? 'Recycling site' : PLACE_NAME[z],
+    setting: SECTOR_SETTING[s.id]?.[z] ?? DEFAULT_SETTING[z],
+    ...(z === 'air' ? { below: 'park' as const } : {}),
+    area: {
+      x: (i % columns - (columns - 1) / 2) * (blockWidth + streetWidth),
+      z: (Math.floor(i / columns) - (rows - 1) / 2) * (blockDepth + streetWidth),
+      w: blockWidth,
+      d: blockDepth,
+      ...(z === 'water' || z === 'park' && s.id !== '04' ? { shape: 'ellipse' as const } : {}),
+    },
+  }));
+  const roads: NonNullable<Department['types']['roads']> = [];
+  if (columns > 1) roads.push({ from: [0, -depth / 2], to: [0, depth / 2], width: streetWidth });
+  for (let row = 1; row < rows; row++) {
+    const z = (row - rows / 2) * (blockDepth + streetWidth);
+    roads.push({ from: [-width / 2, z], to: [width / 2, z], width: streetWidth });
+  }
+  return {
+    id: s.slug,
+    accent: ACCENT,
+    types: {
+      intro: '', layout: 'landscape', theme: 'city', ground: [width, depth], roads, zones,
+      items: s.types.map((t) => item(t, `z-${t.zone}`)),
+    },
+  };
 }
