@@ -31,12 +31,12 @@ test('global map: pins, sector filter from the URL, hover card and drawer', asyn
   await expect(page.locator('.sr-places')).not.toHaveAttribute('open', '');
 });
 
-test('global cases outside the US are on the map with sources and a review tag', async ({ page }) => {
+test('global cases outside the US are on the map with sources', async ({ page }) => {
   await page.goto('/map/?place=02-p-g02-singapore-xavier', { waitUntil: 'load' });
   await ready(page);
   await expect(page.locator('[data-drawer]')).toBeVisible({ timeout: 15_000 });
   await expect(page.locator('[data-drawer] h2')).toHaveText('Toa Payoh Central, Singapore');
-  await expect(page.locator('[data-drawer] .tag', { hasText: 'Pending team review' })).toBeVisible();
+  await expect(page.locator('[data-drawer]')).not.toContainText('Pending team review');
   await expect(page.locator('[data-drawer] .src a').first()).toHaveAttribute('href', /htx\.gov\.sg/);
   await expect(page.locator('[data-drawer] .tag', { hasText: 'Approximate location' })).toHaveCount(0);
   // An openly licensed image shows with its credit.

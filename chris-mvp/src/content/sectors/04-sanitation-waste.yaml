@@ -6,21 +6,24 @@ name: Sanitation & Waste Management
 short_name: Sanitation
 owner: Ruth
 status: partial
-as_of: 2026-11-23
+as_of: 2026-11-29
 source_doc:
   path: docs/research/sectors/04-sanitation-waste-management.md
   drive_url: https://docs.google.com/document/d/1iFF4CkVmne1f_DUB0e3cD3G28SF48PqarKtpArWTP3g/edit
 liable_to_change: null
 one_liner: null
-sector_description: "Mobile trash bins, recycling-sorting robots, and self-driving waste trucks."
+sector_description: "Mobile waste bins, recycling sorters, automated collection trucks, and street-cleaning robots."
 overview:
-  definition: "Sanitation and waste management covers machines that collect, transport, and sort rubbish and recycling. Examples include mobile robot bins, automated recycling sorters, and self-driving waste trucks."
-  summary: "The research collected here describes several approaches to waste automation, but does not yet establish how widely each is used. Deployment and risk coverage for this sector is still being developed."
+  definition: Sanitation and waste management covers robots and automated equipment that collect, move, clean up, and sort
+    waste. Examples include mobile bins, street-cleaning robots, recycling sorters, and trucks with automated collection arms.
+  summary: Sorting robots and street-cleaning machines are in use in some places. Mobile waste bins and fully driverless refuse
+    trucks are less established. Cities also need to consider worker exposure and how robots share public space.
   points:
-    - "Mobile robot bins can carry waste to a collection point."
-    - "Sorting systems use cameras and sensors to separate waste and recycling."
-    - "Self-driving waste trucks automate parts of collection."
-  why_it_matters: "Explore how these systems fit into collection routes and waste facilities; the risk research for this sector is still in progress."
+    - Mobile robots can collect waste or clean streets and paths.
+    - Sorting robots pick materials from conveyor belts inside recycling facilities.
+    - An automated lifting arm is different from a truck that drives itself.
+  why_it_matters: Cities need to protect people on streets and in waste facilities, check equipment safety, and plan how workers
+    will operate alongside automation.
   core_shift: null
 players: []
 terms:
@@ -52,24 +55,37 @@ terms:
     definition: A European Union product-safety law for machinery, including some autonomous machines. It does not itself set local street-use rules.
     page: regulations
     sources: []
+  - term: Bioaerosol
+    definition: Airborne particles from living material, such as fungal spores or bacteria, that workers may breathe in.
+    page: risks
+    sources: []
+  - term: Materials recovery facility
+    definition: A plant that sorts mixed recycling into materials that can be processed and reused.
+    page: overview
+    sources: []
+  - term: ANSI Z245
+    definition: A family of US industry safety standards for waste and recycling equipment and facilities.
+    page: regulations
+    sources: []
 types:
   - id: t-bin-bot-autonomous-roaming-trash-bin
-    name: Bin Bot (Autonomous roaming trash bin)
+    name: Mobile waste bins
     zone: street
     where: Research prototypes and controlled indoor spaces
-    how: A mobile bin can navigate toward a person and then return to a collection point. The cited example is a prototype, not a city service.
-    uses: Carry a small amount of waste without a person moving the bin
+    how: A mobile bin can approach a person and return to a collection point. The cited example is a prototype, not a city
+      service.
+    uses: Carry a small amount of waste to a collection point
     running_in: null
     city_response: null
     progression: null
     sources:
       - s-f04-binbot
   - id: t-ai-powered-robots-and-machines-autom
-    name: AI-powered robots and machines (Automated recycling sorting systems)
-    zone: park
+    name: Recycling-sorting robots
+    zone: building
     where: Recycling and waste-sorting facilities
     how: Cameras and AI identify items on a conveyor, then robotic arms pick selected materials from the waste stream.
-    uses: Recover recyclable materials and reduce contamination in sorting facilities
+    uses: Identify and pick recyclable items from a moving waste stream
     running_in: null
     city_response: null
     progression: null
@@ -77,18 +93,109 @@ types:
       - s-f04-epa-sorting
       - s-f04-sarasota
   - id: t-ai-driven-automation-system-self-dri
-    name: AI-driven automation system/self driving waste trucks
+    name: Automated collection trucks
     zone: street
-    where: In neighborhoods
-    how: Automated side-loading arms can lift curbside bins while a human drives the truck. Fully self-driving refuse trucks have also been tested, including a Volvo and Renova research vehicle in Sweden.
-    uses: Lift and empty bins with less manual handling; driverless operation remains a separate test concept
+    where: Neighborhood streets
+    how: A driver steers the truck while a powered side-loading arm lifts and empties curbside bins. Fully driverless refuse
+      trucks are a separate research concept.
+    uses: Lift bins with less manual handling
     running_in: null
     city_response: null
     progression: null
     sources:
-      - s-f04-volvo-truck
       - s-f04-mack-arm
-risks: []
+      - s-f04-volvo-truck
+  - id: t-autonomous-street-cleaners
+    name: Autonomous street cleaners
+    zone: street
+    where: Sidewalks and local streets
+    how: Sensors and route software help the machine sweep or wash a defined area; a worker can monitor or control it remotely.
+    uses: Clean streets and paths alongside sanitation crews
+    running_in: Shenzhen, China
+    city_response: Shenzhen has introduced a common identification and oversight system for AI sanitation robots.
+    progression: null
+    sources:
+      - s-f04-shenzhen
+      - s-c04-shenzhen-cleaning
+risks:
+  - id: r04-collisions-public-space
+    category: likely
+    title: Collisions and blocked paths
+    detail: Mobile cleaning and collection robots can be hard to notice or predict in shared spaces. People may need to change
+      course suddenly.
+    likelihood: medium
+    likelihood_label: Medium
+    severity: medium
+    severity_label: Medium
+    who_affected: Pedestrians, station staff and sanitation workers
+    most_vulnerable:
+      - People with limited mobility, children
+    worse_over_time: Crowded routes, poor warning signals and staff who do not know the robot is operating
+    case: A 2022 train-station field study observed two non-harmful collisions with staff and several situations where people
+      had to move around the cleaning robot.
+    type_ids:
+      - t-bin-bot-autonomous-roaming-trash-bin
+      - t-autonomous-street-cleaners
+    sources:
+      - s-r04-public-robot-study
+  - id: r04-bioaerosol-exposure
+    category: likely
+    title: Airborne exposure during automated sorting
+    detail: Automation changes where people work in a sorting plant; cleaning and maintenance tasks can still expose them
+      to dust and microorganisms.
+    likelihood: medium
+    likelihood_label: Medium
+    severity: medium
+    severity_label: Medium
+    who_affected: Sorting-plant staff and maintenance crews
+    most_vulnerable: []
+    worse_over_time: Dirty equipment, poor ventilation or assuming automation removes all exposure
+    case: A Norwegian study comparing three automated and three manual waste-sorting plants found different exposure patterns,
+      including higher fungal spore levels in the automated plants.
+    type_ids:
+      - t-ai-powered-robots-and-machines-autom
+    sources:
+      - s-r04-stami-bioaerosol
+  - id: r04-battery-fire
+    category: likely
+    title: Battery fires in the waste stream
+    detail: Lithium-ion batteries placed in ordinary rubbish or recycling can be damaged by collection or sorting equipment
+      and start a fire.
+    likelihood: medium
+    likelihood_label: Medium
+    severity: high
+    severity_label: High
+    who_affected: Collection crews, sorting-plant workers and nearby residents
+    most_vulnerable: []
+    worse_over_time: More discarded batteries and weak procedures for identifying and isolating them
+    case: EPA warns that batteries mistakenly placed in municipal waste or recycling can cause fires in trucks and sorting
+      facilities.
+    type_ids:
+      - t-ai-powered-robots-and-machines-autom
+      - t-ai-driven-automation-system-self-dri
+    sources:
+      - s-r04-epa-batteries
+  - id: r04-robot-system-failure
+    category: likely
+    title: Robot breakdowns interrupt collection or cleaning
+    detail: A failed sensor, depleted battery or lost connection can stop a mobile waste robot or street cleaner during its
+      route.
+    likelihood: medium
+    likelihood_label: Medium
+    severity: medium
+    severity_label: Medium
+    who_affected: Sanitation crews and people using the route
+    most_vulnerable: []
+    worse_over_time: Large fleets without charging, maintenance or a manual backup plan
+    case: null
+    type_ids:
+      - t-bin-bot-autonomous-roaming-trash-bin
+      - t-ai-driven-automation-system-self-dri
+      - t-autonomous-street-cleaners
+    sources:
+      - s-f04-binbot
+      - s-f04-volvo-truck
+      - s-c04-shenzhen-cleaning
 regulations:
   rules:
     - id: g-gr04-eu-machinery
@@ -96,12 +203,35 @@ regulations:
       level: international
       level_label: European Union
       status: pending
-      covers: Replaces the Machinery Directive and is written to cover new technologies such as autonomous mobile machinery, including robots like autonomous sweepers and refuse machines. Applies from January 20, 2027.
+      covers: Replaces the Machinery Directive and is written to cover new technologies such as autonomous mobile machinery,
+        including robots like autonomous sweepers and refuse machines. Applies from January 20, 2027.
       falls_short: A product-safety rule for manufacturers; it does not say where or how cities may let such machines operate.
       sources:
         - s-gr04-eu-machinery-1
         - s-eu-machinery-consolidated
-  gaps: []
+    - id: g-04-federal-waste-equipment
+      name: Federal waste-collection equipment requirements
+      level: federal
+      level_label: US Environmental Protection Agency
+      status: in_force
+      covers: 40 CFR 243.202-1 requires collection equipment to be maintained to minimize hazards and incorporates ANSI Z245.1-1992
+        for mobile refuse equipment and Z245.2-1997 for stationary compactors.
+      falls_short: These equipment rules do not by themselves resolve autonomous navigation, cybersecurity or sidewalk access.
+      sources:
+        - s-r04-federal-waste-rule
+    - id: g-04-detroit-tiz
+      name: Detroit Transportation Innovation Zone permits
+      level: city
+      level_label: City of Detroit
+      status: in_force
+      covers: Detroit issues permits for specific pilot projects, including a food-waste pickup robot in Corktown. The city
+        publishes permit and engagement materials.
+      falls_short: This local pilot process is not a general rule for all waste robots or other cities.
+      sources:
+        - s-f04-detroit
+  gaps:
+    - Waste equipment safety rules and local pilot permits do not provide one common standard for autonomous sanitation robots
+      in public space.
 case_studies:
   - id: c-g04-helsinki-zenrobotics
     title: AI robot arms sort construction waste
@@ -119,6 +249,70 @@ case_studies:
     sources: &a1
       - s-g04-helsinki-zenrobotics-1
       - s-g04-helsinki-zenrobotics-2
+  - id: c04-detroit-food-waste
+    title: Food-waste pickup robot pilot
+    place: Detroit, MI
+    kind: case
+    pittsburgh: false
+    pin_id: p-detroit-mi
+    fields:
+      - label: What happened
+        text: Detroit permitted a pilot in Corktown to collect household food waste with Ottonomy ground robots and take it
+          for composting.
+      - label: City response
+        text: The Transportation Innovation Zone published a permit, risk assessment and community engagement plan.
+      - label: What it shows
+        text: A city can test a small robot service with a defined route, permit and resident input before considering wider
+          use.
+    sources:
+      - s-f04-detroit
+  - id: c04-denver-sorting
+    title: Robotic arms in a recycling facility
+    place: Denver, CO
+    kind: case
+    pittsburgh: false
+    pin_id: p-denver-co
+    fields:
+      - label: What happened
+        text: Republic Services installed two Glacier robotic sorting arms at its north Denver recycling facility in 2026.
+      - label: City connection
+        text: Denver sends collected recycling to a materials recovery facility operated by Republic Services.
+      - label: What it shows
+        text: Sorting robots work inside a plant; worker roles, air quality and maintenance still need attention.
+    sources:
+      - s-c04-denver-report
+      - s-c04-denver-city
+  - id: c04-shenzhen-cleaning
+    title: Street-cleaning robots alongside crews
+    place: Shenzhen, China
+    kind: international
+    pittsburgh: false
+    pin_id: p-shenzhen-china
+    fields:
+      - label: What happened
+        text: Shenzhen has deployed autonomous cleaning machines in streets and other public areas.
+      - label: City response
+        text: The city introduced common identification and oversight for AI sanitation robots.
+      - label: What it shows
+        text: Operating rules and clear identification matter when a city scales beyond a single pilot.
+    sources:
+      - s-f04-shenzhen
+      - s-c04-shenzhen-cleaning
+  - id: c04-tokyo-smart-bins
+    title: Solar compacting bins as a related option
+    place: Tokyo, Japan
+    kind: international
+    pittsburgh: false
+    pin_id: p-tokyo-japan
+    fields:
+      - label: What happened
+        text: Tokyo installed SmaGO bins that use sensors to compact rubbish and report how full they are.
+      - label: Scope
+        text: These stationary connected bins are related waste automation, not mobile embodied AI.
+      - label: What it shows
+        text: A simpler technology may address collection capacity without adding a moving robot to public space.
+    sources:
+      - s-c04-tokyo-bins
 pins:
   - id: p-shenzhen-china
     place: Shenzhen, China
@@ -299,7 +493,20 @@ places:
     note: Robotic waste-separation systems — Integrates AI-guided robotic arms into municipal sorting plants to handle mixed waste streams.
     sources: []
     flag: Compiled with an AI tool in the research doc. Needs the original sources.
-scenarios: []
+scenarios:
+  - horizon: 5
+    label: 5 years from now
+    best: Sorting and cleaning robots reduce repetitive tasks while workers move into safer, better-supported roles.
+    worst: Maintenance workers face unmanaged dust and bioaerosol exposure as more sorting becomes automated.
+    surprise: New safety requirements change the cost of operating mobile sanitation robots.
+    city_action: Measure worker exposure, plan maintenance and training, and check which equipment and public-space rules
+      apply.
+  - horizon: 10
+    label: 10 years from now
+    best: Cities coordinate mobile collection, street cleaning and plant sorting with human oversight.
+    worst: A shared software or communications failure interrupts several waste services at once.
+    surprise: Changes in packaging or battery disposal make today’s sorting equipment less useful.
+    city_action: Keep manual backup capacity, require incident reporting and review equipment contracts as waste streams change.
 war_games: []
 recommendation_candidate: null
 sources:
@@ -383,15 +590,37 @@ sources:
     publisher: European Agency for Safety and Health at Work
     title: Regulation (EU) 2023/1230 on machinery
     url: https://osha.europa.eu/en/legislation/directive/regulation-20231230eu-machinery
+  - id: s-r04-public-robot-study
+    publisher: International Journal of Social Robotics
+    title: Field study of an autonomous cleaning robot in public
+    url: https://link.springer.com/article/10.1007/s12369-022-00894-x
+  - id: s-r04-stami-bioaerosol
+    publisher: Norwegian National Institute of Occupational Health
+    title: Bioaerosol exposure in automated and manual waste sorting plants
+    url: https://stami.no/en/publication/an-assessment-of-occupational-exposure-to-bioaerosols-in-automated-versus-manual-waste-sorting-plants/
+  - id: s-r04-epa-batteries
+    publisher: US Environmental Protection Agency
+    title: Lithium-ion batteries in municipal waste and recycling
+    url: https://www.epa.gov/recycle/frequent-questions-lithium-ion-batteries
+  - id: s-r04-federal-waste-rule
+    publisher: US Government Publishing Office
+    title: 40 CFR 243.202-1 collection equipment requirements
+    url: https://www.govinfo.gov/content/pkg/CFR-2024-title40-vol27/xhtml/CFR-2024-title40-vol27-part243.html
+  - id: s-c04-denver-report
+    publisher: Denver7
+    title: AI robots at the Republic Services Denver recycling facility
+    url: https://www.denver7.com/decodedc/technology/ai-robots-kick-denvers-recycling-into-high-gear
+  - id: s-c04-denver-city
+    publisher: City and County of Denver
+    title: Denver recycling service and materials recovery facility
+    url: https://www.denvergov.org/My-Property/Recycle-Compost-Trash/Recycle/Recycling-Service
+  - id: s-c04-shenzhen-cleaning
+    publisher: Shenzhen Municipal Government
+    title: AI-powered street sweepers working with sanitation staff
+    url: https://www.sz.gov.cn/en_szgov/news/infocus/aisz/AIplus/content/post_11548495.html
+  - id: s-c04-tokyo-bins
+    publisher: Tokyo Metropolitan Government
+    title: IoT smart trash cans to help reduce city garbage
+    url: https://www.tokyoupdates.metro.tokyo.lg.jp/en/post-1329/
 todos:
-  - City table (places) cites a Gemini prompt in the doc. Replace with original articles before showing in strict mode.
-  - 'Needs source: type "Bin Bot (Autonomous roaming trash bin)"'
-  - 'Needs source: type "AI-powered robots and machines (Automated recycling sorting "'
-  - 'Needs source: type "AI-driven automation system/self driving waste trucks"'
-  - 'Needs source: pin "Shenzhen, China"'
-  - "Needs source: pin \"Bo'ao, Hainan, China\""
-  - 'Needs source: pin "Guangzhou, China"'
-  - 'Needs source: pin "Xiamen, China"'
-  - 'Needs source: pin "Sarasota, FL"'
-  - 'Needs source: pin "Detroit, MI"'
-  - 'Needs source: pin "Barcelona, Spain"'
+  - Verify legacy place notes copied from an AI-assisted city table against their original articles before reusing those notes.

@@ -6,7 +6,7 @@ name: Construction & Public Works
 short_name: Construction
 owner: Ruth
 status: partial
-as_of: 2026-11-24
+as_of: 2026-11-29
 source_doc:
   path: docs/research/sectors/06-construction-public-works.md
   drive_url: https://docs.google.com/document/d/1NKyV2OJuDvTyK0FunOeqRFLA1-JvJIUdUeAizbs6Uys/edit
@@ -14,13 +14,18 @@ liable_to_change: null
 one_liner: null
 sector_description: "Construction-site robots, lifting aids, surveying drones, and robotic 3D printers."
 overview:
-  definition: "Construction and public works covers robots and automated equipment used to build, repair, and inspect city projects. Examples include material-carrying robots, robotic arms, wearable lifting aids, surveying drones, and robotic 3D printers."
-  summary: "The research collected here describes a range of construction tools, but does not yet establish how widely each is used. Deployment and risk coverage for this sector is still being developed."
+  definition: Construction and public works covers robots and automated equipment used to build, repair, and inspect city
+    projects. Examples include material-carrying robots, robotic arms, wearable lifting aids, surveying drones, and robotic
+    3D printers.
+  summary: Cities and contractors are using drones and robotic construction equipment for selected tasks, while many applications
+    remain limited to pilots or specialized projects. The main city questions are worksite safety, building approval and who
+    benefits from the change.
   points:
-    - "Mobile robots carry materials and help survey worksites."
-    - "Robotic arms and wearable lifting aids support physical tasks."
-    - "Drones, inspection robots, and 3D printers support building and public works projects."
-  why_it_matters: "These tools change how people and machines share a worksite; the risk research for this sector is still in progress."
+    - Mobile robots carry materials and help survey worksites.
+    - Robotic arms and wearable lifting aids support physical tasks.
+    - Drones, inspection robots, and 3D printers support building and public works projects.
+  why_it_matters: Robots can keep people away from some dangerous tasks, but moving machines also create struck-by, crushing
+    and coordination hazards that cities and contractors must manage.
   core_shift: null
 players: []
 terms:
@@ -52,63 +57,155 @@ terms:
     definition: Local approval required for construction work under applicable building rules.
     page: regulations
     sources: []
+  - term: Struck-by hazard
+    definition: A risk of injury when a person is hit by a moving machine, object or load.
+    page: risks
+    sources: []
+  - term: Job hazard analysis
+    definition: A review of a specific task to identify hazards and choose controls before work begins.
+    page: risks
+    sources: []
+  - term: ICC 1150
+    definition: A standard for materials, design and quality checks for certain 3D-printed concrete wall systems.
+    page: regulations
+    sources: []
 types:
   - id: t-autonomous-mobile-robots
     name: Autonomous mobile robots
     zone: street
-    where: On construction sites
-    how: They have the ability to navigate complex environments. They create a digital map of the work space with a process called Simultaneous Localization and mapping. It uses its sensors to determine process location within the map. The algorithm will figure out the best path to take and this ability is powered by advanced sensors, AI and real time data. It is able to pick things up and surrey and load. Manually moving items, loading them could be dangerous so this saves time for the construction workers. Project could be done at a much faster pace
-    uses: They are used to carry, load, survey materials throughout the construction site. Manually this is usually dangerous and time-consuming surveying.
+    where: Construction sites
+    how: Sensors and mapping software help a mobile robot navigate a defined work area. Some carry materials or position tools;
+      workers still need to manage its route and work zone.
+    uses: Move materials or support repetitive tasks on a worksite
     running_in: null
     city_response: null
     progression: null
     sources:
       - s-f06-hilti-jaibot
   - id: t-robotic-arms-and-exoskeletons
-    name: Robotic Arms and Exoskeletons
+    name: Robotic arms and exoskeletons
     zone: street
     where: Construction sites
-    how: Wearable exoskeletons support some lifting and overhead tasks. Benefits and safety depend on the task and device; they do not eliminate fatigue or injury risk.
-    uses: Some devices support workers handling tools or materials; NIOSH says evidence of long-term injury prevention remains limited.
+    how: A robotic arm handles a defined task; a wearable exoskeleton supports a worker’s body during certain movements. Their
+      benefits depend on fit, task and training.
+    uses: Support lifting, tool handling and repeated physical work
     running_in: null
     city_response: null
     progression: null
     sources:
       - s-f06-niosh-exoskeleton
   - id: t-drones-and-uavs
-    name: Drones and UAVs
+    name: Surveying and inspection drones
     zone: air
-    where: Construction sites
-    how: They use Cameras, plus LIDARs.. The data gets processed into stitched aerial maps, 3D models, terrain maps and cut-and-fill volume calculations. parsons Software compares what the drone captured against plans or earlier flights. The drone flies the site and captures images, usually along set routes. It doesn't build or repair anything.It reaches places that are risky or costly for people. Cities use drones for surveying, bridge inspections, water main repairs and roadway construction, mainly because they save time, money and manpower.
-    uses: They are used to fulfill monitoring and inspection tasks and have a capability to operate at different heights. They also are able to navigate challenging terrains and access remote locations. With the use of Drones and UAV’s workers are able to minimize reliance on heavy machinery, such as cranes.
+    where: Above construction and public-works sites
+    how: A drone captures images or measurements along a planned route. Software can turn them into site maps or models for
+      a person to review.
+    uses: Survey sites, document progress and inspect hard-to-reach areas
     running_in: null
     city_response: null
     progression: null
     sources:
       - s-parsons-com-drones
   - id: t-3d-printing-robots
-    name: 3D Printing Robots
+    name: Robotic 3D printers
     zone: street
-    where: Public works, construction
-    how: A large printer follows a digital building plan and deposits suitable material in layers. Building officials still need to check the printed structure against applicable codes.
-    uses: Large 3D printers can make concrete building components, such as walls.
+    where: Construction sites and prefabrication yards
+    how: A large printer follows a digital building plan and deposits suitable material in layers. Building officials still
+      need to check the printed structure against applicable codes.
+    uses: Build wall sections or other components from a digital plan
     running_in: null
     city_response: null
     progression: null
     sources:
       - s-g06-dubai-office-of-the-future-1
   - id: t-ai-powered-inspection-robots
-    name: AI-Powered Inspection Robots
+    name: Ground inspection robots
     zone: street
-    where: roofing, construction, public works
-    how: null
-    uses: To collect visual, thermal, acoustic, or 3D data to spot defects and track progress. Also built to evaluate structures, utilities, and job sites.
+    where: Construction sites and public infrastructure
+    how: A mobile robot carries cameras or other sensors to document site conditions. Staff review the records and decide
+      what needs repair.
+    uses: Collect visual or measured evidence of defects and work progress
     running_in: null
     city_response: null
     progression: null
     sources:
       - s-f06-boston-spot
-risks: []
+risks:
+  - id: r06-struck-crushed-machinery
+    category: likely
+    title: Workers struck or crushed by moving machines
+    detail: Mobile robots, robotic arms and printers can move unexpectedly or bring workers close to loads and pinch points.
+    likelihood: medium
+    likelihood_label: Medium
+    severity: high
+    severity_label: High
+    who_affected: Construction workers and equipment operators
+    most_vulnerable: []
+    worse_over_time: Unmarked work zones, poor separation from people or a change in the robot’s task without a new hazard
+      review
+    case: A 2026 construction-safety review describes struck-by and caught-between hazards and recommends job hazard analysis
+      and risk zones.
+    type_ids:
+      - t-autonomous-mobile-robots
+      - t-robotic-arms-and-exoskeletons
+      - t-3d-printing-robots
+    sources:
+      - s-r06-niosh-review
+  - id: r06-drone-worker-distraction
+    category: likely
+    title: Drone or inspection robot causes a fall or collision
+    detail: A drone or ground robot can strike, distract or obstruct a worker in an already hazardous site.
+    likelihood: medium
+    likelihood_label: Medium
+    severity: high
+    severity_label: High
+    who_affected: Site crews and inspectors
+    most_vulnerable:
+      - Workers on ladders, roofs or near open edges
+    worse_over_time: Crowded worksites, weak flight plans or unclear roles between pilots and ground crews
+    case: null
+    type_ids:
+      - t-drones-and-uavs
+      - t-ai-powered-inspection-robots
+    sources:
+      - s-r06-niosh-review
+  - id: r06-exoskeleton-fit
+    category: likely
+    title: Wearable support creates new strain or balance problems
+    detail: An exoskeleton can change how a worker moves. Poor fit or use on the wrong task can add discomfort, fatigue or
+      a fall risk.
+    likelihood: medium
+    likelihood_label: Medium
+    severity: medium
+    severity_label: Medium
+    who_affected: Workers using wearable equipment
+    most_vulnerable: []
+    worse_over_time: Long shifts without fit checks, training or a way for workers to report problems
+    case: null
+    type_ids:
+      - t-robotic-arms-and-exoskeletons
+    sources:
+      - s-f06-niosh-exoskeleton
+      - s-r06-niosh-review
+  - id: r06-sensor-communication-failure
+    category: likely
+    title: Sensor or communication failure during a task
+    detail: A robot may not detect a person or obstacle, or a lost connection may interrupt an operation around workers.
+    likelihood: medium
+    likelihood_label: Medium
+    severity: high
+    severity_label: High
+    who_affected: Workers in and near the robot’s operating area
+    most_vulnerable: []
+    worse_over_time: Poor maintenance, changed site layout or no tested emergency stop and recovery procedure
+    case: null
+    type_ids:
+      - t-autonomous-mobile-robots
+      - t-robotic-arms-and-exoskeletons
+      - t-3d-printing-robots
+      - t-ai-powered-inspection-robots
+    sources:
+      - s-r06-niosh-review
 regulations:
   rules:
     - id: g-building-codes-and-permits-3d-printing-b
@@ -117,86 +214,53 @@ regulations:
       level: city
       level_label: Local building officials
       status: in_force
-      covers: A new standard, ICC 1150, was approved in July 2026. It sets rules for the materials, inspection and design of 3D printed walls. Before that, builders had to use a special approval route because 3D printing was not in the building code.
-      falls_short: It covers the wall, not worker safety around the printer. Cities also have to adopt it, because local governments adopt and enforce building codes.
+      covers: A new standard, ICC 1150, was approved in July 2026. It sets rules for the materials, inspection and design
+        of 3D printed walls. Before that, builders had to use a special approval route because 3D printing was not in the
+        building code.
+      falls_short: It covers the wall, not worker safety around the printer. Cities also have to adopt it, because local governments
+        adopt and enforce building codes.
       sources:
-      - s-iccsafe-org-building-safety-journal-bsj
+        - s-iccsafe-org-building-safety-journal-bsj
     - id: g-workplace-safety-assembly-demolition-hea
       name: Workplace safety (assembly, demolition, heavy equipment)
       area: Workplace safety (assembly, demolition, heavy equipment)
       level: federal
       level_label: Federal (OSHA)
       status: in_force
-      covers: OSHA has no specific standards for robotics. It uses general rules like machine safeguarding and lockout/tagout. ANSI and ISO standards act as guidance and are voluntary unless OSHA adopts them.
-      falls_short: ISO 10218 does not apply to non-industrial robots, including remote-controlled ones, so demolition robots may be left out. Most standards were written for factories, not open job sites.
+      covers: OSHA has no specific standards for robotics. It uses general rules like machine safeguarding and lockout/tagout.
+        ANSI and ISO standards act as guidance and are voluntary unless OSHA adopts them.
+      falls_short: ISO 10218 does not apply to non-industrial robots, including remote-controlled ones, so demolition robots
+        may be left out. Most standards were written for factories, not open job sites.
       sources:
-      - s-osha-gov-robotics-standards
+        - s-osha-gov-robotics-standards
     - id: g-drones-drones
       name: Drones
       area: Drones
       level: federal
       level_label: Federal (FAA)
       status: in_force
-      covers: Under Part 107, you need a remote pilot certificate or be supervised by someone who has one. Flights beyond the pilot's sight generally need case-by-case waivers.
-      falls_short: The FAA published a proposed Part 108 rule in August 2025; a final rule was still under development in 2026. The FAA rules cover airspace, not a drone distracting a worker on a site.
+      covers: Under Part 107, you need a remote pilot certificate or be supervised by someone who has one. Flights beyond
+        the pilot's sight generally need case-by-case waivers.
+      falls_short: The FAA published a proposed Part 108 rule in August 2025; a final rule was still under development in
+        2026. The FAA rules cover airspace, not a drone distracting a worker on a site.
       sources:
-      - s-f06-faa-part107
-      - s-f06-faa-part108
+        - s-f06-faa-part107
+        - s-f06-faa-part108
     - id: g-eu-machinery-regulation-2023-1230-eu-mac
       name: EU Machinery Regulation 2023/1230
       area: EU Machinery Regulation 2023/1230
       level: international
-      level_label: null
-      status: in_force
-      covers: It sets health and safety requirements for designing and building machinery sold in the EU. It is scheduled to replace the older Machinery Directive for most purposes on 20 January 2027 and addresses autonomous mobile machinery.
-      falls_short: null
+      level_label: European Union
+      status: pending
+      covers: It sets health and safety requirements for designing and building machinery sold in the EU. It is scheduled
+        to replace the older Machinery Directive for most purposes on 20 January 2027 and addresses autonomous mobile machinery.
+      falls_short: A machinery product-safety rule. Local building approval and site-specific worker protection still need
+        separate attention.
       sources:
-      - s-f06-eu-machinery
-    - id: g-building-codes-and-permits-3d-printing-r
-      name: Rule
-      area: Building codes and permits (3D printing)
-      level: state
-      level_label: null
-      status: in_force
-      covers: A new standard, ICC 1150, was approved in July 2026. It sets rules for the materials, inspection and design of 3D printed walls. Before that, builders had to use a special approval route because 3D printing was not in the building code.
-      falls_short: It covers the wall, not worker safety around the printer. Cities also have to adopt it, because local governments adopt and enforce building codes.
-      sources:
-        - s-iccsafe-org-building-safety-journal-bsj
-    - id: g-workplace-safety-assembly-demolition-hea
-      name: Rule
-      area: Workplace safety (assembly, demolition, heavy equipment)
-      level: state
-      level_label: null
-      status: in_force
-      covers: OSHA has no specific standards for robotics. It uses general rules like machine safeguarding and lockout/tagout. ANSI and ISO standards act as guidance and are voluntary unless OSHA adopts them.
-      falls_short: ISO 10218 does not apply to non-industrial robots, including remote-controlled ones, so demolition robots may be left out. Most standards were written for factories, not open job sites.
-      sources:
-        - s-osha-gov-robotics-standards
-        - s-osha-gov-laws-regs-standardinterpretatio
-        - s-automate-org-editorials-are-you-at-risk
-    - id: g-sidewalk-and-traffic-rules-rule
-      name: Rule
-      area: Sidewalk and traffic rules
-      level: state
-      level_label: null
-      status: in_force
-      covers: State laws for delivery robots say they must act like pedestrians and not unreasonably interfere with others. Texas limits speed to 10 mph in pedestrian areas.
-      falls_short: They are written for delivery robots. I found none for construction or public works robots.
-      sources:
-        - s-flsenate-gov-laws-statutes-2024-316-2071
-        - s-statutes-capitol-texas-gov-docs-tn-htm-t
-    - id: g-rule-eu
-      name: Rule (EU)
-      area: ""
-      level: international
-      level_label: null
-      status: in_force
-      covers: null
-      falls_short: null
-      sources:
-        - s-osha-europa-eu-en-legislation-directive
-        - s-single-market-economy-ec-europa-eu-secto
-  gaps: []
+        - s-f06-eu-machinery
+  gaps:
+    - OSHA has no single construction-robotics standard. Existing machine-safety rules and site hazard assessments still apply.
+    - ICC 1150 addresses 3D-printed concrete wall systems; it does not cover every hazard of operating a printer on site.
 case_studies:
   - id: c-g06-dubai-office-of-the-future
     title: A 3D printed office building
@@ -214,6 +278,71 @@ case_studies:
     sources: &a1
       - s-g06-dubai-office-of-the-future-1
       - s-g06-dubai-office-of-the-future-2
+  - id: c06-irvine-sidewalk
+    title: Robots map sidewalk accessibility
+    place: Irvine, CA
+    kind: case
+    pittsburgh: false
+    pin_id: p06-irvine-sidewalk
+    fields:
+      - label: What happened
+        text: Irvine’s accessibility consultant used Daxbot robots to collect sidewalk and curb-ramp measurements for the city’s
+          ADA self-evaluation.
+      - label: City response
+        text: The work supports city staff as they plan and prioritize accessibility improvements.
+      - label: Limit
+        text: The robots gather measurements; they do not repair sidewalks or replace review by accessibility staff.
+    sources:
+      - s-c06-irvine-daxbot
+  - id: c06-georgetown-printing
+    title: A 100-home 3D-printed development
+    place: Georgetown, TX
+    kind: case
+    pittsburgh: false
+    pin_id: p06-georgetown-printing
+    fields:
+      - label: What happened
+        text: ICON and Lennar completed the 100-structure Wolf Ranch residential development using robotic 3D printing for portions
+          of the homes.
+      - label: City connection
+        text: The homes are in Georgetown; the source does not describe a special city robot program.
+      - label: What it shows
+        text: Large projects still combine printed components with conventional construction and building approval.
+    sources:
+      - s-c06-icon-wolf-ranch
+  - id: c06-shanghai-building-move
+    title: Robots move a historic building complex
+    place: Shanghai, China
+    kind: international
+    pittsburgh: false
+    pin_id: p06-shanghai-building-move
+    fields:
+      - label: What happened
+        text: A 7,500-ton historic building complex in Shanghai was moved with 432 small walking robots to make room for underground
+          construction.
+      - label: Response
+        text: The move was presented as a way to protect the buildings while infrastructure work proceeded.
+      - label: What it shows
+        text: Robotic methods can support unusual public-works tasks, but this is a specialized project rather than routine
+          city deployment.
+    sources:
+      - s-c06-shanghai-robots
+  - id: c06-san-mateo-permit
+    title: County permits for workplace robots
+    place: San Mateo County, CA
+    kind: case
+    pittsburgh: false
+    pin_id: p06-san-mateo-permit
+    fields:
+      - label: What happened
+        text: San Mateo County adopted a permit process for certain autonomous robots used by businesses in unincorporated areas.
+      - label: Scope
+        text: The rule applies to covered workplace robots generally, not only construction sites.
+      - label: What it shows
+        text: Local governments can ask for safety and employment information before covered robots operate; outcomes are too
+          early to judge.
+    sources:
+      - s-c06-san-mateo-permit
 pins:
   - id: p-g06-dubai-office-of-the-future
     place: Emirates Towers, Dubai, United Arab Emirates
@@ -224,8 +353,66 @@ pins:
     tags: []
     approx: false
     sources: *a1
+  - id: p06-irvine-sidewalk
+    place: Irvine, CA
+    lat: 33.6846
+    lng: -117.8265
+    what: Robots gather sidewalk and curb-ramp measurements for an ADA self-evaluation.
+    response_type: The city’s consultant uses the data to help prioritize accessibility improvements.
+    tags: []
+    approx: true
+    sources:
+      - s-c06-irvine-daxbot
+  - id: p06-georgetown-printing
+    place: Georgetown, TX
+    lat: 30.6333
+    lng: -97.6788
+    what: ICON and Lennar completed a 100-structure development using robotic 3D printing.
+    response_type: No special city robot program is documented in the cited source.
+    tags: []
+    approx: true
+    sources:
+      - s-c06-icon-wolf-ranch
+  - id: p06-shanghai-building-move
+    place: Shanghai, China
+    lat: 31.2304
+    lng: 121.4737
+    what: 432 small walking robots moved a historic building complex during underground construction.
+    response_type: The project was presented as a way to preserve the complex.
+    tags: []
+    approx: true
+    sources:
+      - s-c06-shanghai-robots
+  - id: p06-san-mateo-permit
+    place: San Mateo County, CA
+    lat: 37.4969
+    lng: -122.3331
+    what: County permit process for covered autonomous workplace robots.
+    response_type: The permit applies in unincorporated areas and is not construction-specific.
+    tags: []
+    approx: true
+    sources:
+      - s-c06-san-mateo-permit
 places: []
-scenarios: []
+scenarios:
+  - horizon: 1
+    label: 1 year from now
+    best: Cities use narrowly scoped robot pilots to map or inspect public assets while workers stay in control of decisions.
+    worst: An injury on an active site prompts rushed restrictions before responsibilities are clear.
+    surprise: A labor agreement sets practical rules for training, supervision and incident reporting.
+    city_action: Start with low-risk public-works tasks and require site-specific hazard reviews before pilots begin.
+  - horizon: 5
+    label: 5 years from now
+    best: Robotic construction methods become easier to approve and support safer specialized work.
+    worst: New equipment arrives faster than worker training and clear responsibility for incidents.
+    surprise: Procurement rules reward projects that document worker benefits and accessibility outcomes.
+    city_action: Tie permits and contracts to worker training, safety records and measurable public benefits.
+  - horizon: 10
+    label: 10 years from now
+    best: Robots are routine tools on some worksites, with established safety and inspection practices.
+    worst: Productivity gains accrue mainly to a few contractors while worker and housing benefits remain limited.
+    surprise: Cities ask for machine-collected condition data as part of infrastructure maintenance.
+    city_action: Audit who benefits, review incident data and update procurement and permit rules as uses change.
 war_games: []
 recommendation_candidate: null
 sources:
@@ -298,12 +485,24 @@ sources:
     publisher: Thornton Tomasetti
     title: Office of the Future
     url: https://www.thorntontomasetti.com/project/office-future
-todos:
-  - 'Needs source: type "Autonomous mobile robots"'
-  - 'Needs source: type "Robotic Arms and Exoskeletons"'
-  - 'Needs source: type "3D Printing Robots"'
-  - 'Needs source: type "AI-Powered Inspection Robots"'
-  - 'Needs source: rule "Building codes and permits (3D printing)"'
-  - 'Needs source: rule "Workplace safety (assembly, demolition, heavy equipment)"'
-  - 'Needs source: rule "Drones"'
-  - 'Needs source: rule "EU Machinery Regulation 2023/1230"'
+  - id: s-r06-niosh-review
+    publisher: Frontiers in Built Environment
+    title: Robotics and automation safety risks in construction
+    url: https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2025.1653188/full
+  - id: s-c06-irvine-daxbot
+    publisher: Daxbot
+    title: Robots help map sidewalk accessibility in Irvine
+    url: https://daxbot.com/news-and-media/businesswire-daxbot-robots-help-map-sidewalk-accessibility-in-irvine-08-26-2025
+  - id: s-c06-icon-wolf-ranch
+    publisher: ICON
+    title: Wolf Ranch 3D-printed homes in Georgetown
+    url: https://www.iconbuild.com/projects/wolf-ranch
+  - id: s-c06-shanghai-robots
+    publisher: Shanghai Municipal Government
+    title: Huayanli historic complex moved with walking robots
+    url: https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250605/67d7437f7eac465a99f88f27b42e5ace.html
+  - id: s-c06-san-mateo-permit
+    publisher: San Mateo County
+    title: Supervisors pass worker protections for autonomous robots
+    url: https://www.smcgov.org/ceo/news/san-mateo-county-supervisors-pass-new-public-safety-worker-protections-autonomous-robots
+todos: []
