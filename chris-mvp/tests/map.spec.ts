@@ -19,6 +19,8 @@ test('global map: pins, sector filter from the URL, hover card and drawer', asyn
   await expect(page.locator('[data-hover]')).toBeVisible();
   await pin.click();
   await expect(page.locator('[data-drawer]')).toBeVisible();
+  await expect(page.locator('[data-drawer]').getByRole('link', { name: 'Its risks' })).toHaveCount(0);
+  await expect(page.locator('[data-drawer]').getByRole('link', { name: 'Open this sector' })).toBeVisible();
   await expect(page.locator('[data-drawer] .src')).toContainText('As of');
   await expect(page.locator('[data-drawer]')).not.toContainText('Added by');
   // No case-study lists or boxes on screen: the place list stays collapsed.

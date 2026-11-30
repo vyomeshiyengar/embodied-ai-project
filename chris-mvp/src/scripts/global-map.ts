@@ -230,8 +230,7 @@ export function mountGlobalMap(root: HTMLElement): () => void {
       drawerBody.append(src);
       const go = el('div', 'go');
       const a1 = el('a', 'btn', 'Open this sector') as HTMLAnchorElement; a1.href = p.links.overview;
-      const a2 = el('a', 'btn secondary', 'Its risks') as HTMLAnchorElement; a2.href = p.links.risks;
-      go.append(a1, a2);
+      go.append(a1);
       drawerBody.append(go);
     }
     drawer.hidden = false;

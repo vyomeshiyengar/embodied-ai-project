@@ -1,7 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import { sectors, STRICT } from '../lib/content';
-import { fmtDate } from '../lib/url';
 import { SITE_NAME } from '../lib/site';
 ---
 <Base title="About">
@@ -16,20 +14,14 @@ import { SITE_NAME } from '../lib/site';
         <h2 id="facts-heading">How facts are sourced</h2>
         <ul>
           <li>Every fact comes from the team's sector research and links to the public source it rests on, with an "as of" date.</li>
-          <li>Items still waiting for a linked source show "Source pending". Claims still being checked show "Fact-check pending". Both are hidden in the version tested with officials.</li>
+          <li>Items still waiting for a linked source show "Source pending". Claims still being checked show "Fact-check pending".</li>
           <li>Map locations marked "approximate" are city centers, or a state or national capital for statewide and national entries.</li>
           <li>Likelihood and severity are the research team's judgment for a city with active deployments over the next few years, not statistical estimates.</li>
         </ul>
-        <p>Cases, rules and toolkit tools tagged "Pending team review" were found through web research by Claude Code to cover more places outside the US and what cities already do. Each has its sources; the team has not checked them yet.</p>
-        <p class="small muted">This build: {STRICT ? 'strict mode (unsourced items hidden)' : 'draft mode (unsourced items shown and labeled)'}. Research snapshots: {sectors.map((s) => `${s.id} ${fmtDate(s.as_of)}`).join('; ')}.</p>
-      </section>
-      <section aria-labelledby="ai-heading">
-        <h2 id="ai-heading">Use of AI</h2>
-        <p>Following our course's AI policy, we cite AI use. Claude (Anthropic) helped draft parts of the sector research, which the team checked and linked to sources. Claude Code helped write this site's code, convert the research documents into structured data, and adapt the illustrative 3D world. The 3D scenes are schematic, not engineering models.</p>
       </section>
       <section aria-labelledby="open-heading">
         <h2 id="open-heading">Open source and access</h2>
-        <p>The code is released under the Apache License 2.0. Map data from OpenStreetMap contributors, served by OpenFreeMap; offline outlines from Natural Earth. The low-poly 3D world on each Overview is Vyomesh Iyengar's design from his MVP (vyomesh-mvp in this repository), adapted to this site. Maps drawn with MapLibre GL. Fonts are Source Serif 4 and Work Sans (SIL Open Font License).</p>
+        <p>The code is released under the Apache License 2.0. Map data from OpenStreetMap contributors, served by OpenFreeMap; offline outlines from Natural Earth.</p>
         <p>We aim for WCAG 2.2 AA. Every diagram works from the keyboard, the 3D story has a text version, and the "Reduce motion" switch in the header turns off animation and page slides.</p>
       </section>
     </div>
