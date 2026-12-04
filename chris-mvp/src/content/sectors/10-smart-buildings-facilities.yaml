@@ -2,7 +2,7 @@
 # Curate sources in scripts/source-maps/10.mjs, then re-run. Do not invent facts.
 id: "10"
 slug: smart-buildings-facilities
-name: Smart Buildings & Municipal Facilities
+name: Smart buildings & municipal facilities
 short_name: Buildings
 owner: Chris
 status: full
@@ -10,8 +10,8 @@ as_of: 2026-11-23
 source_doc:
   path: docs/research/sectors/10-smart-buildings-municipal-facilities.md
   drive_url: https://docs.google.com/document/d/14GAwGFwVJ4wwD4-7dAqJDdALW1mWIW-WLfDugYiOGCU/edit
-liable_to_change: the American Security Robotics Act and other limits on Chinese robots, Punggol's robotics testbed launch, Pittsburgh airport's six-month robot pilot results, and China's humanoid push.
-one_liner: a robot in a city building is a moving camera and computer that needs your doors and lifts, so you set the rules when you sign the contract.
+liable_to_change: The American Security Robotics Act and other limits on Chinese robots, Punggol's robotics testbed launch, Pittsburgh airport's six-month robot pilot results, and China's humanoid push.
+one_liner: A robot in a city building is a moving camera and computer that needs your doors and lifts, so you set the rules when you sign the contract.
 sector_description: "Floor-cleaning robots, security patrol robots, indoor delivery robots, and building inspection systems."
 overview:
   definition: "Smart buildings and municipal facilities covers robots that clean, patrol, inspect, or move supplies inside buildings and around city-owned sites. It also includes systems that let robots use doors, elevators, and other building equipment."
@@ -21,7 +21,7 @@ overview:
     - "Security and inspection robots patrol sites or check building conditions."
     - "Humanoid robots and systems connecting several robots to doors and elevators are still emerging."
   why_it_matters: "City contracts need to address privacy, security, accessibility, staff impacts, and what robots do in an emergency."
-  core_shift: robots stop being equipment and start being "tenants" of the building. They need doors, lifts, Wi-Fi, chargers and permission to move. Whoever controls that integration (the building owner, the vendor or the city) controls the robots.
+  core_shift: Robots stop being equipment and start being "tenants" of the building. They need doors, lifts, Wi-Fi, chargers and permission to move. Whoever controls that integration (the building owner, the vendor or the city) controls the robots.
 players:
   - type: Cleaning robots
     who: Brain Corp (software in Tennant, Nilfisk machines), Avidbots, Carnegie Robotics (Pittsburgh), Gausium, Pudu, LionsBot (Singapore)
@@ -573,18 +573,18 @@ case_studies:
     pittsburgh: false
     fields:
       - label: What was deployed, where
-        text: a government-built Open Digital Platform (JTC and GovTech) linking 23 systems (lifts, chargers, CCTV, district cooling, building management) in a 50-hectare district, with an operational playbook covering charging points, movement speeds, coordinate mapping, APIs and lift use. A living robotics testbed with eight industry partners (IMDA, JTC, Singapore Institute of Technology) launches later in 2026.
+        text: A government-built Open Digital Platform (JTC and GovTech) linking 23 systems (lifts, chargers, CCTV, district cooling, building management) in a 50-hectare district, with an operational playbook covering charging points, movement speeds, coordinate mapping, APIs and lift use. A living robotics testbed with eight industry partners (IMDA, JTC, Singapore Institute of Technology) launches later in 2026.
       - label: What happened (good)
-        text: robot companies don't have to build every integration themselves; the platform is part of the district's offer to tenants.
+        text: Robot companies don't have to build every integration themselves; the platform is part of the district's offer to tenants.
       - label: Lessons
-        text: interest is not adoption. Match requirements to what a robot does and where. Question whether every robot must be tracked centrally.
+        text: Interest is not adoption. Match requirements to what a robot does and where. Question whether every robot must be tracked centrally.
     sources:
       - s-jtc-open-digital-platform
       - s-jtc-government-and-eight-partners-to-tes
       - s-eweek-punggol-robot-testbed
     pin_id: p-punggol-digital-district-singapo
   - id: c-naver-1784-korea-designing-the-building
-    title: designing the building for robots
+    title: Designing the building for robots
     place: Naver 1784, Korea
     kind: case
     pittsburgh: false
@@ -592,28 +592,28 @@ case_studies:
       - label: What
         text: Naver's 36-floor second headquarters (completed 2022), billed as the first robot-friendly building. Delivery robots ride a robot-only elevator ("Roboport") and share a cloud "brain" instead of each carrying expensive computers.
       - label: What happened
-        text: robots deliver coffee and packages across floors. Designers found small things matter, like where the robot stands in a lift so people feel comfortable. In 2026 Naver exported a version to Tokyo Midtown Yaesu that works without robot-only lifts.
+        text: Robots deliver coffee and packages across floors. Designers found small things matter, like where the robot stands in a lift so people feel comfortable. In 2026 Naver exported a version to Tokyo Midtown Yaesu that works without robot-only lifts.
       - label: How the government responded
         text: Korea wrote national standards for indoor delivery robots and elevator use.
       - label: Lessons
-        text: following wheelchair accessibility standards also made the building work for robots. Standards for lifts and doors are what let robots from different makers share a building, the same move Singapore made with SS 713.
+        text: Following wheelchair accessibility standards also made the building work for robots. Standards for lifts and doors are what let robots from different makers share a building, the same move Singapore made with SS 713.
     sources:
       - s-freethink-naver-1784
       - s-asia-economy-naver-exports-1784-tech-to
       - s-elevator-world-korea-delivery-robot-elev
     pin_id: p-naver-1784-seongnam-korea
   - id: c-pittsburgh-international-airport-pilotin
-    title: piloting with guardrails
+    title: Piloting with guardrails
     place: Pittsburgh International Airport
     kind: international
     pittsburgh: true
     fields:
       - label: What
-        text: in 2020 PIT became the first US airport with autonomous UV cleaning robots (Nilfisk machines with Pittsburgh's Carnegie Robotics). In fall 2026, through its xBridge innovation program, it began a six-month pilot with up to four Skild AI robot dogs and two chargers in the Airside Terminal.
+        text: In 2020 PIT became the first US airport with autonomous UV cleaning robots (Nilfisk machines with Pittsburgh's Carnegie Robotics). In fall 2026, through its xBridge innovation program, it began a six-month pilot with up to four Skild AI robot dogs and two chargers in the Airside Terminal.
       - label: How it's set up
-        text: each robot has a defined area and keep-out zones; Skild handles mapping, supervision and monitoring and trains airport staff; robots stop when someone blocks their path. First task is indoor air quality, later spills and full trash bins.
+        text: Each robot has a defined area and keep-out zones; Skild handles mapping, supervision and monitoring and trains airport staff; robots stop when someone blocks their path. First task is indoor air quality, later spills and full trash bins.
       - label: Lessons
-        text: "a public authority can test with clear scope, time limit and vendor supervision. This is a model a city could copy for its own buildings, and it shows Pittsburgh's advantage: local robotics firms testing in local public facilities."
+        text: "A public authority can test with clear scope, time limit and vendor supervision. This is a model a city could copy for its own buildings, and it shows Pittsburgh's advantage: local robotics firms testing in local public facilities."
     sources:
       - s-cbs-pittsburgh-pit-uv-cleaning-robots-20
       - s-robotics-tomorrow-pit-and-skild-ai
@@ -621,17 +621,17 @@ case_studies:
       - s-technical-ly-six-month-pit-pilot
     pin_id: p-pittsburgh-international-airport
   - id: c-nypd-s-k5-subway-robot-the-pilot-that-di
-    title: the pilot that didn't stick
+    title: The pilot that didn't stick
     place: NYPD's K5 subway robot
     kind: case
     pittsburgh: false
     fields:
       - label: What
-        text: a 400-pound Knightscope K5 leased to patrol the Times Square subway station overnight in 2023 for about $12,250 for the whole contract.
+        text: A 400-pound Knightscope K5 leased to patrol the Times Square subway station overnight in 2023 for about $12,250 for the whole contract.
       - label: What happened
-        text: officers had to escort it (to prevent vandalism), riders said it was usually plugged in, and it was retired after the pilot. A year later the city still had no use for it.
+        text: Officers had to escort it (to prevent vandalism), riders said it was usually plugged in, and it was retired after the pilot. A year later the city still had no use for it.
       - label: Lessons
-        text: set success measures before launch; a robot that needs human guards doesn't save labor; public-facing security robots draw strong reactions. Good "what not to do" case.
+        text: Set success measures before launch; a robot that needs human guards doesn't save labor; public-facing security robots draw strong reactions. Good "what not to do" case.
     sources:
       - s-engadget-nypd-ends-k5-trial
       - s-amny-k5-still-unused
@@ -643,11 +643,11 @@ case_studies:
     pittsburgh: false
     fields:
       - label: What
-        text: in June 2026 Singapore's YY Group began deploying Unitree G1 humanoids for cleaning and maintenance in commercial buildings. China is pushing to put over 10,000 humanoids into commercial use by end of 2026.
+        text: In June 2026 Singapore's YY Group began deploying Unitree G1 humanoids for cleaning and maintenance in commercial buildings. China is pushing to put over 10,000 humanoids into commercial use by end of 2026.
       - label: What happened
-        text: reporting finds demand so far is mostly created by government purchases and subsidies, and the robots still struggle outside staged demos. The same Unitree models had a serious wireless security flaw and send telemetry to China.
+        text: Reporting finds demand so far is mostly created by government purchases and subsidies, and the robots still struggle outside staged demos. The same Unitree models had a serious wireless security flaw and send telemetry to China.
       - label: Lessons
-        text: for cities, humanoids are a "watch, don't buy yet" item. If they arrive, the procurement questions (data, security, labor) matter more than the robot's abilities.
+        text: For cities, humanoids are a "watch, don't buy yet" item. If they arrive, the procurement questions (data, security, labor) matter more than the robot's abilities.
     sources:
       - s-tech-times-yy-group-humanoids
       - s-caixin-china-10-000-humanoids-target
@@ -802,12 +802,12 @@ scenarios:
     city_action: Keep fallback staffing plans; avoid single-vendor lock-in; require security updates and code escrow
 war_games:
   - id: w-fire-alarm-at-city-hall-with-three-robot
-    title: fire alarm at city hall with three robots in the lobby and one in a lift
+    title: Fire alarm at city hall with three robots in the lobby and one in a lift
   - id: w-a-security-researcher-announces-your-cle
-    title: a security researcher announces your cleaning robots send video abroad
+    title: A security researcher announces your cleaning robots send video abroad
   - id: w-a-vendor-goes-bankrupt-and-its-cloud-shu
-    title: a vendor goes bankrupt and its cloud shuts off overnight.
-recommendation_candidate: "a common robot procurement addendum for member cities: data stays local unless approved, security testing before network access, a defined fire and outage behavior, accessibility rules, labor consultation, and exit and fallback plans. It works without new laws because the city is the buyer."
+    title: A vendor goes bankrupt and its cloud shuts off overnight.
+recommendation_candidate: "A common robot procurement addendum for member cities: data stays local unless approved, security testing before network access, a defined fire and outage behavior, accessibility rules, labor consultation, and exit and fallback plans. It works without new laws because the city is the buyer."
 sources:
   - id: s-cpsc-knightscope-2016
     publisher: US Consumer Product Safety Commission
@@ -859,7 +859,7 @@ sources:
     published: 2026-10
   - id: s-technical-ly-six-month-pit-pilot
     publisher: Technical.ly
-    title: six-month PIT pilot
+    title: Six-month PIT pilot
     url: https://technical.ly/entrepreneurship/pittsburgh-airport-skild-ai-robot-dogs-pilot/
   - id: s-cbs-pittsburgh-pit-uv-cleaning-robots-20
     publisher: CBS Pittsburgh
@@ -888,7 +888,7 @@ sources:
     published: 2026-06-10
   - id: s-khaleej-times-bloomberg-humanoid-demand
     publisher: Khaleej Times / Bloomberg
-    title: humanoid demand from government
+    title: Humanoid demand from government
     url: https://www.khaleejtimes.com/chinas-humanoid-robots-arent-smart-enough-to-take-your-job-yet
   - id: s-ieee-spectrum-unipwn-exploit
     publisher: IEEE Spectrum

@@ -2,7 +2,7 @@
 # Curate sources in scripts/source-maps/05.mjs, then re-run. Do not invent facts.
 id: "05"
 slug: urban-logistics-delivery
-name: Urban Logistics & Delivery
+name: Urban logistics & delivery
 short_name: Delivery
 owner: Vyomesh
 status: partial
@@ -10,8 +10,8 @@ as_of: 2026-11-23
 source_doc:
   path: docs/research/sectors/05-urban-logistics-delivery.md
   drive_url: https://docs.google.com/document/d/1zTLJQ-Jo5V7tfszyAWp0kKYZhAMn1Y4djQ9_oqaYg0A/edit
-liable_to_change: null
-one_liner: null
+liable_to_change: Null
+one_liner: Null
 sector_description: "Sidewalk delivery robots, delivery drones, and robots that move and sort packages."
 overview:
   definition: "Urban logistics and delivery covers robots and drones that move goods through a city. It includes sidewalk delivery robots, road vehicles, delivery drones, and robots that move or sort packages in warehouses."
@@ -21,7 +21,7 @@ overview:
     - "Delivery vehicles and drones use streets, pickup areas, and low-altitude airspace."
     - "Warehouse robots move and sort packages before they reach the street."
   why_it_matters: "Cities need to protect public access and emergency routes while understanding which rules they can set under state law."
-  core_shift: null
+  core_shift: Null
 players: []
 terms:
   - term: Personal delivery device (PDD)
@@ -943,7 +943,7 @@ places:
       - s-f05-starship-bolt
 scenarios: []
 war_games: []
-recommendation_candidate: null
+recommendation_candidate: Null
 sources:
   - id: s-korea-motie-outdoor-robots-2023
     publisher: South Korean Ministry of Trade, Industry and Energy

@@ -2,7 +2,7 @@
 # Curate sources in scripts/source-maps/06.mjs, then re-run. Do not invent facts.
 id: "06"
 slug: construction-public-works
-name: Construction & Public Works
+name: Construction & public works
 short_name: Construction
 owner: Ruth
 status: full
@@ -10,8 +10,8 @@ as_of: 2026-11-29
 source_doc:
   path: docs/research/sectors/06-construction-public-works.md
   drive_url: https://docs.google.com/document/d/1NKyV2OJuDvTyK0FunOeqRFLA1-JvJIUdUeAizbs6Uys/edit
-liable_to_change: null
-one_liner: null
+liable_to_change: Null
+one_liner: Null
 sector_description: "Construction-site robots, lifting aids, surveying drones, and robotic 3D printers."
 overview:
   definition: Construction and public works covers robots and automated equipment used to build, repair, and inspect city
@@ -26,7 +26,7 @@ overview:
     - Drones, inspection robots, and 3D printers support building and public works projects.
   why_it_matters: Robots can keep people away from some dangerous tasks, but moving machines also create struck-by, crushing
     and coordination hazards that cities and contractors must manage.
-  core_shift: null
+  core_shift: Null
 players: []
 terms:
   - term: Autonomous mobile robot (AMR)
@@ -414,7 +414,7 @@ scenarios:
     surprise: Cities ask for machine-collected condition data as part of infrastructure maintenance.
     city_action: Audit who benefits, review incident data and update procurement and permit rules as uses change.
 war_games: []
-recommendation_candidate: null
+recommendation_candidate: Null
 sources:
   - id: s-f06-hilti-jaibot
     publisher: Hilti
@@ -466,15 +466,15 @@ sources:
     url: https://www.flsenate.gov/Laws/Statutes/2024/316.2071
   - id: s-statutes-capitol-texas-gov-docs-tn-htm-t
     publisher: statutes.capitol.texas.gov
-    title: statutes.capitol.texas.gov
+    title: Statutes.capitol.texas.gov
     url: https://statutes.capitol.texas.gov/Docs/TN/htm/TN.552A.htm
   - id: s-osha-europa-eu-en-legislation-directive
     publisher: osha.europa.eu
-    title: osha.europa.eu
+    title: Osha.europa.eu
     url: https://osha.europa.eu/en/legislation/directive/regulation-20231230eu-machinery
   - id: s-single-market-economy-ec-europa-eu-secto
     publisher: single-market-economy.ec.europa.eu
-    title: single-market-economy.ec.europa.eu
+    title: Single-market-economy.ec.europa.eu
     url: https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_da
   - id: s-g06-dubai-office-of-the-future-1
     publisher: Dubai Media Office

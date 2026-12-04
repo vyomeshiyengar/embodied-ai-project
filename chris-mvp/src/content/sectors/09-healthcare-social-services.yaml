@@ -2,7 +2,7 @@
 # Curate sources in scripts/source-maps/09.mjs, then re-run. Do not invent facts.
 id: "09"
 slug: healthcare-social-services
-name: Healthcare & Social Services
+name: Healthcare & social services
 short_name: Health & social
 owner: Vyomesh
 status: partial
@@ -10,8 +10,8 @@ as_of: 2026-11-23
 source_doc:
   path: docs/research/sectors/09-healthcare-social-services.md
   drive_url: https://docs.google.com/document/d/1auDVTxGDFy2VTZyjqdNL2RS_fj33l63Qm1M8SMUaqaE/edit
-liable_to_change: null
-one_liner: null
+liable_to_change: Null
+one_liner: Null
 sector_description: "Hospital delivery robots, assistive and companion robots, and medical delivery drones."
 overview:
   definition: "Healthcare and social services covers robots that support care in hospitals, homes, and community programs. Examples include hospital delivery robots, assistive and companion robots, cleaning systems, and drones that carry medical supplies."
@@ -21,7 +21,7 @@ overview:
     - "Assistive and companion robots are used in homes and social-service programs."
     - "Medical delivery and emergency drones connect healthcare with public streets and airspace."
   why_it_matters: "Cities need to understand their role when care robots become a public service or interact with public space and emergency response."
-  core_shift: null
+  core_shift: Null
 players: []
 terms:
   - term: Hospital logistics robot
@@ -908,7 +908,7 @@ places:
       - s-f09-taylorwessing-eu
 scenarios: []
 war_games: []
-recommendation_candidate: null
+recommendation_candidate: Null
 sources:
   - id: s-g09-rwanda-zipline-1
     publisher: Gavi

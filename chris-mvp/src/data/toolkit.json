@@ -479,7 +479,7 @@
       "sector": {
         "id": "01",
         "slug": "autonomous-mobility",
-        "name": "Autonomous Mobility"
+        "name": "Autonomous mobility"
       },
       "oneliner": "A shared cross-city \"fleet emergency protocol\" that every operator must sign before entering any member city.",
       "body": "A shared cross-city \"fleet emergency protocol\" that every operator must sign before entering any member city: a 24/7 fleet-level contact, the right to order a geofenced stand-down, outage and evacuation behavior, and incident data in a common format. Pittsburgh could pilot it through the Bloomberg network even without state authority, because operators want to be in many cities.",
@@ -495,7 +495,7 @@
       "sector": {
         "id": "02",
         "slug": "public-safety",
-        "name": "Public Safety & Emergency Response"
+        "name": "Public safety & emergency response"
       },
       "oneliner": "A shared \"public safety robotics charter\" cities adopt together.",
       "body": "A shared \"public safety robotics charter\" cities adopt together: no weapons on robots, published flight logs, short default retention, AI analytics only with council approval, and a mutual-aid airspace plan for disasters. Joining cities could pool counter-drone capacity and replacement drone purchasing.",
@@ -511,7 +511,7 @@
       "sector": {
         "id": "10",
         "slug": "smart-buildings-facilities",
-        "name": "Smart Buildings & Municipal Facilities"
+        "name": "Smart buildings & municipal facilities"
       },
       "oneliner": "A common robot procurement addendum for member cities.",
       "body": "A common robot procurement addendum for member cities: data stays local unless approved, security testing before network access, a defined fire and outage behavior, accessibility rules, labor consultation, and exit and fallback plans. It works without new laws because the city is the buyer.",

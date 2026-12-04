@@ -2,7 +2,7 @@
 # Curate sources in scripts/source-maps/04.mjs, then re-run. Do not invent facts.
 id: "04"
 slug: sanitation-waste
-name: Sanitation & Waste Management
+name: Sanitation & waste management
 short_name: Sanitation
 owner: Ruth
 status: full
@@ -10,8 +10,8 @@ as_of: 2026-11-29
 source_doc:
   path: docs/research/sectors/04-sanitation-waste-management.md
   drive_url: https://docs.google.com/document/d/1iFF4CkVmne1f_DUB0e3cD3G28SF48PqarKtpArWTP3g/edit
-liable_to_change: null
-one_liner: null
+liable_to_change: Null
+one_liner: Null
 sector_description: "Mobile waste bins, recycling sorters, automated collection trucks, and street-cleaning robots."
 overview:
   definition: Sanitation and waste management covers robots and automated equipment that collect, move, clean up, and sort
@@ -24,7 +24,7 @@ overview:
     - An automated lifting arm is different from a truck that drives itself.
   why_it_matters: Cities need to protect people on streets and in waste facilities, check equipment safety, and plan how workers
     will operate alongside automation.
-  core_shift: null
+  core_shift: Null
 players: []
 terms:
   - term: Mobile waste robot
@@ -565,7 +565,7 @@ scenarios:
     surprise: Changes in packaging or battery disposal make today’s sorting equipment less useful.
     city_action: Keep manual backup capacity, require incident reporting and review equipment contracts as waste streams change.
 war_games: []
-recommendation_candidate: null
+recommendation_candidate: Null
 sources:
   - id: s-f04-binbot
     publisher: NVIDIA Developer

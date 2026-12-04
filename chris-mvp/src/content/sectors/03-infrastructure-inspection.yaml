@@ -2,7 +2,7 @@
 # Curate sources in scripts/source-maps/03.mjs, then re-run. Do not invent facts.
 id: "03"
 slug: infrastructure-inspection
-name: Infrastructure Inspection & Maintenance
+name: Infrastructure inspection & maintenance
 short_name: Infrastructure
 owner: Maryam
 status: partial
@@ -11,7 +11,7 @@ source_doc:
   path: docs/research/sectors/03-infrastructure-inspection-maintenance.md
   drive_url: https://docs.google.com/document/d/1LDzrI8kjftJjE9ogg_0V1k0KpJOcIrSUVBtI0ZHpIMI/edit
 liable_to_change: FAA Part 108 status, EU AI Act high-risk dates, EU Machinery Regulation start date, and each city's current program.
-one_liner: null
+one_liner: Null
 sector_description: "Drones and robots that inspect bridges, pipes, sewers, roads, and power lines."
 overview:
   definition: "Infrastructure inspection and maintenance covers drones and robots that check and help maintain bridges, roads, pipes, sewers, power lines, and other city assets. They collect images and measurements so crews can find problems and plan repairs."
@@ -21,7 +21,7 @@ overview:
     - "Robots travel through pipes, sewers, and underwater spaces to collect inspection data."
     - "Robots that carry out repairs are generally less established than inspection tools."
   why_it_matters: "These tools can reduce dangerous work and help cities inspect aging infrastructure more often, but cities still need to check the data and manage vendor dependence."
-  core_shift: null
+  core_shift: Null
 players: []
 terms:
   - term: UAS / UAV / RPAS
@@ -869,7 +869,7 @@ places:
     sources: []
 scenarios: []
 war_games: []
-recommendation_candidate: null
+recommendation_candidate: Null
 sources:
   - id: s-easa-drone-rules
     publisher: EASA

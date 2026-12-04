@@ -2,7 +2,7 @@
 # Curate sources in scripts/source-maps/01.mjs, then re-run. Do not invent facts.
 id: "01"
 slug: autonomous-mobility
-name: Autonomous Mobility
+name: Autonomous mobility
 short_name: Mobility
 owner: Chris
 status: full
@@ -11,7 +11,7 @@ source_doc:
   path: docs/research/sectors/01-autonomous-mobility.md
   drive_url: https://docs.google.com/document/d/1qlsIg6iLCNoZAEUD3EuarJwJqB6IGOHL8tFLf3nj6eM/edit
 liable_to_change: Waymo's city list, the status of the SELF DRIVE Act and BUILD America 250 Act in Congress, NHTSA's planned ADS performance standards, the DC Council bill, and China's pause on new robotaxi licenses.
-one_liner: one software system drives the whole fleet, so it fails together.
+one_liner: One software system drives the whole fleet, so it fails together.
 sector_description: "Robotaxis, self-driving trucks, and autonomous buses and shuttles."
 overview:
   definition: "Autonomous mobility covers vehicles that use sensors and software to move people or goods with less human driving. It includes robotaxis, self-driving trucks, and autonomous buses and shuttles, as well as driver-assistance systems that still need a human driver."
@@ -21,7 +21,7 @@ overview:
     - "Self-driving trucks carry freight on some highway routes."
     - "Autonomous shuttles are being introduced into public transit."
   why_it_matters: "Cities need plans for traffic incidents, emergency access, pickup areas, and accountability when there is no driver."
-  core_shift: "a human driver is one person making one mistake. A robotaxi fleet is one software system driving thousands of cars. That makes the average trip safer (the evidence so far points that way for Waymo) but creates a new failure type: the whole fleet can fail at once, in the same way, at the same time."
+  core_shift: "A human driver is one person making one mistake. A robotaxi fleet is one software system driving thousands of cars. That makes the average trip safer (the evidence so far points that way for Waymo) but creates a new failure type: the whole fleet can fail at once, in the same way, at the same time."
 players:
   - type: Robotaxi operators (US)
     who: Waymo (Alphabet), Tesla, Zoox (Amazon), May Mobility, Avride, Nuro (tech supplier), Uber and Lyft as booking platforms
@@ -751,15 +751,15 @@ case_studies:
       - label: What was deployed, where
         text: Waymo (fully driverless, via Uber) and Tesla robotaxis across central Austin.
       - label: What happened (good)
-        text: the city's Citywide AV Working Group runs repeated trainings for police and fire, documents incidents, and gives operators maps of fire stations, school zones and valet zones. It's treated as a national best practice. The city publishes an incident dashboard (75 incidents logged in 2026 by mid-year, including one collision, eight near misses and seven cases of ignoring police direction).
+        text: The city's Citywide AV Working Group runs repeated trainings for police and fire, documents incidents, and gives operators maps of fire stations, school zones and valet zones. It's treated as a national best practice. The city publishes an incident dashboard (75 incidents logged in 2026 by mid-year, including one collision, eight near misses and seven cases of ignoring police direction).
       - label: What happened (bad)
         text: Austin ISD logged about 20 illegal school bus passes in fall 2025, some after Waymo said it had fixed the problem. Tesla's fleet reported 14 crashes in its first 8 months with all details redacted.
       - label: How the city responded
-        text: working group and dashboard (soft power), school district letters and stop-arm camera evidence to NHTSA, two seats on the state's AV advisory committee. It cannot license or ban operators because Texas preempts it.
+        text: Working group and dashboard (soft power), school district letters and stop-arm camera evidence to NHTSA, two seats on the state's AV advisory committee. It cannot license or ban operators because Texas preempts it.
       - label: What changed
-        text: a federal investigation, a software recall of 3,067 vehicles, and Texas's first real authorization system (May 2026).
+        text: A federal investigation, a software recall of 3,067 vehicles, and Texas's first real authorization system (May 2026).
       - label: Lessons
-        text: put middle managers and first-responder trainers in the room, not executives. Collect your own data, because operators won't share video. School districts are key partners. A preempted city can still shape outcomes through evidence.
+        text: Put middle managers and first-responder trainers in the room, not executives. Collect your own data, because operators won't share video. School districts are key partners. A preempted city can still shape outcomes through evidence.
     sources:
       - s-city-of-austin-av-dashboard
       - s-cbs-austin-sb-2807-and-austin-dashboard
@@ -769,45 +769,45 @@ case_studies:
       - s-txdmv-av-program-sb-2807
     pin_id: p-austin-tx
   - id: c-san-francisco-the-blackout-stall
-    title: the blackout stall
+    title: The blackout stall
     place: San Francisco
     kind: black_swan
     pittsburgh: false
     fields:
       - label: What was deployed, where
-        text: about 1,000 Waymo robotaxis citywide.
+        text: About 1,000 Waymo robotaxis citywide.
       - label: What happened
-        text: on Dec 20, 2025 a substation fire knocked out power to about 130,000 PG&E customers. Traffic signals went dark. Waymos treated dark signals cautiously and waited for remote confirmation, but cell networks were overloaded, so many sat in intersections. Waymo suspended service until the next day. No injuries reported.
+        text: On Dec 20, 2025 a substation fire knocked out power to about 130,000 PG&E customers. Traffic signals went dark. Waymos treated dark signals cautiously and waited for remote confirmation, but cell networks were overloaded, so many sat in intersections. Waymo suspended service until the next day. No injuries reported.
       - label: How the city responded
-        text: city officials coordinated with Waymo during the outage; the state DMV met with the city afterward. Waymo pushed fleet-wide updates in January 2026 to handle region-wide outages.
+        text: City officials coordinated with Waymo during the outage; the state DMV met with the city afterward. Waymo pushed fleet-wide updates in January 2026 to handle region-wide outages.
       - label: Lessons
-        text: fleets depend on the same grid and cell networks that fail in disasters. Cities should ask operators for a written "region-wide outage" plan and test it in drills. This is the clearest US example of a correlated failure.
+        text: Fleets depend on the same grid and cell networks that fail in disasters. Cities should ask operators for a written "region-wide outage" plan and test it in drills. This is the clearest US example of a correlated failure.
     sources:
       - s-axios-sf-power-outage
       - s-fast-company-why-waymo-went-down
       - s-wardsauto-waymo-fleet-wide-update-after
     pin_id: p-san-francisco-ca
   - id: c-wuhan-china-fleet-freeze-at-scale
-    title: fleet freeze at scale
+    title: Fleet freeze at scale
     place: Wuhan, China
     kind: black_swan
     pittsburgh: false
     fields:
       - label: What was deployed, where
-        text: more than 1,000 Baidu Apollo Go driverless cars, China's largest single-city robotaxi fleet.
+        text: More than 1,000 Baidu Apollo Go driverless cars, China's largest single-city robotaxi fleet.
       - label: What happened
-        text: on the evening of Mar 31, 2026, more than 100 cars stopped mid-traffic at the same time, some on elevated ring roads. Riders couldn't reach customer service, which said it could only look into individual car numbers. Police attributed it to a system failure.
+        text: On the evening of Mar 31, 2026, more than 100 cars stopped mid-traffic at the same time, some on elevated ring roads. Riders couldn't reach customer service, which said it could only look into individual car numbers. Police attributed it to a system failure.
       - label: How the government responded
-        text: investigation, and a national pause on new robotaxi licenses (reported late April 2026). This followed a car falling into a construction pit in Chongqing (2025) and a crash that led Zhuzhou to suspend operations.
+        text: Investigation, and a national pause on new robotaxi licenses (reported late April 2026). This followed a car falling into a construction pit in Chongqing (2025) and a crash that led Zhuzhou to suspend operations.
       - label: Lessons
-        text: the risk to plan for is not one bad car, it's hundreds failing together. Cities need a fleet-level emergency contact (not a customer service line) and a right to order a fleet-wide stand-down or recovery.
+        text: The risk to plan for is not one bad car, it's hundreds failing together. Cities need a fleet-level emergency contact (not a customer service line) and a right to order a fleet-wide stand-down or recovery.
     sources:
       - s-the-next-web-wuhan-fleet-freeze
       - s-semafor-china-slows-robotaxi-rollout
       - s-carnewschina-wuhan-stranding
     pin_id: p-wuhan-china
   - id: c-jacksonville-florida-robotaxi-tech-insid
-    title: robotaxi tech inside public transit
+    title: Robotaxi tech inside public transit
     place: Jacksonville, Florida
     kind: case
     pittsburgh: false
@@ -815,11 +815,11 @@ case_studies:
       - label: What was deployed, where
         text: NAVI autonomous shuttles (9 seats, ADA accessible) on a 3.5-mile downtown corridor, run by the Jacksonville Transportation Authority, launched June 30, 2025.
       - label: What happened
-        text: more than 15,200 riders and 61,000 autonomous miles in year one. Holon is building a shuttle factory in the city.
+        text: More than 15,200 riders and 61,000 autonomous miles in year one. Holon is building a shuttle factory in the city.
       - label: How the city responded
-        text: it owns the service. JTA is now exploring expansion to the Beaches and retrofitting regular buses.
+        text: It owns the service. JTA is now exploring expansion to the Beaches and retrofitting regular buses.
       - label: Lessons
-        text: when the public agency is the operator, it controls data, accessibility and routes. Ridership is modest, so the case for scaling still has to be made. Good contrast to private robotaxis.
+        text: When the public agency is the operator, it controls data, accessibility and routes. Ridership is modest, so the case for scaling still has to be made. Good contrast to private robotaxis.
     sources:
       - s-sustainable-bus-navi-first-year
     pin_id: p-jacksonville-fl
@@ -834,7 +834,7 @@ case_studies:
       - label: How the city responded
         text: Pittsburgh's Shared + Autonomous Mobility Principles and DOMI's Emerging Tech Roundtable with other cities. But Act 130 (2022) moved authority to PennDOT. PennDOT is building PennSTART, a $20 million test track that will also train first responders.
       - label: Lessons
-        text: "what Pittsburgh does that others don't: a university-industry base and a state test track for first responders. What it lacks: city authority. Its tools are principles, roundtables and data asks."
+        text: "What Pittsburgh does that others don't: a university-industry base and a state test track for first responders. What it lacks: city authority. Its tools are principles, roundtables and data asks."
     sources:
       - s-axios-pittsburgh-waymo-expands-push
       - s-city-of-pittsburgh-autonomous-technology
@@ -1250,10 +1250,10 @@ war_games:
   - id: w-6-pm-power-outage-300-robotaxis-on-the-r
     title: 6 pm power outage, 300 robotaxis on the road
   - id: w-a-fleet-update-makes-cars-pass-school-bu
-    title: a fleet update makes cars pass school buses on day one of school
+    title: A fleet update makes cars pass school buses on day one of school
   - id: w-wildfire-evacuation-order-with-robotaxis
-    title: wildfire evacuation order with robotaxis as the only ride for car-free seniors.
-recommendation_candidate: 'a shared cross-city "fleet emergency protocol" that every operator must sign before entering any member city: a 24/7 fleet-level contact, the right to order a geofenced stand-down, outage and evacuation behavior, and incident data in a common format. Pittsburgh could pilot it through the Bloomberg network even without state authority, because operators want to be in many cities.'
+    title: Wildfire evacuation order with robotaxis as the only ride for car-free seniors.
+recommendation_candidate: 'A shared cross-city "fleet emergency protocol" that every operator must sign before entering any member city: a 24/7 fleet-level contact, the right to order a geofenced stand-down, outage and evacuation behavior, and incident data in a common format. Pittsburgh could pilot it through the Bloomberg network even without state authority, because operators want to be in many cities.'
 sources:
   - id: s-nhtsa-school-bus-laws
     publisher: NHTSA
@@ -1334,7 +1334,7 @@ sources:
     url: https://www.naco.org/news/congress-nears-agreement-comprehensive-framework-autonomous-vehicles
   - id: s-ca-dmv-new-av-regulations-apr-28-2026
     publisher: CA DMV
-    title: new AV regulations (Apr 28, 2026)
+    title: New AV regulations (Apr 28, 2026)
     url: https://www.dmv.ca.gov/portal/?p=321530
   - id: s-ca-dmv-notice-of-av-noncompliance-memo
     publisher: CA DMV
@@ -1384,7 +1384,7 @@ sources:
     published: 2025-12-22
   - id: s-fast-company-why-waymo-went-down
     publisher: Fast Company
-    title: why Waymo went down
+    title: Why Waymo went down
     url: https://www.fastcompany.com/91465377/waymo-san-francisco-outage-robotaxi
   - id: s-wardsauto-waymo-fleet-wide-update-after
     publisher: WardsAuto
@@ -1439,7 +1439,7 @@ sources:
     url: https://www.sustainable-bus.com/news/jta-navi-project-one-year-jacksonville/
   - id: s-dubai-media-office-commercial-robotaxis
     publisher: Dubai Media Office
-    title: commercial robotaxis
+    title: Commercial robotaxis
     url: https://mediaoffice.ae/en/news/2026/march/30-3/rta-launches-commercial-operations-involving-autonomous-taxis
   - id: s-khaleej-times-100-robotaxis-in-dubai
     publisher: Khaleej Times
@@ -1470,7 +1470,7 @@ sources:
     published: 2025-10-30
   - id: s-bloomberg-government-unions-and-dc-bill
     publisher: Bloomberg Government
-    title: unions and DC bill (Minneapolis veto)
+    title: Unions and DC bill (Minneapolis veto)
     url: https://news.bgov.com/new-york-brief/unions-raise-job-loss-issue-in-fight-to-limit-waymo-cars-in-dc
   - id: s-wtop-dc-bill-and-vmt-fee
     publisher: WTOP

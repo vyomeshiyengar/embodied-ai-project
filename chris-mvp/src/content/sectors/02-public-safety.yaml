@@ -2,7 +2,7 @@
 # Curate sources in scripts/source-maps/02.mjs, then re-run. Do not invent facts.
 id: "02"
 slug: public-safety
-name: Public Safety & Emergency Response
+name: Public safety & emergency response
 short_name: Public safety
 owner: Chris
 status: full
@@ -11,7 +11,7 @@ source_doc:
   path: docs/research/sectors/02-public-safety-emergency-response.md
   drive_url: https://docs.google.com/document/d/1aapitkXeKiX1hdyL_eoKe1-USt-rfz4gryXNgcEfS-Q/edit
 liable_to_change: FAA Part 108 (final rule under White House review, statutory deadline Dec 7, 2026), FCC Covered List exemptions for drones (current ones run through the end of 2026), the NYC "Asimov Act," and state rules on police drones.
-one_liner: a drone network turns a once-rare police tool into an always-on one, so the policy matters more than the hardware.
+one_liner: A drone network turns a once-rare police tool into an always-on one, so the policy matters more than the hardware.
 sector_description: "Emergency-response drones, bomb-disposal robots, and firefighting and rescue robots."
 overview:
   definition: "Public safety and emergency response covers drones and robots used by police, firefighters, and rescue teams. They help crews see an incident, handle dangerous objects, fight fires, and reach places that are unsafe for people."
@@ -21,7 +21,7 @@ overview:
     - "Bomb-disposal and firefighting robots help crews work in dangerous places."
     - "More automated systems raise questions about surveillance, human oversight, and use of force."
   why_it_matters: "When a city operates these systems, it is responsible for how they are used and how they affect the public."
-  core_shift: a police helicopter was expensive, loud and rare. A drone network is cheap, quiet and always on. The same tool that finds a missing child in minutes can, with a policy change, watch a whole neighborhood all day.
+  core_shift: A police helicopter was expensive, loud and rare. A drone network is cheap, quiet and always on. The same tool that finds a missing child in minutes can, with a policy change, watch a whole neighborhood all day.
 players:
   - type: DFR and police drones
     who: Skydio, Flock Safety (Aerodome), BRINC, Paladin, Axon (Dedrone, Sky-Hero), Skyfire, Motorola; DJI (Chinese, now restricted for new models)
@@ -670,11 +670,11 @@ case_studies:
     pittsburgh: false
     fields:
       - label: What was deployed, where
-        text: drones launched from rooftops to 911 calls across the city, starting in 2018, the first program of its kind.
+        text: Drones launched from rooftops to 911 calls across the city, starting in 2018, the first program of its kind.
       - label: What happened (good)
-        text: faster eyes on scenes, better information before officers arrive, some calls resolved without sending officers. It became the national model.
+        text: Faster eyes on scenes, better information before officers arrive, some calls resolved without sending officers. It became the national model.
       - label: What happened (bad)
-        text: the department refused to release drone video; a local newspaper sued and won access in August 2025.
+        text: The department refused to release drone video; a local newspaper sued and won access in August 2025.
       - label: Lessons
         text: Write the flight and retention policy before launch, and plan for public records requests from day one.
     sources:
@@ -682,53 +682,53 @@ case_studies:
       - s-eff-hundreds-of-dfr-programs-july-2026
     pin_id: p-chula-vista-ca
   - id: c-san-francisco-and-dallas-robots-and-leth
-    title: robots and lethal force
+    title: Robots and lethal force
     place: San Francisco and Dallas
     kind: case
     pittsburgh: false
     fields:
       - label: What
-        text: in Dallas (2016) police strapped explosives to a bomb robot to kill a sniper who had killed five officers. In San Francisco (Nov 29, 2022) supervisors approved a policy, required under California's AB 481, allowing robots as a deadly force option in extreme cases.
+        text: In Dallas (2016) police strapped explosives to a bomb robot to kill a sniper who had killed five officers. In San Francisco (Nov 29, 2022) supervisors approved a policy, required under California's AB 481, allowing robots as a deadly force option in extreme cases.
       - label: What happened
-        text: national backlash. A week later SF supervisors reversed and explicitly banned lethal robot use; a later vote was 10-1. SFPD said it had never used the option in 11 years. Oakland dropped a plan to arm robots with shotguns.
+        text: National backlash. A week later SF supervisors reversed and explicitly banned lethal robot use; a later vote was 10-1. SFPD said it had never used the option in 11 years. Oakland dropped a plan to arm robots with shotguns.
       - label: What changed
-        text: it set the template for bans now pending in NYC (Asimov Act, 2026) and state bills. Boston Dynamics backs bans on weaponizing robots.
+        text: It set the template for bans now pending in NYC (Asimov Act, 2026) and state bills. Boston Dynamics backs bans on weaponizing robots.
       - label: Lessons
-        text: decide the force question in public before a crisis, not during one. The Dallas decision was made in hours with no policy.
+        text: Decide the force question in public before a crisis, not during one. The Dallas decision was made in hours with no policy.
     sources:
       - s-fortune-sf-bans-killer-robots
       - s-cbs-sf-10-1-vote
     pin_id: p-san-francisco-ca
   - id: c-la-palisades-fire-a-single-drone-grounds
-    title: a single drone grounds a firefighting plane
+    title: A single drone grounds a firefighting plane
     place: LA Palisades fire
     kind: black_swan
     pittsburgh: false
     fields:
       - label: What
-        text: on Jan 9, 2025 a hobbyist launched a drone from a Santa Monica parking garage to film the fire, lost sight of it, and it hit a Quebec-owned Super Scooper.
+        text: On Jan 9, 2025 a hobbyist launched a drone from a Santa Monica parking garage to film the fire, lost sight of it, and it hit a Quebec-owned Super Scooper.
       - label: Impact
-        text: a hole in the wing; the plane, one of two Super Scoopers on the fire, was out for several days during one of the most destructive fires in California history.
+        text: A hole in the wing; the plane, one of two Super Scoopers on the fire, was out for several days during one of the most destructive fires in California history.
       - label: Response
-        text: federal charges, guilty plea, about $65K restitution.
+        text: Federal charges, guilty plea, about $65K restitution.
       - label: Lessons
-        text: as airspace fills with DFR, delivery and hobby drones, disasters need enforced temporary flight restrictions, detection, and now counter-drone authority. Cities should plan airspace management into emergency plans.
+        text: As airspace fills with DFR, delivery and hobby drones, disasters need enforced temporary flight restrictions, detection, and now counter-drone authority. Cities should plan airspace management into emergency plans.
     sources:
       - s-us-attorney-cdca-super-scooper-drone-ple
       - s-abc7-super-scooper-details
     pin_id: p-los-angeles-ca
   - id: c-world-cup-2026-cities-get-counter-drone
-    title: cities get counter-drone authority
+    title: Cities get counter-drone authority
     place: World Cup 2026
     kind: case
     pittsburgh: false
     fields:
       - label: What
-        text: until December 2025, no state or local officer could legally take down a drone. The Safer Skies Act in the FY2026 defense bill changed that for trained officers protecting events and facilities.
+        text: Until December 2025, no state or local officer could legally take down a drone. The Safer Skies Act in the FY2026 defense bill changed that for trained officers protecting events and facilities.
       - label: What happened
-        text: the FBI trained officers from host cities; about 60 state and local officers had authority for the tournament; DOJ and DHS issued an interim rule effective July 1, 2026 after incidents near events. Stadiums ran "zero tolerance" for drones.
+        text: The FBI trained officers from host cities; about 60 state and local officers had authority for the tournament; DOJ and DHS issued an interim rule effective July 1, 2026 after incidents near events. Stadiums ran "zero tolerance" for drones.
       - label: Lessons
-        text: authority arrived faster than the rulebook. Cities now have to decide who in their department holds this power, how it's logged, and how to avoid knocking out lawful drones or communications.
+        text: Authority arrived faster than the rulebook. Cities now have to decide who in their department holds this power, how it's logged, and how to avoid knocking out lawful drones or communications.
     sources:
       - s-route-fifty-ndaa-counter-drone-authority
       - s-csis-counter-drone-defense-and-the-world
@@ -736,7 +736,7 @@ case_studies:
       - s-ny1-ap-zero-tolerance-for-drones-at-worl
     pin_id: p-kansas-city-mo
   - id: c-ukraine-robots-sent-in-first-to-protect
-    title: robots sent in first to protect rescuers
+    title: Robots sent in first to protect rescuers
     place: Ukraine
     kind: international
     pittsburgh: false
@@ -746,7 +746,7 @@ case_studies:
       - label: Why
         text: Russian forces have attacked emergency crews more than 400 times since the full-scale invasion, killing at least 43, often with "double-tap" strikes.
       - label: Lessons
-        text: the same robots move between military and civilian rescue roles. US cities are unlikely to face strikes, but the model (robot goes first into an unstable or hazardous scene) applies to building collapses, chemical spills and active shooter scenes.
+        text: The same robots move between military and civilian rescue roles. US cities are unlikely to face strikes, but the model (robot goes first into an unstable or hazardous scene) applies to building collapses, chemical spills and active shooter scenes.
     sources:
       - s-kyiv-post-state-emergency-service-termit
       - s-ukrainska-pravda-100-000-ground-robot-mi
@@ -1008,12 +1008,12 @@ scenarios:
     city_action: Write the force question into law now; create community oversight with real power; pool resources with nearby towns
 war_games:
   - id: w-wildfire-with-dfr-news-delivery-and-hobb
-    title: wildfire with DFR, news, delivery and hobby drones in the same sky
+    title: Wildfire with DFR, news, delivery and hobby drones in the same sky
   - id: w-a-vendor-update-or-gps-jamming-grounds-e
-    title: a vendor update or GPS jamming grounds every DFR drone during a mass shooting search
+    title: A vendor update or GPS jamming grounds every DFR drone during a mass shooting search
   - id: w-a-council-debate-on-arming-a-robot-after
-    title: a council debate on arming a robot after an officer is killed.
-recommendation_candidate: 'a shared "public safety robotics charter" cities adopt together: no weapons on robots, published flight logs, short default retention, AI analytics only with council approval, and a mutual-aid airspace plan for disasters. Joining cities could pool counter-drone capacity and replacement drone purchasing.'
+    title: A council debate on arming a robot after an officer is killed.
+recommendation_candidate: 'A shared "public safety robotics charter" cities adopt together: no weapons on robots, published flight logs, short default retention, AI analytics only with council approval, and a mutual-aid airspace plan for disasters. Joining cities could pool counter-drone capacity and replacement drone purchasing.'
 sources:
   - id: s-nist-response-robots
     publisher: NIST
@@ -1092,7 +1092,7 @@ sources:
     url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5
   - id: s-eff-hundreds-of-dfr-programs-july-2026
     publisher: EFF
-    title: hundreds of DFR programs (July 2026)
+    title: Hundreds of DFR programs (July 2026)
     url: https://www.eff.org/deeplinks/2026/07/hundreds-drone-first-responder-programs-could-soon-be-launched-across-country
     published: 2026-07
   - id: s-dronexl-faa-dfr-waiver-list
@@ -1111,7 +1111,7 @@ sources:
     published: 2026-04-28
   - id: s-investigatetv-wcax-police-drone-programs
     publisher: InvestigateTV / WCAX
-    title: police drone programs and Chula Vista records case
+    title: Police drone programs and Chula Vista records case
     url: https://www.wcax.com/2026/02/06/police-drone-programs-expand-first-responder-tool-raising-privacy-concerns-some/
     published: 2026-02-06
   - id: s-dronexl-sonoma-county-aclu-lawsuit
@@ -1130,7 +1130,7 @@ sources:
     published: 2026-01
   - id: s-csis-counter-drone-defense-and-the-world
     publisher: CSIS
-    title: counter-drone defense and the World Cup
+    title: Counter-drone defense and the World Cup
     url: https://www.csis.org/analysis/playbook-or-rental-us-counter-drone-defense-and-2026-world-cup
   - id: s-bloomberg-government-doj-dhs-counter-dro
     publisher: Bloomberg Government
@@ -1138,7 +1138,7 @@ sources:
     url: https://news.bloomberglaw.com/bloomberg-government-news/dhs-doj-issue-counter-drone-rule-as-world-cup-spotlights-danger
   - id: s-ny1-ap-zero-tolerance-for-drones-at-worl
     publisher: NY1/AP
-    title: zero tolerance for drones at World Cup
+    title: Zero tolerance for drones at World Cup
     url: https://ny1.com/nyc/all-boroughs/ap-top-news/2026/06/10/at-world-cup-stadiums-there-will-be-zero-tolerance-for-drones-because-of-the-threat-they-pose
     published: 2026-06-10
   - id: s-dronexl-fcc-bans-foreign-drones
@@ -1202,7 +1202,7 @@ sources:
     published: 2026-08-24
   - id: s-ukrinform-robot-dog-for-sappers-in-kyiv
     publisher: Ukrinform
-    title: robot dog for sappers in Kyiv region
+    title: Robot dog for sappers in Kyiv region
     url: https://www.ukrinform.net/rubric-ato/4029516-cuttingedge-robotic-dog-to-assist-sappers-in-kyiv-region.html
   - id: s-ieee-spectrum-unitree-robot-exploit
     publisher: IEEE Spectrum

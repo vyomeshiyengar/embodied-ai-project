@@ -2,7 +2,7 @@
 # Curate sources in scripts/source-maps/07.mjs, then re-run. Do not invent facts.
 id: "07"
 slug: environmental-monitoring
-name: Environmental Monitoring
+name: Environmental monitoring
 short_name: Environment
 owner: Maryam
 status: partial
@@ -11,7 +11,7 @@ source_doc:
   path: docs/research/sectors/07-environmental-monitoring.md
   drive_url: https://docs.google.com/document/d/1-y8_1V4efKtLMZxPOTpuhSndlJECMlOo6u3T2i-Bkmk/edit
 liable_to_change: EU AI Act high-risk dates, the IMO autonomous-ship rules, FAA BVLOS rule status, and each city's current programme
-one_liner: null
+one_liner: Null
 sector_description: "Drones, rovers, and robotic boats that monitor pollution, water, floods, and wildfire risks."
 overview:
   definition: "Environmental monitoring covers drones, rovers, robotic boats, and mobile sensors that measure conditions such as air quality, water pollution, heat, and flood or wildfire risks. They help collect readings in places fixed sensors cannot reach."
@@ -21,7 +21,7 @@ overview:
     - "Uses include finding gas leaks, monitoring water, and detecting wildfire risks."
     - "Low-cost sensor readings usually need further checks before they support official enforcement decisions."
   why_it_matters: "Cities need reliable local data without creating new privacy, wildlife, or neighborhood-coverage problems."
-  core_shift: null
+  core_shift: Null
 players: []
 terms:
   - term: UAS / UAV / drone
@@ -892,7 +892,7 @@ places:
     sources: []
 scenarios: []
 war_games: []
-recommendation_candidate: null
+recommendation_candidate: Null
 sources:
   - id: s-faa-part107
     publisher: FAA
