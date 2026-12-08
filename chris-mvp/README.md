@@ -55,4 +55,4 @@ docs/                  research added for team review; app-guide.md (how each pa
 
 ## Credits and license
 - **3D world:** Vyomesh Iyengar's design from his MVP (`../vyomesh-mvp/`), adapted to this site's colors and content.
-- **License:** Apache 2.0 (`LICENSE`). Libraries and data: `THIRD_PARTY_NOTICES.md`. Map data © OpenStreetMap contributors, © OpenMapTiles; tiles by OpenFreeMap.
+- **License:** code under Apache 2.0 (`LICENSE`); written content (sector YAML, toolkit text, glossary, docs) under CC BY 4.0 (`../LICENSE-CONTENT.md`). Libraries and data: `THIRD_PARTY_NOTICES.md`. Map data © OpenStreetMap contributors, © OpenMapTiles; tiles by OpenFreeMap.
