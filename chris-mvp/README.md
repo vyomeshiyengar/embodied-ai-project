@@ -56,8 +56,3 @@ docs/                  research added for team review; app-guide.md (how each pa
 ## Credits and license
 - **3D world:** Vyomesh Iyengar's design from his MVP (`../vyomesh-mvp/`), adapted to this site's colors and content.
 - **License:** Apache 2.0 (`LICENSE`). Libraries and data: `THIRD_PARTY_NOTICES.md`. Map data © OpenStreetMap contributors, © OpenMapTiles; tiles by OpenFreeMap.
-- **AI use** (course policy):
-  - The site was written with Claude Code (Anthropic) from plans reviewed and approved by Chris, and tested by the team.
-  - Sector content was turned into data by a script that copies text from the team's research docs; rows without a matched source show "Source pending".
-  - The global cases, global regulations and toolkit examples were researched with Claude Code, each with a cited source, and are pending team review.
-  - The team's user research synthesis was not done with AI.
