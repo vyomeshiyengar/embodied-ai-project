@@ -56,7 +56,7 @@ const typeName = new Map(s.types.map((t) => [t.id, t.name] as const));
             {g.risks.map((r, i) => (
               <button role="tab" id={`tab-${r.id}`} aria-controls={`panel-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-types={r.all_types ? '*' : r.type_ids.join(' ')}>
                 <span class="rt">{r.title}</span>
-                <span class="mini">How likely: {r.likelihood ?? 'not rated'} · How serious: {r.severity ?? 'not rated'}</span>
+                <span class="mini">How likely: {r.likelihood ?? 'not rated'}<br>How serious: {r.severity ?? 'not rated'}</span>
               </button>
             ))}
           </div>

@@ -13,10 +13,11 @@ const sections = [
 const sectors = fs.readdirSync(contentDir).filter((f) => f.endsWith('.yaml')).sort().map((file) =>
   YAML.parse(fs.readFileSync(new URL(file, contentDir), 'utf8')));
 const toolkit = JSON.parse(fs.readFileSync(new URL('../src/data/toolkit.json', import.meta.url), 'utf8'));
+const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const lines = [
   '# Editorial fact-check inventory',
   '',
-  'Generated from the current `chris-mvp` content on November 29, 2026. This is an editorial status report, not a claim that every linked source has been independently replicated.',
+  `Generated from the current \`chris-mvp\` content on ${today}. This is an editorial status report, not a claim that every linked source has been independently replicated.`,
   '',
 ];
 const flagged = [];
