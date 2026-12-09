@@ -24,7 +24,9 @@ test('toolkit: the cycle filters tools, a tool shows its sources, and ?tool= dee
   const detail = page.locator('#tool-roll-back');
   await expect(detail).toBeVisible();
   await expect(detail.locator('.srcs a').first()).toHaveAttribute('href', /^https:\/\//);
-  await expect(detail.locator('.chip.review')).toHaveText('Pending team review');
+  // Review tags were cleared after the team fact-check; any that come back must keep this wording.
+  const tag = detail.locator('.chip.review');
+  if (await tag.count()) await expect(tag).toHaveText('Pending team review');
   await expect(page).toHaveURL(/\?tool=roll-back$/);
   // Status filter: the team's proposals.
   await page.locator('[data-fstep="2"]').click();
@@ -45,7 +47,7 @@ test('old Recommendations page redirects to the Toolkit', async ({ page }) => {
   await expect(page).toHaveURL(/\/toolkit\/$/);
 });
 
-test('regulations: a Global layer with sourced rules tagged for review', async ({ page }) => {
+test('regulations: a Global layer with sourced rules', async ({ page }) => {
   await page.goto('/sectors/urban-logistics-delivery/regulations/', { waitUntil: 'load' });
   const tab = page.locator('#tab-international');
   await expect(tab).toContainText('Global');
@@ -53,7 +55,7 @@ test('regulations: a Global layer with sourced rules tagged for review', async (
   const panel = page.locator('#panel-international');
   await expect(panel).toBeVisible();
   await expect(panel.locator('.rule')).not.toHaveCount(0);
-  await expect(panel.locator('.chip.review').first()).toHaveText('Pending team review');
+  await expect(panel.locator('.rule a.src').first()).toHaveAttribute('href', /^https:\/\//);
   await expect(panel.locator('.where').first()).not.toBeEmpty();
 });
 
