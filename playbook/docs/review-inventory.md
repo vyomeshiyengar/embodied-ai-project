@@ -1,6 +1,6 @@
 # Editorial fact-check inventory
 
-Generated from the current `chris-mvp` content on December 9, 2026. This is an editorial status report, not a claim that every linked source has been independently replicated.
+Generated from the current `playbook` content on December 9, 2026. This is an editorial status report, not a claim that every linked source has been independently replicated.
 
 ## Explicit review labels
 

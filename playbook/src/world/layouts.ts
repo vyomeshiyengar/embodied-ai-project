@@ -1,6 +1,6 @@
 /**
  * Builds the 3D world for a sector's Overview from our sourced types, in Vyomesh Iyengar's scene format
- * (src/world/, ported from vyomesh-mvp). Runs at build time, so only the slim world data reaches the page.
+ * (src/world/, ported from prototype-v1). Runs at build time, so only the slim world data reaches the page.
  *
  * - Sectors Vyomesh laid out (01, 05, 06, 08, 09) keep his landscape: ground, roads, theme and zones.
  *   Each of our types goes to the zone where his matching machine stands, or a zone of the same kind.

@@ -19,4 +19,4 @@ Black Swan's own code is under the Apache License 2.0 (see `LICENSE`). It uses t
 The 3D scenes are built from code. The Welcome backdrop is in `src/scenes/`; scene posters in `public/posters/` are rendered from that code by `scripts/render-posters.mjs`.
 
 ## 3D world on the Overview (Vyomesh Iyengar's MVP)
-`src/world/` is ported from Vyomesh Iyengar's MVP in this repository (`vyomesh-mvp/src/components/world/` and the scene layouts in `vyomesh-mvp/src/data/departments/`). Changes: EACP colors and fonts, our sourced technology types placed in his scenes, labels only for zones in use, and a tile layout for sectors he had not laid out.
+`src/world/` is ported from Vyomesh Iyengar's MVP in this repository (`prototype-v1/src/components/world/` and the scene layouts in `prototype-v1/src/data/departments/`). Changes: EACP colors and fonts, our sourced technology types placed in his scenes, labels only for zones in use, and a tile layout for sectors he had not laid out.

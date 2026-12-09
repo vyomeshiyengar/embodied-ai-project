@@ -14,7 +14,7 @@
 - `/about/`: who made it, how facts are sourced, open source and access.
 
 ## The 3D world (`src/world/`)
-- `CityWorld.tsx`, `Landscape.tsx`, `ZoneTile.tsx`, `models.tsx` and `schema.ts` come from Vyomesh's MVP (`vyomesh-mvp/src/components/world/`). They are low-poly scenes built from three.js primitives, with no model files.
+- `CityWorld.tsx`, `Landscape.tsx`, `ZoneTile.tsx`, `models.tsx` and `schema.ts` come from Vyomesh's MVP (`prototype-v1/src/components/world/`). They are low-poly scenes built from three.js primitives, with no model files.
 - `layouts.ts` builds each sector's world at build time:
   - **Sectors 01, 05, 06, 08, 09:** Vyomesh's scene layouts (`departments/*.json`: ground, roads, zones, where his machines stand).
   - **Other sectors:** a connected city landscape sized for their technologies.
@@ -36,7 +36,7 @@
 Items without a linked source show "Source pending". `npm run build:strict` leaves them out, for tests with officials.
 
 ## Deploy
-Static output in `dist/`. Vercel settings are in `vercel.json` (Root Directory `chris-mvp`); any static host works. To host under a sub-path, build with `BASE_PATH=/eacp/ npm run build`.
+Static output in `dist/`. Vercel settings are in `vercel.json` (Root Directory `playbook`); any static host works. To host under a sub-path, build with `BASE_PATH=/eacp/ npm run build`.
 
 ## Accessibility
 - **Target:** WCAG 2.2 AA.

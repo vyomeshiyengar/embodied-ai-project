@@ -3,7 +3,7 @@
  * Release check: fails if anything that must not go public is present.
  * - docs/research/interviews/ must not exist in the repo being published.
  * - Nothing in the app folder may reference interview notes or interview codes.
- * Works wherever the app folder sits (prototype/ here, chris-mvp/ in the team repo).
+ * Works wherever the app folder sits (prototype/ in the research repo, playbook/ here).
  * Run before making the repo public or handing it off. While the repo is private, a failure is expected.
  */
 import fs from 'node:fs';
