@@ -23,7 +23,7 @@ Static site: Astro, TypeScript, plain CSS, React Three Fiber for the 3D world, M
 Needs Node.js 22 (see `.nvmrc`).
 
 ```bash
-cd chris-mvp
+cd playbook
 npm ci
 npm run dev          # http://localhost:4321
 ```
@@ -39,7 +39,7 @@ npm run content:review            # refresh docs/review-inventory.md after editi
 ```
 
 ## Deploy on Vercel
-Import this repository with **Root Directory** `chris-mvp`. Settings come from `chris-mvp/vercel.json` (Astro, `npm ci`, `npm run build`, output `dist`). No environment variables are needed. Turn on "skip deployments when there are no changes to the root directory" so commits to `vyomesh-mvp/` don't rebuild this site.
+Import this repository with **Root Directory** `playbook`. Settings come from `playbook/vercel.json` (Astro, `npm ci`, `npm run build`, output `dist`). No environment variables are needed. Turn on "skip deployments when there are no changes to the root directory" so commits to `prototype-v1/` don't rebuild this site.
 
 ## Folder map
 ```
@@ -55,5 +55,5 @@ docs/                  research notes; app-guide.md (how each part works); revie
 ```
 
 ## Credits and license
-- **3D world:** Vyomesh Iyengar's design from his MVP (`../vyomesh-mvp/`), adapted to this site's colors and content.
+- **3D world:** Vyomesh Iyengar's design from his MVP (`../prototype-v1/`), adapted to this site's colors and content.
 - **License:** code under Apache 2.0 (`LICENSE`); written content (sector YAML, toolkit text, glossary, docs) under CC BY 4.0 (`../LICENSE-CONTENT.md`). Libraries and data: `THIRD_PARTY_NOTICES.md`. Map data © OpenStreetMap contributors, © OpenMapTiles; tiles by OpenFreeMap.

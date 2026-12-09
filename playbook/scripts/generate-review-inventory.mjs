@@ -17,7 +17,7 @@ const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'nume
 const lines = [
   '# Editorial fact-check inventory',
   '',
-  `Generated from the current \`chris-mvp\` content on ${today}. This is an editorial status report, not a claim that every linked source has been independently replicated.`,
+  `Generated from the current \`playbook\` content on ${today}. This is an editorial status report, not a claim that every linked source has been independently replicated.`,
   '',
 ];
 const flagged = [];

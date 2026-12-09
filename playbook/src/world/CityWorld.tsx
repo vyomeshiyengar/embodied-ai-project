@@ -1,7 +1,7 @@
 /**
  * The Types world: zones become diorama tiles; each type becomes a clickable model on its zone.
  * Layout is computed from data, so any department renders without changes here.
- * Ported from Vyomesh Iyengar's MVP (vyomesh-mvp/src/components/world/CityWorld.tsx). EACP changes:
+ * Ported from Vyomesh Iyengar's MVP (prototype-v1/src/components/world/CityWorld.tsx). EACP changes:
  * takes the slim WorldDept built by layouts.ts, and labels only the zones that hold a technology.
  */
 import { useMemo, useRef, useEffect } from 'react';
