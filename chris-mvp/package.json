@@ -19,6 +19,7 @@
     "check": "astro check",
     "test": "playwright test --trace off",
     "content:report": "node scripts/content-report.mjs",
+    "content:review": "node scripts/generate-review-inventory.mjs",
     "check:public": "node scripts/check-public.mjs",
     "posters": "node scripts/render-posters.mjs"
   },

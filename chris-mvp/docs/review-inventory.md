@@ -1,6 +1,6 @@
 # Editorial fact-check inventory
 
-Generated from the current `chris-mvp` content on November 29, 2026. This is an editorial status report, not a claim that every linked source has been independently replicated.
+Generated from the current `chris-mvp` content on December 9, 2026. This is an editorial status report, not a claim that every linked source has been independently replicated.
 
 ## Explicit review labels
 
@@ -19,19 +19,19 @@ The four explicit “Fact-check pending” entries and the 47 “Pending team re
 
 ## What remains unverified
 
-### 01 Autonomous Mobility (1)
+### 01 Autonomous mobility (1)
 
 #### Risks (1)
 
 - [Mass-casualty misuse](https://cmu-embodied-ai.vercel.app/sectors/autonomous-mobility/risks/) — Scenario or likelihood has not been tied to a documented case or study. `r01-b-mass-casualty-misuse-vehicle-used-to`
 
-### 02 Public Safety & Emergency Response (1)
+### 02 Public safety & emergency response (1)
 
 #### Risks (1)
 
 - [Small-agency capacity gap](https://cmu-embodied-ai.vercel.app/sectors/public-safety/risks/) — Scenario or likelihood has not been tied to a documented case or study. `r02-l-small-agency-capacity-gap`
 
-### 03 Infrastructure Inspection & Maintenance (18)
+### 03 Infrastructure inspection & maintenance (18)
 
 #### Risks (18)
 
@@ -54,7 +54,7 @@ The four explicit “Fact-check pending” entries and the 47 “Pending team re
 - [Dual use: inspection drones used for hostile reconnaissance or to carry payloads over critical sites](https://cmu-embodied-ai.vercel.app/sectors/infrastructure-inspection/risks/) — Scenario or likelihood has not been tied to a documented case or study. `r03-b-dual-use-inspection-drones-used-for`
 - [System-wide shut down](https://cmu-embodied-ai.vercel.app/sectors/infrastructure-inspection/risks/) — Scenario or likelihood has not been tied to a documented case or study. `r03-l-system-wide-shut-down`
 
-### 07 Environmental Monitoring (15)
+### 07 Environmental monitoring (15)
 
 #### Risks (15)
 
@@ -74,7 +74,7 @@ The four explicit “Fact-check pending” entries and the 47 “Pending team re
 - [Job and skill loss among field technicians; dependence on vendors for data](https://cmu-embodied-ai.vercel.app/sectors/environmental-monitoring/risks/) — Scenario or likelihood has not been tied to a documented case or study. `r07-l-job-and-skill-loss-among-field-techn`
 - [Extreme heat, smoke, wind and ice degrade sensors and batteries at the moments of greatest need](https://cmu-embodied-ai.vercel.app/sectors/environmental-monitoring/risks/) — Scenario or likelihood has not been tied to a documented case or study. `r07-l-extreme-heat-smoke-wind-and-ice-degr`
 
-### 10 Smart Buildings & Municipal Facilities (1)
+### 10 Smart buildings & municipal facilities (1)
 
 #### Risks (1)
 

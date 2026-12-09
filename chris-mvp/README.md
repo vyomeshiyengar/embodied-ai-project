@@ -1,4 +1,4 @@
-# Embodied AI City Playbook (EACP): team MVP
+# Embodied AI City Playbook (EACP): the live playbook
 
 A web playbook that gives city staff a shared mental model of embodied AI (robots, drones, autonomous vehicles) across 10 city sectors: which technologies exist, likely and black swan risks, which regulations apply around the world, and documented cases on a map. Built by the CMU Heinz Policy Innovation Lab team for the Bloomberg Center for Government Excellence (GovEx).
 
@@ -15,9 +15,9 @@ Static site: Astro, TypeScript, plain CSS, React Three Fiber for the 3D world, M
 - **Toolkit:** the team's mental model as a cycle (Understand the tech; Assess risks and reversibility; Run a small time-boxed experiment; Decide, adapt or roll back), then tools cities have used or are piloting, with sources, and the team's three proposals.
 - **Map:** every documented case worldwide.
 - **Glossary:** every term from the research. Terms used anywhere in the site show their definition on hover or focus.
-- **About:** sources, dates and AI use.
+- **About:** who made it, how facts are sourced, and the open-source licenses.
 
-**What's real and what isn't:** every fact shows a source and an "as of" date. The 3D world is illustrative. Items found through web research for team review are tagged "Pending team review" (`docs/global-cases.md`, `docs/global-regulations.md`, `docs/toolkit.md`).
+**What's real and what isn't:** every fact shows a source and an "as of" date. The 3D world is illustrative. The research behind the global cases, global rules and toolkit is in `docs/global-cases.md`, `docs/global-regulations.md` and `docs/toolkit.md`; `docs/review-inventory.md` lists what is still unverified.
 
 ## Run it
 Needs Node.js 22 (see `.nvmrc`).
@@ -35,6 +35,7 @@ npm run build
 npx playwright install chromium   # first time only
 npm test                          # pages, axe accessibility checks, flows, Overview 3D world, Toolkit, map
 npm run check:public              # no interview notes or codes in the app
+npm run content:review            # refresh docs/review-inventory.md after editing content
 ```
 
 ## Deploy on Vercel
@@ -50,7 +51,7 @@ src/lib/, src/scripts/ data, map, tooltips, glossary hovers, page scripts
 src/styles/tokens.css  colors, fonts and spacing in one place
 scripts/               reports, release check, static server
 tests/                 Playwright + axe
-docs/                  research added for team review; app-guide.md (how each part works)
+docs/                  research notes; app-guide.md (how each part works); review-inventory.md (what is unverified)
 ```
 
 ## Credits and license

@@ -1,5 +1,7 @@
 # Physical AI in Cities — prototype v0.1
 
+> **Reference only.** This is the team's first prototype (five sectors). The live playbook is in [`../chris-mvp/`](../chris-mvp/), which reuses its 3D world.
+
 Interactive explorer for how physical/embodied AI shows up in city departments.
 Pick a department, then move through four tabs:
 
