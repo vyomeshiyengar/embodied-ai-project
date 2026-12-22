@@ -10,7 +10,6 @@ import Level from '../../../components/Level.astro';
 import Sources from '../../../components/Sources.astro';
 import { sectors, type Sector, type Risk } from '../../../lib/content';
 import { byConcern } from '../../../lib/rank';
-import { atTheTable, riskPeopleKeys } from '../../../lib/people';
 
 export function getStaticPaths() {
   return sectors.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -26,8 +25,6 @@ const first = groups[0]?.key ?? (hasOutlook ? 'outlook' : '');
 const applies = (r: Risk, typeId: string) => r.all_types || r.type_ids.includes(typeId);
 const techs = s.risks.length ? s.types.map((t) => ({ ...t, n: s.risks.filter((r) => applies(r, t.id)).length })).filter((t) => t.n > 0) : [];
 const typeName = new Map(s.types.map((t) => [t.id, t.name] as const));
-// Names for the people filter (?who=), from the Overview's Who's at the table.
-const whoNames = Object.fromEntries(atTheTable(s).groups.flatMap((g) => g.people.map((p) => [p.key, p.term])));
 ---
 <Base title={`Risks: ${s.name}`} sector={s.slug} sectorPage="risks">
   <SectorFlow sector={s} step="risks" title="Risks" />
@@ -50,7 +47,6 @@ const whoNames = Object.fromEntries(atTheTable(s).groups.flatMap((g) => g.people
         <p class="visually-hidden" aria-live="polite" data-tf-status></p>
       </div>
     )}
-    <p class="whofilter" data-whofilter data-who-names={JSON.stringify(whoNames)} hidden><span>Showing risks that name <strong data-who-name></strong>.</span> <button type="button" class="btn secondary small" data-who-clear>Show all risks</button></p>
     {groups.length > 0 && <p class="legend small muted">The ratings below describe <strong>how likely</strong> a risk is and <strong>how serious</strong> its impact could be. They are the research team's judgment, not statistical estimates.</p>}
 
     {groups.map((g) => {
@@ -58,7 +54,7 @@ const whoNames = Object.fromEntries(atTheTable(s).groups.flatMap((g) => g.people
         <section role="tabpanel" id={`panel-${g.key}`} aria-labelledby={`tab-${g.key}`} hidden={g.key !== first} class="rp">
           <div class="cats cards" role="tablist" aria-label={`${g.label} risks`} data-switch data-fade>
             {g.risks.map((r, i) => (
-              <button role="tab" id={`tab-${r.id}`} aria-controls={`panel-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-types={r.all_types ? '*' : r.type_ids.join(' ')} data-people={riskPeopleKeys(r).join('|')}>
+              <button role="tab" id={`tab-${r.id}`} aria-controls={`panel-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-types={r.all_types ? '*' : r.type_ids.join(' ')}>
                 <span class="rt">{r.title}</span>
                 <span class="mini">How likely: {r.likelihood ?? 'not rated'}<br>How serious: {r.severity ?? 'not rated'}</span>
               </button>
@@ -134,18 +130,12 @@ const whoNames = Object.fromEntries(atTheTable(s).groups.flatMap((g) => g.people
   import { select } from '../../../scripts/switcher';
 
   function initTechFilter() {
-    const page = document.querySelector<HTMLElement>('.cats.cards')?.closest<HTMLElement>('.page');
-    if (!page || page.dataset.filterReady) return;
-    page.dataset.filterReady = '1';
     const box = document.querySelector<HTMLElement>('[data-techfilter]');
-    const chips = box ? [...box.querySelectorAll<HTMLButtonElement>('[data-tech]')] : [];
-    const status = box?.querySelector<HTMLElement>('[data-tf-status]');
-    const whoBar = document.querySelector<HTMLElement>('[data-whofilter]')!;
-    const whoNames: Record<string, string> = JSON.parse(whoBar.dataset.whoNames || '{}');
-    let tech = '';
-    let who = new URLSearchParams(location.search).get('who') || '';
-    if (who && !whoNames[who]) who = '';
-    const apply = () => {
+    if (!box || box.dataset.ready) return;
+    box.dataset.ready = '1';
+    const chips = [...box.querySelectorAll<HTMLButtonElement>('[data-tech]')];
+    const status = box.querySelector<HTMLElement>('[data-tf-status]')!;
+    const apply = (tech: string) => {
       chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.tech === tech)));
       let total = 0;
       document.querySelectorAll<HTMLElement>('.rp .cats.cards').forEach((list) => {
@@ -153,8 +143,7 @@ const whoNames = Object.fromEntries(atTheTable(s).groups.flatMap((g) => g.people
         let shown = 0;
         for (const t of tabs) {
           const types = (t.dataset.types || '').split(' ');
-          const people = (t.dataset.people || '').split('|');
-          const on = (!tech || types.includes('*') || types.includes(tech)) && (!who || people.includes(who));
+          const on = !tech || types.includes('*') || types.includes(tech);
           if (on && t.hidden) { t.classList.remove('in'); void t.offsetWidth; t.classList.add('in'); }
           t.hidden = !on;
           if (on) shown++;
@@ -172,32 +161,21 @@ const whoNames = Object.fromEntries(atTheTable(s).groups.flatMap((g) => g.people
         if (sel?.hidden && first) select(first);
       });
       window.dispatchEvent(new Event('resize')); // re-measure the sliding indicator
-      whoBar.hidden = !who;
-      if (who) whoBar.querySelector<HTMLElement>('[data-who-name]')!.textContent = whoNames[who];
       const name = chips.find((c) => c.dataset.tech === tech)?.firstChild?.textContent?.trim();
-      if (status) status.textContent = `${total} risks shown${name ? ` for ${name}` : ''}${who ? `, naming ${whoNames[who]}` : ''}.`;
+      status.textContent = `${total} risks shown for ${name}.`;
     };
-    chips.forEach((c) => c.addEventListener('click', () => { tech = c.dataset.tech || ''; apply(); }));
+    chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.tech || '')));
     document.querySelectorAll<HTMLButtonElement>('[data-tech-set]').forEach((b) => b.addEventListener('click', () => {
-      tech = b.dataset.techSet || '';
-      apply();
-      box?.scrollIntoView({ block: 'nearest', behavior: document.documentElement.dataset.motion === 'reduce' ? 'auto' : 'smooth' });
+      apply(b.dataset.techSet || '');
+      box.scrollIntoView({ block: 'nearest', behavior: document.documentElement.dataset.motion === 'reduce' ? 'auto' : 'smooth' });
       chips.find((c) => c.dataset.tech === b.dataset.techSet)?.focus();
     }));
-    whoBar.querySelector('[data-who-clear]')!.addEventListener('click', () => {
-      who = '';
-      const u = new URL(location.href); u.searchParams.delete('who'); history.replaceState(history.state, '', u);
-      apply();
-    });
-    // Hide the technology filter on the Looking ahead tab, where it does not apply.
-    if (box) {
-      const sync = () => { box.hidden = document.getElementById('tab-outlook')?.getAttribute('aria-selected') === 'true'; };
-      document.querySelector('.cats.big')?.addEventListener('switch', sync);
-      sync();
-    }
+    // Hide the filter on the Looking ahead tab, where it does not apply.
+    const sync = () => { box.hidden = document.getElementById('tab-outlook')?.getAttribute('aria-selected') === 'true'; };
+    document.querySelector('.cats.big')?.addEventListener('switch', sync);
+    sync();
     const want = new URLSearchParams(location.search).get('tech');
-    if (want && chips.some((c) => c.dataset.tech === want)) tech = want;
-    if (tech || who) apply();
+    if (want && chips.some((c) => c.dataset.tech === want)) apply(want);
   }
 
   // Previous / Next between the visible risks of the open group.
@@ -255,8 +233,6 @@ const whoNames = Object.fromEntries(atTheTable(s).groups.flatMap((g) => g.people
   .dhead .h3 { margin: 0 0 var(--sp-2); }
   .applies { margin: var(--sp-4) 0; }
   .applies .shared { margin: 0 0 var(--sp-2); }
-  .whofilter { margin: var(--sp-4) 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); background: var(--c-pending-bg); border: 1px solid #ecd88f; border-radius: var(--radius-sm); padding: var(--sp-2) var(--sp-3); }
-  .whofilter[hidden] { display: none; }
   .applies h3 { font: 700 var(--fs-sm) var(--font-sans); color: var(--c-ink); margin-bottom: var(--sp-2); }
   .applies ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
   .tchip { font: 600 var(--fs-xs) var(--font-sans); color: var(--c-heritage); background: #e8f1fb; border: 1px solid #c4d9f1; border-radius: var(--radius-pill); padding: 0 0.7rem; min-height: 30px; cursor: pointer; }

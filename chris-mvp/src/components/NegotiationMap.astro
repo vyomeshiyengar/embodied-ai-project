@@ -1,5 +1,5 @@
 ---
-/** Who you'll negotiate with: rules counted by level of authority, with the agencies, states and countries named. */
+/** Authorities involved: rules counted by level of authority, with the agencies, states and countries named. */
 import type { Sector } from '../lib/content';
 import { negotiation } from '../lib/negotiation';
 
@@ -8,7 +8,7 @@ const { s } = Astro.props;
 const n = negotiation(s);
 ---
 <section class="neg" aria-labelledby="neg-h">
-  <h2 id="neg-h" class="h3">Who you'll negotiate with</h2>
+  <h2 id="neg-h" class="h3">Authorities involved</h2>
   <ul role="list">
     {n.levels.map((l) => (
       <li class:list={{ none: !l.n }} data-level={l.key}>

@@ -9,10 +9,9 @@ import SectorFlow from '../../../components/SectorFlow.astro';
 import StepNav from '../../../components/StepNav.astro';
 import Sources from '../../../components/Sources.astro';
 import WorldIsland from '../../../world/WorldIsland.tsx';
-import LeaderBrief from '../../../components/LeaderBrief.astro';
-import AtTheTable from '../../../components/AtTheTable.astro';
+import Stakeholders from '../../../components/Stakeholders.astro';
 import { comesWith } from '../../../lib/families';
-import { href, sectorHref } from '../../../lib/url';
+import { sectorHref } from '../../../lib/url';
 import { worldFor } from '../../../world/layouts';
 import { sectors, type Sector } from '../../../lib/content';
 
@@ -30,7 +29,6 @@ const zoneOf = (id: string) => {
 <Base title={s.name} sector={s.slug} sectorPage="">
   <SectorFlow sector={s} step="overview" title={s.name} />
   <div class="container page">
-    <LeaderBrief s={s} />
     <section class="brief" aria-label="Sector overview">
       <p><strong>What it covers.</strong> {s.overview.definition}</p>
       {s.overview.summary && <p><strong>Current status.</strong> {s.overview.summary}</p>}
@@ -73,11 +71,10 @@ const zoneOf = (id: string) => {
                   const bySector = [...new Map(cw.elsewhere.map((m) => [m.sector.id, { sector: m.sector, first: m.type, n: cw.elsewhere.filter((x) => x.sector.id === m.sector.id).length }])).values()];
                   return (cw.here.length > 0 || bySector.length > 0) && (
                     <div class="comes" data-comes>
-                      <h4>Comes with</h4>
+                      <h4>Related technologies</h4>
                       {cw.here.length > 0 && <ul class="cw">{cw.here.map((o) => <li><button type="button" data-goto-type={o.id}>{o.name}</button></li>)}</ul>}
                       {bySector.length > 0 && (
-                        <p class="small">Also in {bySector.map((b, i) => <>{i > 0 && ', '}<a href={`${sectorHref(b.sector.slug)}?type=${encodeURIComponent(b.first.id)}`}>{b.sector.short_name} ({b.n})</a></>)}.{' '}
-                          <a href={`${href('/technologies/')}#fam-${cw.family.id}`}>All {cw.family.label.toLowerCase()}</a></p>
+                        <p class="small">Also used in {bySector.map((b, i) => <>{i > 0 && ', '}<a href={`${sectorHref(b.sector.slug)}?type=${encodeURIComponent(b.first.id)}`}>{b.sector.short_name} ({b.n})</a></>)}.</p>
                       )}
                     </div>
                   );
@@ -94,7 +91,7 @@ const zoneOf = (id: string) => {
         </div>
       </section>
     ) : <p class="muted">Technologies for this sector are still being written up.</p>}
-    <AtTheTable s={s} />
+    <Stakeholders s={s} />
   </div>
   <StepNav sector={s} step="overview" />
 </Base>
