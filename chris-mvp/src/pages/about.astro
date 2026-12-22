@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE_NAME } from '../lib/site';
+import { SITE_NAME, CORRECTION_URL } from '../lib/site';
 ---
 <Base title="About">
   <div class="container page">
@@ -19,6 +19,15 @@ import { SITE_NAME } from '../lib/site';
           <li>Map locations marked "approximate" are city centers, or a state or national capital for statewide and national entries.</li>
           <li>Likelihood and severity are the research team's judgment for a city with active deployments over the next few years, not statistical estimates.</li>
         </ul>
+      </section>
+      <section aria-labelledby="current-heading">
+        <h2 id="current-heading">How this stays current</h2>
+        <ul>
+          <li>Each sector shows the date its content was last checked, and the footer shows the newest one.</li>
+          <li>The repository keeps a review list of everything still waiting for a source (<code>docs/review-inventory.md</code>).</li>
+          <li>Spot something wrong or out of date? <a href={CORRECTION_URL} rel="noopener" target="_blank">Report a correction</a> on GitHub.</li>
+        </ul>
+        <p><strong>Cite this:</strong> CMU Heinz Policy Innovation Lab team (Iyengar, Mohammed, Oueis, Alixe), {SITE_NAME}, 2026. Written content under CC BY 4.0.</p>
       </section>
       <section aria-labelledby="open-heading">
         <h2 id="open-heading">Open source and access</h2>

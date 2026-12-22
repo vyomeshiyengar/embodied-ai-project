@@ -60,7 +60,7 @@ const typeName = new Map(s.types.map((t) => [t.id, t.name] as const));
               </button>
             ))}
           </div>
-          <p class="empty small muted" data-empty hidden>No {g.label.toLowerCase()} risks for this technology.</p>
+          <p class="empty small muted" data-empty hidden>No {g.label.toLowerCase()} risks match this filter.</p>
           <div class="layout">
             <div class="right">
               {g.risks.map((r, i) => (
@@ -90,6 +90,7 @@ const typeName = new Map(s.types.map((t) => [t.id, t.name] as const));
                   </dl>
                   <div class="applies">
                     <h3>Applies to</h3>
+                    {!r.all_types && r.type_ids.length > 1 && <p class="small muted shared">Shared across {r.type_ids.length} technologies in this sector.</p>}
                     {r.all_types ? <p class="small">Every technology in this sector.</p> : (
                       <ul>{r.type_ids.map((t) => <li><button type="button" class="tchip" data-tech-set={t}>{typeName.get(t)}</button></li>)}</ul>
                     )}
@@ -231,6 +232,7 @@ const typeName = new Map(s.types.map((t) => [t.id, t.name] as const));
   .dhead { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-3); flex-wrap: wrap; }
   .dhead .h3 { margin: 0 0 var(--sp-2); }
   .applies { margin: var(--sp-4) 0; }
+  .applies .shared { margin: 0 0 var(--sp-2); }
   .applies h3 { font: 700 var(--fs-sm) var(--font-sans); color: var(--c-ink); margin-bottom: var(--sp-2); }
   .applies ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
   .tchip { font: 600 var(--fs-xs) var(--font-sans); color: var(--c-heritage); background: #e8f1fb; border: 1px solid #c4d9f1; border-radius: var(--radius-pill); padding: 0 0.7rem; min-height: 30px; cursor: pointer; }

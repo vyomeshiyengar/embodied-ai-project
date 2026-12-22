@@ -4,7 +4,7 @@
 - `/` Welcome: the EACP wordmark over a 3D street, and **Start**.
 - `/playbook/` chooses a sector (`/explore/` redirects there).
 - **Sector steps** (`/sectors/<slug>/...`), with Back and Next at the bottom of each, and a breadcrumb that switches sector on the same step:
-  1. **Overview** (`/sectors/<slug>/`): a short summary (stage, up to three points, why it matters, who's involved), then **type cards** above the **3D world**, with a detail panel. Cards and world stay in step through two window events (`eacp-world-select`, `eacp-world-picked`). `?type=<id>` deep-links. Old `story/`, `types/` and `city/` URLs redirect here.
+  1. **Overview** (`/sectors/<slug>/`): a short summary (stage, up to three points, why it matters, who's involved), then **type cards** above the **3D world**, with a detail panel. Cards and world stay in step through two window events (`eacp-world-select`, `eacp-world-picked`). `?type=<id>` deep-links. Then **Stakeholders**: category cards above a 3D roundtable, with a detail panel (`?stakeholder=<key>` deep-links). Old `story/`, `types/` and `city/` URLs redirect here.
   2. **Risks:** Likely, Black swan, Looking ahead. Technology chips filter the risks, using `type_ids` set from `scripts/risk-types.mjs`, the team's reading of the research for sector owners to review. Risk cards across the top, the selected risk full width below.
   3. **Regulations:** layers Global (non-US), Federal, State, City and local, Standards, and Gaps.
   4. **On the map** (`/sectors/<slug>/map/`): the map locked to the sector, with a link to the full `/map/`.
@@ -20,6 +20,13 @@
   - **Other sectors:** a connected city landscape sized for their technologies.
   - **Our types:** each is mapped to one of his models by name (`KIND` table) and placed in a matching zone.
 - `WorldIsland.tsx` is the React island on the Overview. It loads when visible. Without WebGL it shows a short note, and the cards still work.
+
+## GovEx handoff feedback (Dec 2026)
+All of it is built from existing sourced fields; nothing new is written.
+- **Stakeholders** (`src/components/Stakeholders.astro`, `src/lib/people.ts`, scene in `src/world/Roundtable.tsx` and `StakeholderIsland.tsx`): the people each risk names (`who_affected`, `most_vulnerable`), split into short phrases and grouped into City government, Emergency services, Workforce and businesses, and Residents and communities by a keyword table (the team's reading; edit `RULES` and `NOT_PEOPLE` there). Players become Industry: operators and vendors. Each category's one-line description lives in `GROUPS`. The 3D roundtable is illustrative: one cluster of low-poly figures per category; hover for a preview, select (or pick a card) for the full list. Cards and scene stay in step through `eacp-stake-select` and `eacp-stake-picked`; the cards work without WebGL.
+- **Related technologies** (`src/lib/families.ts`): in each technology's panel, others of the same kind in this sector and in other sectors, grouped by the 3D world's `kindFor` mapping. Edit `FAMILY_OF` to regroup. Risks that apply to several technologies say "Shared across N technologies".
+- **Authorities involved** (`src/components/NegotiationMap.astro`, `src/lib/negotiation.ts`): rules counted by level, with the federal agencies, states and other countries their names mention. Top of the Regulations page.
+- **Trust signals:** the footer shows the newest sector "as of" date and a "Report a correction" link (a GitHub issue, `CORRECTION_URL` in `src/lib/site.ts`). About has "How this stays current" and "Cite this".
 
 ## Glossary hovers
 `src/scripts/glossary-hover.ts` marks the first use of each glossary term in each section of a page (each tab panel counts separately). Hover or focus shows the definition in the shared tooltip (`src/scripts/popover.ts`). Terms come from `/glossary-terms.json` (`src/lib/glossary.ts`). Headings, links, buttons, tabs and maps are skipped.

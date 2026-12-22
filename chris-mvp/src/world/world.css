@@ -14,3 +14,17 @@
 .zone-tag.dark { color: #fff; background: rgb(0 45 114 / 0.9); border-color: transparent; }
 .zone-tag.air { background: rgb(232 241 251 / 0.95); border-style: dashed; border-color: var(--c-spirit); }
 .item-tip { white-space: nowrap; font: 600 12px var(--font-sans); color: #fff; background: var(--c-heritage); padding: 5px 9px; border-radius: 7px; pointer-events: none; transform: translateY(-6px); }
+/* Stakeholder roundtable: a name tag over each group, and a tooltip listing who it includes. */
+.stake-tag { width: max-content; max-width: 170px; min-height: 28px; text-align: center; font: 600 12px/1.25 var(--font-sans); color: var(--c-heritage); background: rgb(255 255 255 / 0.95); border: 1px solid var(--c-line); padding: 5px 10px; border-radius: 999px; cursor: pointer; box-shadow: 0 1px 3px rgb(0 45 114 / 0.14); }
+.stake-tag:hover { border-color: var(--c-selected); }
+.stake-tag:focus-visible { outline: 2px solid var(--c-selected); outline-offset: 2px; }
+.stake-tag.active { background: var(--c-selected); color: #fff; border-color: var(--c-selected); }
+.stake-tip { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); width: 15rem; display: grid; gap: 3px; font: 500 12px/1.4 var(--font-sans); color: #fff; background: var(--c-heritage); padding: 8px 11px; border-radius: 8px; pointer-events: none; box-shadow: 0 4px 14px rgb(0 29 74 / 0.25); }
+.stake-tip strong { font-weight: 700; }
+.stake-label { position: relative; }
+.stake-tag .short { display: none; }
+@media (max-width: 700px) {
+  .stake-tag .long { display: none; }
+  .stake-tag .short { display: inline; }
+  .stake-tip { width: 12rem; }
+}

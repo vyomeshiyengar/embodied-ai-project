@@ -9,6 +9,9 @@ import SectorFlow from '../../../components/SectorFlow.astro';
 import StepNav from '../../../components/StepNav.astro';
 import Sources from '../../../components/Sources.astro';
 import WorldIsland from '../../../world/WorldIsland.tsx';
+import Stakeholders from '../../../components/Stakeholders.astro';
+import { comesWith } from '../../../lib/families';
+import { sectorHref } from '../../../lib/url';
 import { worldFor } from '../../../world/layouts';
 import { sectors, type Sector } from '../../../lib/content';
 
@@ -63,6 +66,19 @@ const zoneOf = (id: string) => {
                 {t.running_in && <div><h4>Examples</h4><p>{cap(t.running_in)}</p></div>}
                 {t.city_response && <div class="happened"><h4>What happened when adopted</h4><p>{cap(t.city_response)}</p></div>}
                 {t.progression && <div><h4>Where it is heading</h4><p>{cap(t.progression)}</p></div>}
+                {(() => {
+                  const cw = comesWith(s, t);
+                  const bySector = [...new Map(cw.elsewhere.map((m) => [m.sector.id, { sector: m.sector, first: m.type, n: cw.elsewhere.filter((x) => x.sector.id === m.sector.id).length }])).values()];
+                  return (cw.here.length > 0 || bySector.length > 0) && (
+                    <div class="comes" data-comes>
+                      <h4>Related technologies</h4>
+                      {cw.here.length > 0 && <ul class="cw">{cw.here.map((o) => <li><button type="button" data-goto-type={o.id}>{o.name}</button></li>)}</ul>}
+                      {bySector.length > 0 && (
+                        <p class="small">Also used in {bySector.map((b, i) => <>{i > 0 && ', '}<a href={`${sectorHref(b.sector.slug)}?type=${encodeURIComponent(b.first.id)}`}>{b.sector.short_name} ({b.n})</a></>)}.</p>
+                      )}
+                    </div>
+                  );
+                })()}
                 <Sources ids={t.sources} sector={s} unconfirmed={t.unconfirmed} compact />
                 <div class="nav">
                   <button type="button" class="btn secondary" data-step="-1">Previous</button>
@@ -75,6 +91,7 @@ const zoneOf = (id: string) => {
         </div>
       </section>
     ) : <p class="muted">Technologies for this sector are still being written up.</p>}
+    <Stakeholders s={s} />
   </div>
   <StepNav sector={s} step="overview" />
 </Base>
@@ -105,6 +122,8 @@ const zoneOf = (id: string) => {
       const t = e.target as HTMLElement;
       const card = t.closest<HTMLElement>('[data-type]');
       if (card) { show(card.dataset.type === current ? null : card.dataset.type!); return; }
+      const go = t.closest<HTMLElement>('[data-goto-type]');
+      if (go) { show(go.dataset.gotoType!); return; }
       const st = t.closest<HTMLElement>('[data-step]');
       if (st) { step(Number(st.dataset.step)); return; }
       if (t.closest('[data-tour]')) show(ids[0]);
@@ -151,5 +170,9 @@ const zoneOf = (id: string) => {
   .intro { display: grid; gap: var(--sp-3); justify-items: start; }
   .zone { font-size: var(--fs-xs); font-weight: 700; color: var(--c-medium); }
   .happened { background: var(--c-pending-bg); border: 1px solid #ecd88f; border-radius: var(--radius-sm); padding: var(--sp-3); }
+  .comes { border-top: var(--border); padding-top: var(--sp-3); }
+  .cw { list-style: none; margin: 0 0 var(--sp-2); padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .cw button { min-height: 28px; font: 600 var(--fs-xs) var(--font-sans); color: var(--c-ink); background: #fff; border: var(--border); border-radius: var(--radius-pill); padding: 0.25rem 0.65rem; cursor: pointer; }
+  .cw button:hover { border-color: var(--c-selected); color: var(--c-selected); }
   .nav { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); padding-top: var(--sp-2); }
 </style>
