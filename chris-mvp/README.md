@@ -8,9 +8,9 @@ Static site: Astro, TypeScript, plain CSS, React Three Fiber for the 3D world, M
 
 ## What's in it
 - **Playbook:** choose a sector, then four steps:
-  - **Overview:** a leader brief (what's coming, who's at the table, top risks, who you'll negotiate with), a short summary, then the sector's technologies as cards above a 3D world. Pick a card or a label in the world to read how it operates, where it runs and what happened when cities adopted it, with sources.
+  - **Overview:** a short summary, then the sector's technologies as cards above a 3D world. Pick a card or a label in the world to read how it operates, where it runs, related technologies and what happened when cities adopted it, with sources. Below, **Stakeholders**: a 3D roundtable of the groups these technologies touch; hover or pick a group to see who it includes.
   - **Risks:** likely, black swan and looking ahead, filtered by technology. Risk cards sit across the top; the selected risk reads full width below, with Previous and Next.
-  - **Regulations:** Global, Federal, State, City and local, and Standards layers, plus gaps.
+  - **Regulations:** an "Authorities involved" summary, then Global, Federal, State, City and local, and Standards layers, plus gaps.
   - **On the map:** the sector's cases and places, inside the flow.
 - **Toolkit:** the team's mental model as a cycle (Understand the tech; Assess risks and reversibility; Run a small time-boxed experiment; Decide, adapt or roll back), then tools cities have used or are piloting, with sources, and the team's three proposals.
 - **Technologies across sectors:** where the same kind of machine shows up in several sectors.
