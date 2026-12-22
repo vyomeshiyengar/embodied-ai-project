@@ -2,7 +2,7 @@
 /** Playbook: choose a sector (ten tiles), then explore its technologies, risks, regulations, and examples. */
 import Base from '../layouts/Base.astro';
 import { sectors } from '../lib/content';
-import { sectorHref } from '../lib/url';
+import { href, sectorHref } from '../lib/url';
 
 // Simple line pictograms (24x24, stroke = currentColor). Drawn for this project.
 const ICONS: Record<string, string> = {
@@ -40,6 +40,7 @@ const ICONS: Record<string, string> = {
         );
       })}
     </ul>
+    <p class="also"><a href={href('/technologies/')}>See where the same machines show up across sectors</a></p>
   </div>
 </Base>
 
@@ -47,6 +48,7 @@ const ICONS: Record<string, string> = {
 <style>
   .intro { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-5); }
   .intro h1 { font-size: var(--fs-2xl); margin: 0; }
+  .also { margin: var(--sp-5) 0 0; font-weight: 600; }
   .onboarding { max-width: 72ch; margin: 0 0 var(--sp-5); }
   .tiles { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); }
   .tile { position: relative; display: flex; flex-direction: column; gap: var(--sp-2); height: 100%; min-height: 12rem; padding: var(--sp-5); border-radius: var(--radius-md); background: var(--c-surface-alt); color: var(--c-ink); text-decoration: none; overflow: hidden; transition: background-color var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out); }

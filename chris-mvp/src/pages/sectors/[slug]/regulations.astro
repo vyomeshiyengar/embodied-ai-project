@@ -4,6 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import SectorFlow from '../../../components/SectorFlow.astro';
 import StepNav from '../../../components/StepNav.astro';
 import Sources from '../../../components/Sources.astro';
+import NegotiationMap from '../../../components/NegotiationMap.astro';
 import { sectors, type Sector } from '../../../lib/content';
 
 export function getStaticPaths() {
@@ -25,6 +26,7 @@ const first = (rulesFor('federal').length ? 'federal' : LAYERS.find((l) => rules
 <Base title={`Regulations: ${s.name}`} sector={s.slug} sectorPage="regulations">
   <SectorFlow sector={s} step="regulations" title="Regulations" />
   <div class="container page">
+    <NegotiationMap s={s} />
     <div class="layout">
       <div class="stack cats" role="tablist" aria-orientation="vertical" aria-label="Levels of authority" data-switch>
         {LAYERS.map((l, i) => {

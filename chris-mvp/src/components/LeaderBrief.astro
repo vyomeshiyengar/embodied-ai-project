@@ -1,0 +1,87 @@
+---
+/**
+ * Leader brief: the first screen of a sector, for a mayor's office, cabinet or head of policy.
+ * Four tiles built only from the sector's data: what's coming, who's at the table, top risks,
+ * and who you'll negotiate with. Each links to the detail further on.
+ */
+import type { Sector } from '../lib/content';
+import { byConcern } from '../lib/rank';
+import { sectorFamilies } from '../lib/families';
+import { atTheTable } from '../lib/people';
+import { negotiation } from '../lib/negotiation';
+import { href, sectorHref } from '../lib/url';
+import { RISK_LABEL } from '../lib/site';
+
+interface Props { s: Sector }
+const { s } = Astro.props;
+const fams = sectorFamilies(s);
+const table = atTheTable(s);
+const topPeople = table.groups.flatMap((g) => g.people.slice(0, 3).map((p) => ({ ...p, label: g.label }))).sort((a, b) => b.risks.length - a.risks.length).slice(0, 6);
+const top = [...s.risks].sort(byConcern).slice(0, 3);
+const neg = negotiation(s);
+---
+<section class="lb" aria-labelledby="lb-h">
+  <h2 id="lb-h" class="visually-hidden">In brief</h2>
+  <ul class="tiles" role="list">
+    <li class="tile">
+      <h3>What's coming</h3>
+      <p class="big">{s.types.length} <span>technologies</span></p>
+      <ul class="chips" role="list">
+        {fams.slice(0, 4).map((f) => <li><a class="chip" href={`${href('/technologies/')}#fam-${f.family.id}`}>{f.family.label} <span class="n">{f.n}</span></a></li>)}
+      </ul>
+      <a class="more" href="#tech-h">See them in the city</a>
+    </li>
+    <li class="tile">
+      <h3>Who's at the table</h3>
+      {topPeople.length ? (
+        <ul class="chips" role="list">
+          {topPeople.map((p) => <li><a class="chip" href={`${sectorHref(s.slug, 'risks')}?who=${encodeURIComponent(p.key)}`}>{p.term}</a></li>)}
+        </ul>
+      ) : <p class="muted small">Not mapped yet.</p>}
+      <a class="more" href="#table-h">Everyone it touches</a>
+    </li>
+    <li class="tile">
+      <h3>Top risks</h3>
+      {top.length ? (
+        <ol class="risks">
+          {top.map((r) => <li><a href={`${sectorHref(s.slug, 'risks')}#${r.id}`}>{r.title}</a> <span class="cat">{RISK_LABEL[r.category]}</span></li>)}
+        </ol>
+      ) : <p class="muted small">Not written up yet.</p>}
+      <a class="more" href={sectorHref(s.slug, 'risks')}>All risks</a>
+    </li>
+    <li class="tile">
+      <h3>Who you'll negotiate with</h3>
+      <ul class="levels" role="list">
+        {neg.levels.filter((l) => l.key !== 'voluntary').map((l) => (
+          <li class:list={{ none: !l.n }}>
+            <span class="lv">{l.label}</span>
+            <span class="what">{l.n ? `${l.n} rule${l.n === 1 ? '' : 's'}${l.named.length ? `: ${l.named.slice(0, 4).join('; ')}` : ''}` : l.empty}</span>
+          </li>
+        ))}
+      </ul>
+      <a class="more" href={sectorHref(s.slug, 'regulations')}>Rules and gaps</a>
+    </li>
+  </ul>
+</section>
+
+<style>
+  .lb { margin-bottom: var(--sp-6); }
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--sp-3); }
+  .tile { display: flex; flex-direction: column; gap: var(--sp-2); background: #fff; border: var(--border); border-radius: var(--radius-md); padding: var(--sp-4); }
+  .tile h3 { margin: 0; font: 700 var(--fs-sm) var(--font-sans); color: var(--c-heritage); }
+  .big { margin: 0; font: 600 var(--fs-xl) var(--font-serif); color: var(--c-ink); line-height: 1.1; }
+  .big span { font: 500 var(--fs-sm) var(--font-sans); color: var(--c-muted); }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; gap: 6px; align-items: center; min-height: 28px; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 600; color: var(--c-ink); background: var(--c-surface-alt); border-radius: var(--radius-pill); padding: 0.25rem 0.65rem; text-decoration: none; }
+  .chip:hover { background: var(--c-selected); color: #fff; }
+  .chip .n { font-weight: 700; color: var(--c-medium); }
+  .chip:hover .n { color: #fff; }
+  .risks { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: var(--fs-sm); }
+  .risks a { color: var(--c-ink); }
+  .cat { font-size: var(--fs-xs); color: var(--c-muted); white-space: nowrap; }
+  .levels { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: var(--fs-sm); }
+  .levels li { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--sp-2); }
+  .lv { font-weight: 700; color: var(--c-ink); }
+  .none .what { color: var(--c-muted); font-style: italic; }
+  .more { margin-top: auto; padding-top: var(--sp-2); font-size: var(--fs-sm); font-weight: 600; }
+</style>

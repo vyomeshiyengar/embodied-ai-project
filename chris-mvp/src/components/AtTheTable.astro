@@ -1,0 +1,53 @@
+---
+/**
+ * Who's at the table: everyone a sector's risks name, grouped, with how many risks name each.
+ * Each person links to the Risks page filtered to the risks that name them.
+ */
+import type { Sector } from '../lib/content';
+import { atTheTable } from '../lib/people';
+import { sectorHref } from '../lib/url';
+
+interface Props { s: Sector }
+const { s } = Astro.props;
+const t = atTheTable(s);
+const risksHref = sectorHref(s.slug, 'risks');
+---
+<section class="att" aria-labelledby="table-h">
+  <h2 id="table-h" class="h2">Who's at the table</h2>
+  {t.groups.length || t.players.length ? (
+    <div class="groups">
+      {t.groups.map((g) => (
+        <div class="group">
+          <h3>{g.label}</h3>
+          <ul role="list">
+            {g.people.slice(0, 12).map((p) => (
+              <li><a href={`${risksHref}?who=${encodeURIComponent(p.key)}`} data-who-chip={p.key}>{p.term} <span class="n" title={`Named in ${p.risks.length} risk${p.risks.length === 1 ? '' : 's'}`}>{p.risks.length}</span></a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {t.players.length > 0 && (
+        <div class="group wide">
+          <h3>Operators and vendors</h3>
+          <ul role="list" class="players">
+            {t.players.map((p) => <li><strong>{p.type}</strong> <span class="who">{p.who}</span></li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+  ) : <p class="muted">Not mapped yet for this sector.</p>}
+</section>
+
+<style>
+  .att { margin-top: var(--sp-7); }
+  .att h2 { font-size: var(--fs-xl); margin: 0 0 var(--sp-3); }
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--sp-4); }
+  .group h3 { margin: 0 0 var(--sp-2); font: 700 var(--fs-sm) var(--font-sans); color: var(--c-heritage); }
+  .group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .group a { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; box-sizing: border-box; font-size: var(--fs-xs); font-weight: 600; color: var(--c-ink); background: #fff; border: var(--border); border-radius: var(--radius-pill); padding: 0.25rem 0.65rem; text-decoration: none; }
+  .group a:hover { border-color: var(--c-selected); color: var(--c-selected); }
+  .n { font-weight: 700; color: var(--c-medium); }
+  .wide { grid-column: 1 / -1; }
+  .group ul.players { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: var(--sp-2) var(--sp-5); font-size: var(--fs-sm); }
+  .players .who { color: var(--c-muted); }
+</style>
