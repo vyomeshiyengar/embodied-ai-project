@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-// GovEx handoff feedback (Dec 2026), revised: stakeholder roundtable, related technologies, authorities summary.
+// GovEx handoff feedback (Dec 2026), revised: stakeholder roundtable, related technologies.
 
 test('overview: no leader tiles; Stakeholders cards above a 3D roundtable fill the detail panel', async ({ page }) => {
   await page.goto('/sectors/autonomous-mobility/', { waitUntil: 'load' });
@@ -50,17 +50,10 @@ test('the technologies grid page is gone and nothing links to it', async ({ page
   await expect(page.locator('a[href*="/technologies/"]')).toHaveCount(0);
 });
 
-test('authorities involved: rule counts match the regulation layers', async ({ page }) => {
+test('regulations: no authorities summary above the layers', async ({ page }) => {
   await page.goto('/sectors/autonomous-mobility/regulations/', { waitUntil: 'load' });
-  await expect(page.locator('.neg h2')).toHaveText('Authorities involved');
-  for (const level of ['federal', 'state', 'city', 'international']) {
-    const tab = await page.locator(`#tab-${level} .n`).textContent();
-    const n = Number(tab!.match(/\d+/)![0]);
-    const count = page.locator(`.neg [data-level="${level}"] [data-count]`);
-    if (n) await expect(count).toHaveText(`${n} rule${n === 1 ? '' : 's'}`);
-    else await expect(count).toContainText('No ');
-  }
-  await expect(page.locator('.neg [data-level="federal"] .named')).toContainText('NHTSA');
+  await expect(page.locator('.neg')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText('Authorities involved');
 });
 
 test('trust signals: content date and a correction link in the footer, citation on About', async ({ page }) => {
