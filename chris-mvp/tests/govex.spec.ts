@@ -64,3 +64,54 @@ test('trust signals: content date and a correction link in the footer, citation 
   await expect(page.locator('#current-heading')).toHaveText('How this stays current');
   await expect(page.locator('main')).toContainText('Cite this:');
 });
+
+// Phase 2: today vs 3 to 5 years, benefits, public response, MIT AI Risk Repository domains.
+
+test('technology panel: Today / In 3 to 5 years toggle switches the panel', async ({ page }) => {
+  await page.goto('/sectors/sanitation-waste/?type=t-autonomous-street-cleaners', { waitUntil: 'load' });
+  const art = page.locator('article[data-detail="t-autonomous-street-cleaners"]');
+  await expect(art).toBeVisible();
+  const now = art.locator('[data-when="now"]');
+  const next = art.locator('[data-when="next"]');
+  await expect(now).toBeVisible();
+  await expect(next).toBeHidden();
+  await art.getByRole('tab', { name: 'In 3 to 5 years' }).click();
+  await expect(next).toBeVisible();
+  await expect(now).toBeHidden();
+  await expect(next.locator('.sources a').first()).toBeVisible();
+  await expect(next.getByText('Pending team review')).toBeVisible();
+  await art.getByRole('tab', { name: 'Today' }).click();
+  await expect(now).toBeVisible();
+});
+
+test('overview: Benefits and Public response cards carry sources', async ({ page }) => {
+  await page.goto('/sectors/autonomous-mobility/', { waitUntil: 'load' });
+  const ben = page.locator('[data-benefits] .ben-card');
+  expect(await ben.count()).toBeGreaterThan(0);
+  for (const card of await ben.all()) await expect(card.locator('.sources a').first()).toBeVisible();
+  const pr = page.locator('[data-public-response] .pr-card');
+  expect(await pr.count()).toBeGreaterThan(0);
+  for (const card of await pr.all()) {
+    await expect(card.getByText('What residents did')).toBeVisible();
+    await expect(card.getByText('What happened next')).toBeVisible();
+    await expect(card.locator('.sources a').first()).toBeVisible();
+  }
+});
+
+test('risks: every card has an MIT domain chip and the domain filter narrows the list', async ({ page }) => {
+  await page.goto('/sectors/autonomous-mobility/risks/', { waitUntil: 'load' });
+  const tabs = page.locator('[data-domains]');
+  const total = await tabs.count();
+  expect(total).toBeGreaterThan(0);
+  for (const t of await tabs.all()) expect((await t.getAttribute('data-domains'))?.length).toBeGreaterThan(0);
+  expect(await page.locator('[data-risk-domains] .dchip').count()).toBeGreaterThanOrEqual(total);
+  const row = page.locator('[data-domainfilter]');
+  await expect(row.getByRole('link', { name: 'MIT AI Risk Repository' })).toHaveAttribute('href', 'https://airisk.mit.edu/');
+  await row.locator('[data-domain="privacy"]').click();
+  const visible = await tabs.evaluateAll((els) => els.filter((e) => !(e as HTMLElement).closest('[hidden]') && (e as HTMLElement).offsetParent !== null).length);
+  expect(visible).toBeGreaterThan(0);
+  expect(visible).toBeLessThan(total);
+  // Deep link selects the same domain.
+  await page.goto('/sectors/autonomous-mobility/risks/?domain=privacy', { waitUntil: 'load' });
+  await expect(page.locator('[data-domainfilter] [data-domain="privacy"]')).toHaveAttribute('aria-pressed', 'true');
+});

@@ -17,7 +17,7 @@ test('overview: technology cards above the 3D world drive the detail panel', asy
   await second.click();
   await expect(second).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator(`[data-detail="${id}"]`)).toBeVisible();
-  await expect(page.locator(`[data-detail="${id}"] .sources`)).toBeVisible();
+  await expect(page.locator(`[data-detail="${id}"] > .sources`)).toBeVisible();
   await expect(page.locator('[data-world]')).toHaveAttribute('data-selected', id);
   await expect(page).toHaveURL(new RegExp(`\\?type=${id}$`));
   // Next and Previous walk the cards.

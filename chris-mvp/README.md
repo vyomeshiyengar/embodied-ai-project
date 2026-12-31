@@ -8,8 +8,8 @@ Static site: Astro, TypeScript, plain CSS, React Three Fiber for the 3D world, M
 
 ## What's in it
 - **Playbook:** choose a sector, then four steps:
-  - **Overview:** a short summary, then the sector's technologies as cards above a 3D world. Pick a card or a label in the world to read how it operates, where it runs, related technologies and what happened when cities adopted it, with sources. Below, **Stakeholders**: a 3D roundtable of the groups these technologies touch; hover or pick a group to see who it includes.
-  - **Risks:** likely, black swan and looking ahead, filtered by technology. Risk cards sit across the top; the selected risk reads full width below, with Previous and Next.
+  - **Overview:** a short summary, then the sector's technologies as cards above a 3D world. Pick a card or a label in the world to read how it operates, where it runs, related technologies and what happened when cities adopted it, with sources. A switch shows each technology today and in 3 to 5 years. Below, **Benefits**, **Stakeholders** (a 3D roundtable of the groups these technologies touch; hover or pick a group to see who it includes) and **Public response** (what residents did and what happened next).
+  - **Risks:** likely, black swan and looking ahead, filtered by technology and by MIT AI Risk Repository domain. Risk cards sit across the top; the selected risk reads full width below, with Previous and Next.
   - **Regulations:** Global, Federal, State, City and local, and Standards layers, plus gaps.
   - **On the map:** the sector's cases and places, inside the flow.
 - **Toolkit:** the team's mental model as a cycle (Understand the tech; Assess risks and reversibility; Run a small time-boxed experiment; Decide, adapt or roll back), then tools cities have used or are piloting, with sources, and the team's three proposals.
@@ -18,7 +18,7 @@ Static site: Astro, TypeScript, plain CSS, React Three Fiber for the 3D world, M
 - **Glossary:** every term from the research. Terms used anywhere in the site show their definition on hover or focus.
 - **About:** who made it, how facts are sourced, and the open-source licenses.
 
-**What's real and what isn't:** every fact shows a source and an "as of" date. The 3D world is illustrative. The research behind the global cases, global rules and toolkit is in `docs/global-cases.md`, `docs/global-regulations.md` and `docs/toolkit.md`; `docs/review-inventory.md` lists what is still unverified.
+**What's real and what isn't:** every fact shows a source and an "as of" date. The 3D world is illustrative. The research behind the global cases, global rules and toolkit is in `docs/global-cases.md`, `docs/global-regulations.md` and `docs/toolkit.md`; `docs/review-inventory.md` lists what is still unverified. Benefits, public response and outlooks are web research pending team review (`docs/research/phase2-research.md`); `npm run build:strict` leaves them out.
 
 ## Run it
 Needs Node.js 22 (see `.nvmrc`).

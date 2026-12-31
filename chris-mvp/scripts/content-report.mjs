@@ -15,6 +15,9 @@ for (const f of fs.readdirSync(dir).sort()) {
     pins: d.pins.length, unsourced: items.filter((x) => !x.sources?.length).length,
     no_tech: d.risks.filter((r) => !r.all_types && !(r.type_ids || []).length).length,
     fact_check: items.filter((x) => x.unconfirmed?.length).length, todos: d.todos.length,
+    benefits: (d.benefits || []).length, responses: (d.public_response || []).length,
+    outlooks: d.types.filter((t) => t.progression || t.outlook).length + '/' + d.types.length,
+    pending: [...(d.benefits || []), ...(d.public_response || []), ...d.types.map((t) => t.outlook).filter(Boolean)].filter((x) => x.review === 'pending').length,
   });
   if (showTodos && d.todos.length) { console.log(`\n${d.id} ${d.name}`); d.todos.forEach((t) => console.log('  - ' + t)); }
 }
