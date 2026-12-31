@@ -1,0 +1,44 @@
+---
+/**
+ * Benefits: documented positive impacts of the sector's technologies, each with sources.
+ * Researched for the GovEx handoff (docs/research/phase2/); items marked review: pending show a tag
+ * and are left out of strict builds until a sector owner approves them.
+ */
+import type { Sector } from '../lib/content';
+import Sources from './Sources.astro';
+
+interface Props { s: Sector }
+const { s } = Astro.props;
+const typeName = new Map(s.types.map((t) => [t.id, t.name] as const));
+---
+<section class="ben" aria-labelledby="ben-h" data-benefits>
+  <h2 id="ben-h" class="h2">Benefits</h2>
+  {s.benefits.length ? (
+    <ul class="ben-list" role="list">
+      {s.benefits.map((b) => (
+        <li class="ben-card" id={b.id}>
+          <h3>{b.title}</h3>
+          <p>{b.detail}</p>
+          {b.type_ids.length > 0 && <ul class="ben-types" aria-label="Technologies">{b.type_ids.map((t) => <li><a href={`?type=${encodeURIComponent(t)}#tech-h`}>{typeName.get(t)}</a></li>)}</ul>}
+          <div class="ben-foot">
+            <Sources ids={b.sources} sector={s} asOf={b.as_of} compact />
+            {b.review && <span class="chip review">Pending team review</span>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  ) : <p class="muted">Not researched yet.</p>}
+</section>
+
+<style>
+  .ben { margin-top: var(--sp-7); }
+  .ben-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: var(--sp-3); }
+  .ben-card { display: grid; gap: var(--sp-2); align-content: start; background: #fff; border: var(--border); border-left: 4px solid #2e8b57; border-radius: var(--radius-md); padding: var(--sp-4); }
+  .ben-card h3 { margin: 0; font: 700 var(--fs-md) var(--font-sans); color: var(--c-ink); }
+  .ben-card p { margin: 0; font-size: var(--fs-sm); color: var(--c-text); }
+  .ben-types { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .ben-types a { display: inline-flex; align-items: center; min-height: 28px; font: 600 var(--fs-xs) var(--font-sans); color: var(--c-heritage); background: var(--c-surface-alt); border-radius: var(--radius-pill); padding: 0 0.65rem; text-decoration: none; }
+  .ben-types a:hover { color: var(--c-selected); }
+  .ben-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .chip.review { font: 600 var(--fs-xs) var(--font-sans); color: var(--c-muted); background: #eef2f7; border-radius: var(--radius-pill); padding: 0.15rem 0.6rem; }
+</style>

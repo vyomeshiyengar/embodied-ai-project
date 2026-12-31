@@ -10,6 +10,8 @@ import StepNav from '../../../components/StepNav.astro';
 import Sources from '../../../components/Sources.astro';
 import WorldIsland from '../../../world/WorldIsland.tsx';
 import Stakeholders from '../../../components/Stakeholders.astro';
+import Benefits from '../../../components/Benefits.astro';
+import PublicResponse from '../../../components/PublicResponse.astro';
 import { comesWith } from '../../../lib/families';
 import { sectorHref } from '../../../lib/url';
 import { worldFor } from '../../../world/layouts';
@@ -63,9 +65,26 @@ const zoneOf = (id: string) => {
                 <p class="zone">{zoneOf(t.id)}</p>
                 <h3>{t.name}</h3>
                 {(t.how || t.uses) && <div><h4>How it operates in the city</h4><p>{cap((t.how || t.uses)!)}</p></div>}
-                {t.running_in && <div><h4>Examples</h4><p>{cap(t.running_in)}</p></div>}
-                {t.city_response && <div class="happened"><h4>What happened when adopted</h4><p>{cap(t.city_response)}</p></div>}
-                {t.progression && <div><h4>Where it is heading</h4><p>{cap(t.progression)}</p></div>}
+                <div class="cats when" role="tablist" aria-label="Today or in 3 to 5 years" data-switch>
+                  <button role="tab" id={`now-${t.id}`} aria-controls={`nowp-${t.id}`} aria-selected="true">Today</button>
+                  <button role="tab" id={`next-${t.id}`} aria-controls={`nextp-${t.id}`} aria-selected="false" tabindex="-1">In 3 to 5 years</button>
+                </div>
+                <div role="tabpanel" id={`nowp-${t.id}`} aria-labelledby={`now-${t.id}`} class="when-p" data-when="now">
+                  {t.running_in && <div><h4>Examples</h4><p>{cap(t.running_in)}</p></div>}
+                  {t.city_response && <div class="happened"><h4>What happened when adopted</h4><p>{cap(t.city_response)}</p></div>}
+                  {!t.running_in && !t.city_response && <p class="small muted">Not researched yet.</p>}
+                </div>
+                <div role="tabpanel" id={`nextp-${t.id}`} aria-labelledby={`next-${t.id}`} class="when-p" data-when="next" hidden>
+                  {t.progression ? <div><h4>Where it is heading</h4><p>{cap(t.progression)}</p></div>
+                    : t.outlook ? (
+                      <div>
+                        <h4>Where it is heading</h4>
+                        <p>{cap(t.outlook.text)}</p>
+                        <Sources ids={t.outlook.sources} sector={s} asOf={t.outlook.as_of} compact />
+                        {t.outlook.review && <span class="chip review">Pending team review</span>}
+                      </div>
+                    ) : <p class="small muted">Not researched yet.</p>}
+                </div>
                 {(() => {
                   const cw = comesWith(s, t);
                   const bySector = [...new Map(cw.elsewhere.map((m) => [m.sector.id, { sector: m.sector, first: m.type, n: cw.elsewhere.filter((x) => x.sector.id === m.sector.id).length }])).values()];
@@ -91,7 +110,9 @@ const zoneOf = (id: string) => {
         </div>
       </section>
     ) : <p class="muted">Technologies for this sector are still being written up.</p>}
+    <Benefits s={s} />
     <Stakeholders s={s} />
+    <PublicResponse s={s} />
   </div>
   <StepNav sector={s} step="overview" />
 </Base>
@@ -171,6 +192,10 @@ const zoneOf = (id: string) => {
   .zone { font-size: var(--fs-xs); font-weight: 700; color: var(--c-medium); }
   .happened { background: var(--c-pending-bg); border: 1px solid #ecd88f; border-radius: var(--radius-sm); padding: var(--sp-3); }
   .comes { border-top: var(--border); padding-top: var(--sp-3); }
+  .when { justify-self: start; padding: 3px; }
+  .when [role='tab'] { min-height: 34px; padding: 0.3rem 0.9rem; font-size: var(--fs-xs); }
+  .when-p { display: grid; gap: var(--sp-3); }
+  .chip.review { justify-self: start; display: inline-block; font: 600 var(--fs-xs) var(--font-sans); color: var(--c-muted); background: #eef2f7; border-radius: var(--radius-pill); padding: 0.15rem 0.6rem; margin-top: var(--sp-2); }
   .cw { list-style: none; margin: 0 0 var(--sp-2); padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
   .cw button { min-height: 28px; font: 600 var(--fs-xs) var(--font-sans); color: var(--c-ink); background: #fff; border: var(--border); border-radius: var(--radius-pill); padding: 0.25rem 0.65rem; cursor: pointer; }
   .cw button:hover { border-color: var(--c-selected); color: var(--c-selected); }
