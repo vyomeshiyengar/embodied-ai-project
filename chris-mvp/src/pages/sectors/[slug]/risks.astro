@@ -8,7 +8,7 @@ import SectorFlow from '../../../components/SectorFlow.astro';
 import StepNav from '../../../components/StepNav.astro';
 import Level from '../../../components/Level.astro';
 import Sources from '../../../components/Sources.astro';
-import { sectors, type Sector, type Risk } from '../../../lib/content';
+import { sectors, MIT_DOMAINS, MIT_REPOSITORY_URL, type Sector, type Risk, type MitDomain } from '../../../lib/content';
 import { byConcern } from '../../../lib/rank';
 
 export function getStaticPaths() {
@@ -25,6 +25,8 @@ const first = groups[0]?.key ?? (hasOutlook ? 'outlook' : '');
 const applies = (r: Risk, typeId: string) => r.all_types || r.type_ids.includes(typeId);
 const techs = s.risks.length ? s.types.map((t) => ({ ...t, n: s.risks.filter((r) => applies(r, t.id)).length })).filter((t) => t.n > 0) : [];
 const typeName = new Map(s.types.map((t) => [t.id, t.name] as const));
+// MIT AI Risk Repository domains used in this sector, in the taxonomy's order.
+const domains = (Object.keys(MIT_DOMAINS) as MitDomain[]).map((k) => ({ key: k, label: MIT_DOMAINS[k], n: s.risks.filter((r) => r.domains.includes(k)).length })).filter((d) => d.n > 0);
 ---
 <Base title={`Risks: ${s.name}`} sector={s.slug} sectorPage="risks">
   <SectorFlow sector={s} step="risks" title="Risks" />
@@ -37,13 +39,26 @@ const typeName = new Map(s.types.map((t) => [t.id, t.name] as const));
       </div>
     ) : <p class="muted">Risks for this sector are still being written up.</p>}
 
-    {techs.length > 1 && (
+    {(techs.length > 1 || domains.length > 1) && (
       <div class="techfilter" data-techfilter>
-        <p class="tf-label" id="tf-label">Technology</p>
-        <div class="tf-chips" role="group" aria-labelledby="tf-label">
-          <button type="button" class="tf" aria-pressed="true" data-tech="">All technologies <span class="n">{s.risks.length}</span></button>
-          {techs.map((t) => <button type="button" class="tf" aria-pressed="false" data-tech={t.id}>{t.name} <span class="n">{t.n}</span></button>)}
-        </div>
+        {techs.length > 1 && (
+          <>
+            <p class="tf-label" id="tf-label">Technology</p>
+            <div class="tf-chips" role="group" aria-labelledby="tf-label">
+              <button type="button" class="tf" aria-pressed="true" data-tech="">All technologies <span class="n">{s.risks.length}</span></button>
+              {techs.map((t) => <button type="button" class="tf" aria-pressed="false" data-tech={t.id}>{t.name} <span class="n">{t.n}</span></button>)}
+            </div>
+          </>
+        )}
+        {domains.length > 1 && (
+          <div class="tf-row" data-domainfilter>
+            <p class="tf-label" id="df-label">Risk domain <a class="mit" href={MIT_REPOSITORY_URL} target="_blank" rel="noopener">MIT AI Risk Repository</a></p>
+            <div class="tf-chips" role="group" aria-labelledby="df-label">
+              <button type="button" class="tf" aria-pressed="true" data-domain="">All domains <span class="n">{s.risks.length}</span></button>
+              {domains.map((d) => <button type="button" class="tf" aria-pressed="false" data-domain={d.key}>{d.label} <span class="n">{d.n}</span></button>)}
+            </div>
+          </div>
+        )}
         <p class="visually-hidden" aria-live="polite" data-tf-status></p>
       </div>
     )}
@@ -54,7 +69,7 @@ const typeName = new Map(s.types.map((t) => [t.id, t.name] as const));
         <section role="tabpanel" id={`panel-${g.key}`} aria-labelledby={`tab-${g.key}`} hidden={g.key !== first} class="rp">
           <div class="cats cards" role="tablist" aria-label={`${g.label} risks`} data-switch data-fade>
             {g.risks.map((r, i) => (
-              <button role="tab" id={`tab-${r.id}`} aria-controls={`panel-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-types={r.all_types ? '*' : r.type_ids.join(' ')}>
+              <button role="tab" id={`tab-${r.id}`} aria-controls={`panel-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-types={r.all_types ? '*' : r.type_ids.join(' ')} data-domains={r.domains.join(' ')}>
                 <span class="rt">{r.title}</span>
                 <span class="mini">How likely: {r.likelihood ?? 'not rated'}<br>How serious: {r.severity ?? 'not rated'}</span>
               </button>
@@ -73,6 +88,7 @@ const typeName = new Map(s.types.map((t) => [t.id, t.name] as const));
                     </span>
                   </div>
                   {r.detail && <p class="small muted">{r.detail}</p>}
+                  <ul class="dchips" aria-label="MIT AI Risk Repository domain" data-risk-domains>{r.domains.map((d) => <li><button type="button" class="dchip" data-domain-set={d}>{MIT_DOMAINS[d as MitDomain]}</button></li>)}</ul>
                   <div class="levels">
                     <Level kind="How likely" level={r.likelihood} label={r.likelihood_label} />
                     <Level kind="How serious" level={r.severity} label={r.severity_label} />
@@ -134,16 +150,21 @@ const typeName = new Map(s.types.map((t) => [t.id, t.name] as const));
     if (!box || box.dataset.ready) return;
     box.dataset.ready = '1';
     const chips = [...box.querySelectorAll<HTMLButtonElement>('[data-tech]')];
+    const dchips = [...box.querySelectorAll<HTMLButtonElement>('[data-domain]')];
     const status = box.querySelector<HTMLElement>('[data-tf-status]')!;
-    const apply = (tech: string) => {
+    const state = { tech: '', domain: '' };
+    const apply = () => {
+      const { tech, domain } = state;
       chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.tech === tech)));
+      dchips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.domain === domain)));
       let total = 0;
       document.querySelectorAll<HTMLElement>('.rp .cats.cards').forEach((list) => {
         const tabs = [...list.querySelectorAll<HTMLElement>('[role="tab"]')];
         let shown = 0;
         for (const t of tabs) {
           const types = (t.dataset.types || '').split(' ');
-          const on = !tech || types.includes('*') || types.includes(tech);
+          const doms = (t.dataset.domains || '').split(' ');
+          const on = (!tech || types.includes('*') || types.includes(tech)) && (!domain || doms.includes(domain));
           if (on && t.hidden) { t.classList.remove('in'); void t.offsetWidth; t.classList.add('in'); }
           t.hidden = !on;
           if (on) shown++;
@@ -161,21 +182,30 @@ const typeName = new Map(s.types.map((t) => [t.id, t.name] as const));
         if (sel?.hidden && first) select(first);
       });
       window.dispatchEvent(new Event('resize')); // re-measure the sliding indicator
-      const name = chips.find((c) => c.dataset.tech === tech)?.firstChild?.textContent?.trim();
-      status.textContent = `${total} risks shown for ${name}.`;
+      const label = (list: HTMLButtonElement[], v: string, attr: 'tech' | 'domain') => list.find((c) => (c.dataset[attr] ?? '') === v)?.firstChild?.textContent?.trim();
+      status.textContent = `${total} risks shown for ${[tech && label(chips, tech, 'tech'), domain && label(dchips, domain, 'domain')].filter(Boolean).join(' and ') || 'all technologies'}.`;
     };
-    chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.tech || '')));
-    document.querySelectorAll<HTMLButtonElement>('[data-tech-set]').forEach((b) => b.addEventListener('click', () => {
-      apply(b.dataset.techSet || '');
+    chips.forEach((c) => c.addEventListener('click', () => { state.tech = c.dataset.tech || ''; apply(); }));
+    dchips.forEach((c) => c.addEventListener('click', () => { state.domain = c.dataset.domain || ''; apply(); }));
+    const reveal = (focus?: HTMLButtonElement) => {
       box.scrollIntoView({ block: 'nearest', behavior: document.documentElement.dataset.motion === 'reduce' ? 'auto' : 'smooth' });
-      chips.find((c) => c.dataset.tech === b.dataset.techSet)?.focus();
+      focus?.focus();
+    };
+    document.querySelectorAll<HTMLButtonElement>('[data-tech-set]').forEach((b) => b.addEventListener('click', () => {
+      state.tech = b.dataset.techSet || ''; apply(); reveal(chips.find((c) => c.dataset.tech === b.dataset.techSet));
+    }));
+    document.querySelectorAll<HTMLButtonElement>('[data-domain-set]').forEach((b) => b.addEventListener('click', () => {
+      state.domain = b.dataset.domainSet || ''; apply(); reveal(dchips.find((c) => c.dataset.domain === b.dataset.domainSet));
     }));
     // Hide the filter on the Looking ahead tab, where it does not apply.
     const sync = () => { box.hidden = document.getElementById('tab-outlook')?.getAttribute('aria-selected') === 'true'; };
     document.querySelector('.cats.big')?.addEventListener('switch', sync);
     sync();
-    const want = new URLSearchParams(location.search).get('tech');
-    if (want && chips.some((c) => c.dataset.tech === want)) apply(want);
+    const q = new URLSearchParams(location.search);
+    const wantTech = q.get('tech'), wantDomain = q.get('domain');
+    if (wantTech && chips.some((c) => c.dataset.tech === wantTech)) state.tech = wantTech;
+    if (wantDomain && dchips.some((c) => c.dataset.domain === wantDomain)) state.domain = wantDomain;
+    if (state.tech || state.domain) apply();
   }
 
   // Previous / Next between the visible risks of the open group.
@@ -224,6 +254,12 @@ const typeName = new Map(s.types.map((t) => [t.id, t.name] as const));
   .techfilter { margin-top: var(--sp-5); padding: var(--sp-4); border: var(--border); border-radius: var(--radius-md); background: #fff; }
   .tf-label { margin: 0 0 var(--sp-2); font-weight: 700; color: var(--c-ink); font-size: var(--fs-sm); }
   .tf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tf-row { margin-top: var(--sp-4); }
+  .techfilter > .tf-row:first-child { margin-top: 0; }
+  .tf-label .mit { font-weight: 500; font-size: var(--fs-xs); margin-left: var(--sp-2); }
+  .dchips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: var(--sp-3) 0 0; padding: 0; }
+  .dchip { font: 600 var(--fs-xs) var(--font-sans); color: var(--c-heritage); background: #eef3fb; border: 1px solid #cfdcf0; border-radius: var(--radius-pill); padding: 0 0.7rem; min-height: 28px; cursor: pointer; }
+  .dchip:hover { border-color: var(--c-medium); }
   .tf { font: 600 var(--fs-xs) var(--font-sans); color: var(--c-ink); background: var(--c-surface-alt); border: 1.5px solid transparent; border-radius: var(--radius-pill); padding: 0 0.8rem; min-height: 34px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
   .tf:hover { border-color: var(--c-medium); }
   .tf[aria-pressed='true'] { background: var(--c-selected); color: #fff; }
