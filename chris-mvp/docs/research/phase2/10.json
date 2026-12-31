@@ -1,0 +1,19 @@
+{
+  "sector": "10",
+  "benefits": [
+    {"id": "b10-floor-hours", "title": "Cleaning staff moved to higher-touch work",
+     "detail": "A cleaning contractor at airports reported moving 6,000 staff hours to other tasks in one year after adding robotic floor scrubbers. This is a vendor case study.",
+     "type_ids": ["t-autonomous-floor-cleaning-robots"], "sources": ["s-p2-10-flagship"], "as_of": "2026-12-31"}
+  ],
+  "public_response": [
+    {"id": "pr10-nyc-k5", "place": "New York City, NY (2023 to 2024)",
+     "reaction": "Subway riders were split on a security robot in the Times Square station: some felt safer, others wanted human officers, and a legal aid group called it a gimmick.",
+     "city_action": "The NYPD ended the pilot after about four months and parked the robot, saying only that the pilot was complete.",
+     "sources": ["s-p2-10-k5-riders", "s-p2-10-k5-ended"], "as_of": "2026-12-31"}
+  ],
+  "sources": [
+    {"id": "s-p2-10-flagship", "publisher": "Tennant (vendor case study)", "title": "FlagShip Facility Services and the T7AMR", "url": "https://www.tennantco.com/en_ca/resource-center/case-studies/flagship-facility-services-t7amr.html", "published": "2020"},
+    {"id": "s-p2-10-k5-riders", "publisher": "Fox News", "title": "'Kind of scary': subway riders torn over NYPD's new robot patrol", "url": "https://www.foxnews.com/media/kind-scary-subway-riders-torn-nypds-new-robot-patrol-insist-humans-better", "published": "2023"},
+    {"id": "s-p2-10-k5-ended", "publisher": "ABC7 New York", "title": "NYPD security robot that patrolled Times Square subway station is no longer in use", "url": "https://abc7ny.com/post/nypd-robot-security-k5-subway-patrol/14381116/", "published": "2024-02"}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "sector": "01",
+  "benefits": [
+    {"id": "b01-fewer-injury-claims", "title": "Fewer injury claims than human drivers",
+     "detail": "A Swiss Re study of 25.3 million driverless miles found 92% fewer bodily injury claims and 88% fewer property damage claims than human-driven baselines. The study was done with Waymo and measures insurance claims, not all crashes.",
+     "type_ids": ["t-robotaxis-level-4-retrofitted-cars"], "sources": ["s-p2-01-swissre"], "as_of": "2026-12-31"},
+    {"id": "b01-shuttle-access", "title": "Rides for older adults and people with disabilities",
+     "detail": "Detroit's Accessibili-D shuttle, free for residents over 62 or with a disability, gave more than 4,000 rides in its first year with a 5.0 rider rating, and the city is seeking a long-term service.",
+     "type_ids": ["t-autonomous-transit-shuttles-and-buse"], "sources": ["s-p2-01-detroit"], "as_of": "2026-12-31"}
+  ],
+  "public_response": [
+    {"id": "pr01-sf-cones", "place": "San Francisco, CA (2023)",
+     "reaction": "Activists placed traffic cones on robotaxi hoods to disable them, and most speakers at state hearings opposed expansion. The fire chief testified that robotaxis disrupted firefighting.",
+     "city_action": "City officials pressed the companies on reliability at the CPUC, which still voted to allow 24/7 paid service. The city has no permit power over robotaxis under state law.",
+     "sources": ["s-p2-01-cones", "s-p2-01-cpuc"], "as_of": "2026-12-31"},
+    {"id": "pr01-santa-monica", "place": "Santa Monica, CA (2025)",
+     "reaction": "Neighbors of two robotaxi charging lots complained about constant reverse beeping at night and started a petition.",
+     "city_action": "Code staff first found no noise violation. Waymo cut the beeping inside its depot, and the City Council later ordered the lots to stop operating from 11 p.m. to 6 a.m.",
+     "sources": ["s-p2-01-sm-beep", "s-p2-01-sm-order"], "as_of": "2026-12-31"},
+    {"id": "pr01-austin", "place": "Austin, TX (2026)",
+     "reaction": "First responders raised concerns after a robotaxi briefly blocked an ambulance during a mass shooting.",
+     "city_action": "Council held a joint public safety and mobility meeting with public comment. The city also publishes an incident dashboard; Waymo declined to attend.",
+     "sources": ["s-p2-01-austin-axios", "s-p2-01-austin-tpr"], "as_of": "2026-12-31"}
+  ],
+  "sources": [
+    {"id": "s-p2-01-swissre", "publisher": "Waymo (Swiss Re study)", "title": "New Swiss Re study: Waymo is reducing collisions and making roads safer", "url": "https://waymo.com/blog/2024/12/new-swiss-re-study-waymo/", "published": "2024-12"},
+    {"id": "s-p2-01-detroit", "publisher": "City of Detroit", "title": "As Accessibili-D AV mobility shuttle nears end of successful 1-year trial, City to explore long-term service", "url": "https://detroitmi.gov/node/94271"},
+    {"id": "s-p2-01-cones", "publisher": "TechCrunch", "title": "Robotaxi haters in San Francisco are disabling Waymo, Cruise with traffic cones", "url": "https://techcrunch.com/2023/07/06/robotaxi-haters-in-san-francisco-are-disabling-waymo-cruise-traffic-cones/", "published": "2023-07-06"},
+    {"id": "s-p2-01-cpuc", "publisher": "Fortune", "title": "California approves 24/7 robotaxi service in San Francisco despite traffic cone protests", "url": "https://fortune.com/2023/08/11/google-waymo-gm-cruise-approval-robotaxi-247-san-francisco-traffic-cone-protests/", "published": "2023-08-11"},
+    {"id": "s-p2-01-sm-beep", "publisher": "Spectrum News 1", "title": "Waymo cuts beeping at Santa Monica charging depot", "url": "https://spectrumnews1.com/ca/la/transportation/2025/07/29/waymo-cuts-beeping-at-santa-monica-charging-depot", "published": "2025-07-29"},
+    {"id": "s-p2-01-sm-order", "publisher": "Santa Monica Daily Press", "title": "Santa Monica orders Waymo to halt overnight operations at charging facilities", "url": "https://smdp.com/news/transportation/santa-monica-orders-waymo-to-halt-overnight-operations-at-charging-facilities/", "published": "2025"},
+    {"id": "s-p2-01-austin-axios", "publisher": "Axios Austin", "title": "Waymo will skip public meeting on ambulance-blocking robotaxi", "url": "https://www.axios.com/local/austin/2026/04/25/waymo-austin-safety-meeting", "published": "2026-04-25"},
+    {"id": "s-p2-01-austin-tpr", "publisher": "Texas Public Radio", "title": "Austin first responders highlight concerns with self-driving vehicles during emergencies", "url": "https://www.tpr.org/news/2026-04-29/austin-first-responders-highlight-concerns-with-self-driving-vehicles-during-emergencies", "published": "2026-04-29"}
+  ]
+}

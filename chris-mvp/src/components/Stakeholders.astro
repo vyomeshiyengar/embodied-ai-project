@@ -1,0 +1,113 @@
+---
+/**
+ * Stakeholders: who a sector's technologies touch, as category cards above a 3D civic roundtable
+ * (src/world/Roundtable.tsx), with a detail panel listing who each category includes.
+ * Built from the risks' "who is affected" fields and the sector's players (src/lib/people.ts).
+ */
+import type { Sector } from '../lib/content';
+import { stakeholders } from '../lib/people';
+import StakeholderIsland from '../world/StakeholderIsland.tsx';
+
+interface Props { s: Sector }
+const { s } = Astro.props;
+const cats = stakeholders(s);
+const groups = cats.map((c) => ({ key: c.key, short: c.short, label: c.label, count: c.members.length, preview: c.members.slice(0, 3).map((m) => m.name) }));
+---
+<section class="stake" aria-labelledby="stake-h" data-stakeholders>
+  <h2 id="stake-h" class="sh2">Stakeholders</h2>
+  {cats.length ? (
+    <>
+      <ul class="stake-cards" role="list">
+        {cats.map((c) => (
+          <li>
+            <button type="button" class="stake-card" data-stake={c.key} aria-pressed="false" aria-controls="stake-detail">
+              <span class:list={['sdot', c.key]} aria-hidden="true"></span>
+              <span class="nm">{c.label}</span>
+              <span class="ct">{c.members.length} listed</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div class="stake-layout">
+        <StakeholderIsland client:visible groups={groups} />
+        <aside class="sdetail" id="stake-detail" aria-live="polite">
+          <div class="sintro" data-stake-intro>
+            <h3>Who these technologies touch</h3>
+            <p class="small muted">Select a group, or hover one in the scene. The scene is illustrative.</p>
+          </div>
+          {cats.map((c) => (
+            <article data-stake-detail={c.key} hidden>
+              <h3>{c.label}</h3>
+              <p class="scope">{c.blurb}</p>
+              <ul class:list={['members', { industry: c.key === 'industry' }]}>
+                {c.members.map((m) => <li>{m.detail ? <><strong>{m.name}</strong> <span class="det">{m.detail}</span></> : m.name}</li>)}
+              </ul>
+            </article>
+          ))}
+        </aside>
+      </div>
+    </>
+  ) : <p class="muted">Not mapped yet for this sector.</p>}
+</section>
+
+<script>
+  let off: (() => void) | null = null;
+  function mount() {
+    const root = document.querySelector<HTMLElement>('[data-stakeholders]');
+    if (!root) return;
+    const cards = [...root.querySelectorAll<HTMLButtonElement>('[data-stake]')];
+    if (!cards.length) return;
+    const keys = cards.map((c) => c.dataset.stake!);
+    let current: string | null = null;
+    const show = (key: string | null, fromScene = false) => {
+      current = key && keys.includes(key) ? key : null;
+      cards.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.stake === current)));
+      root.querySelectorAll<HTMLElement>('[data-stake-detail]').forEach((a) => (a.hidden = a.dataset.stakeDetail !== current));
+      root.querySelector<HTMLElement>('[data-stake-intro]')!.hidden = !!current;
+      if (!fromScene) window.dispatchEvent(new CustomEvent('eacp-stake-select', { detail: current }));
+      const u = new URL(location.href);
+      if (current) u.searchParams.set('stakeholder', current); else u.searchParams.delete('stakeholder');
+      history.replaceState(history.state, '', u);
+    };
+    const onClick = (e: Event) => {
+      const card = (e.target as HTMLElement).closest<HTMLElement>('[data-stake]');
+      if (card) show(card.dataset.stake === current ? null : card.dataset.stake!);
+    };
+    const onPicked = (e: Event) => show((e as CustomEvent<string | null>).detail, true);
+    const onReady = () => { if (current) window.dispatchEvent(new CustomEvent('eacp-stake-select', { detail: current })); };
+    root.addEventListener('click', onClick);
+    window.addEventListener('eacp-stake-picked', onPicked);
+    window.addEventListener('eacp-stake-ready', onReady);
+    const want = new URLSearchParams(location.search).get('stakeholder');
+    if (want && keys.includes(want)) show(want);
+    off = () => { root.removeEventListener('click', onClick); window.removeEventListener('eacp-stake-picked', onPicked); window.removeEventListener('eacp-stake-ready', onReady); };
+  }
+  document.addEventListener('astro:page-load', mount);
+  document.addEventListener('astro:before-swap', () => { off?.(); off = null; });
+</script>
+
+<style>
+  .stake { margin-top: var(--sp-7); }
+  .sh2 { font-size: var(--fs-xl); margin: 0 0 var(--sp-3); }
+  .stake-cards { list-style: none; margin: 0 0 var(--sp-4); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: var(--sp-2); }
+  .stake-card { width: 100%; height: 100%; text-align: left; display: grid; grid-template-columns: auto 1fr; column-gap: var(--sp-3); align-items: start; border: var(--border); background: #fff; border-radius: var(--radius-md); padding: 0.65rem 0.8rem; cursor: pointer; font: inherit; color: var(--c-ink); transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease); }
+  .stake-card:hover { border-color: var(--c-selected); }
+  .stake-card[aria-pressed='true'] { background: var(--c-selected); border-color: var(--c-selected); color: #fff; }
+  .sdot { grid-row: span 2; width: 1.1rem; height: 1.1rem; border-radius: 50%; margin-top: 3px; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--c-line); }
+  .sdot.city { background: #002d72; } .sdot.responders { background: #b3261e; } .sdot.workers { background: #c99a00; } .sdot.residents { background: #0077d8; } .sdot.industry { background: #4f6d8f; }
+  .nm { font-weight: 700; font-size: var(--fs-sm); line-height: 1.3; }
+  .ct { font-size: var(--fs-xs); opacity: 0.8; }
+  .stake-layout { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: var(--sp-4); align-items: start; }
+  @media (max-width: 980px) { .stake-layout { grid-template-columns: 1fr; } }
+  .sdetail { background: var(--c-surface-alt); border-radius: var(--radius-md); padding: var(--sp-5); display: grid; gap: var(--sp-3); align-content: start; max-height: 560px; overflow: auto; }
+  @media (max-width: 980px) { .sdetail { max-height: none; } }
+  .sdetail h3 { margin: 0; font-size: var(--fs-lg); color: var(--c-heritage); }
+  .sdetail p { margin: 0; font-size: var(--fs-sm); }
+  .sdetail article { display: grid; gap: var(--sp-3); }
+  .sdetail article[hidden], .sintro[hidden] { display: none; }
+  .sintro { display: grid; gap: var(--sp-2); }
+  .scope { color: var(--c-text); }
+  .members { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; font-size: var(--fs-sm); columns: 1; }
+  .members.industry { list-style: none; padding: 0; gap: var(--sp-3); }
+  .det { display: block; color: var(--c-muted); }
+</style>

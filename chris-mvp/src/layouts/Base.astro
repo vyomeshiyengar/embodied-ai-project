@@ -3,7 +3,9 @@ import { ClientRouter } from 'astro:transitions';
 import '../styles/base.css';
 import Wordmark from '../components/Wordmark.astro';
 import { href } from '../lib/url';
-import { SITE_NAME, SITE_DESCRIPTION } from '../lib/site';
+import { SITE_NAME, SITE_DESCRIPTION, CORRECTION_URL } from '../lib/site';
+import { sectors } from '../lib/content';
+import { fmtDate } from '../lib/url';
 
 interface Props {
   title: string;
@@ -19,6 +21,8 @@ interface Props {
 }
 const { title, description = SITE_DESCRIPTION, sector, bare = false, welcome = false } = Astro.props;
 const path = Astro.url.pathname;
+// Newest content date across sectors, for the footer.
+const updated = sectors.map((x) => x.as_of).sort().at(-1);
 const under = (p: string) => path.startsWith(href(p));
 // One flat menu: the playbook flow first, then the reference pages.
 const primary = [
@@ -82,6 +86,7 @@ const pageAnim = {
       <footer class="site">
         <div class="container foot">
           <p>{SITE_NAME} is a student prototype by a Carnegie Mellon Heinz College team for the Bloomberg Center for Government Excellence (GovEx) at Johns Hopkins. It is not an official GovEx or Johns Hopkins product.</p>
+          <p class="foot-meta">{updated && <span data-updated>Content updated {fmtDate(updated)}</span>} <a href={CORRECTION_URL} rel="noopener" target="_blank">Report a correction<span class="visually-hidden"> (opens GitHub in a new tab)</span></a></p>
         </div>
       </footer>
     )}
@@ -154,6 +159,7 @@ const pageAnim = {
   .motion[aria-pressed='true'] { background: var(--c-surface-alt); color: var(--c-ink); border-color: var(--c-spirit); }
   footer.site { border-top: var(--border); background: var(--c-surface-alt); padding-block: var(--sp-5); font-size: var(--fs-xs); color: var(--c-muted); }
   .foot p { max-width: 60rem; margin: 0; }
+  .foot .foot-meta { margin-top: var(--sp-2); display: flex; flex-wrap: wrap; gap: var(--sp-4); font-size: var(--fs-xs); }
   main:focus { outline: none; }
   /* Seven menu items: below laptop width the menu takes its own row and scrolls sideways. */
   @media (max-width: 1100px) {

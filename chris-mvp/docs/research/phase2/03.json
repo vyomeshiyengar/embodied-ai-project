@@ -1,0 +1,33 @@
+{
+ "sector": "03",
+ "benefits": [
+  {
+   "id": "b03-bridge-cost",
+   "title": "Cheaper bridge inspections with less risk to inspectors",
+   "detail": "Minnesota DOT reports drone bridge inspections cost 40% less on average than traditional methods. Drones also reduce the need for snooper trucks, rope access and lane closures that put inspectors near traffic.",
+   "type_ids": [
+    "t-inspection-drones-uas"
+   ],
+   "sources": [
+    "s-p2-03-fhwa",
+    "s-p2-03-its"
+   ],
+   "as_of": "2026-12-31"
+  }
+ ],
+ "public_response": [],
+ "sources": [
+  {
+   "id": "s-p2-03-fhwa",
+   "publisher": "FHWA Innovator",
+   "title": "Unmanned aerial systems take flight in highway transportation",
+   "url": "https://www.fhwa.dot.gov/innovation/innovator/issue77/page_02.html"
+  },
+  {
+   "id": "s-p2-03-its",
+   "publisher": "US DOT ITS JPO",
+   "title": "Unmanned aerial systems (UAS) for roadway operations",
+   "url": "https://www.itskrs.its.dot.gov/briefings/executive-briefing/unmanned-aerial-systems-uas-roadway-operations"
+  }
+ ]
+}

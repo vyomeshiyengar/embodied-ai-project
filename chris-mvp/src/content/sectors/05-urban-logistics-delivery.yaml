@@ -62,6 +62,15 @@ types:
     running_in: Serve (LA, Chicago, Miami, Atlanta, DFW), Coco (LA, Chicago, Miami, Jersey City), Avride (Jersey City), Starship (UK, Finland, Estonia, US campuses)
     city_response: Starship passed 10M deliveries in 8 countries; Chicago residents petitioned to pause robots after crashes and blocked sidewalks
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Fleets are growing fast: Serve passed 2,000 robots in the US in late 2025. City pushback is the main limit, and Chicago's pilot faces a decision on whether to continue."
+      sources:
+        - s-p2-05-serve-2000
+        - s-p2-05-chi-2026
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-pdf-01
       - s-f05-robotics247-starship
@@ -77,6 +86,15 @@ types:
     running_in: DoorDash Dot (Fremont, CA, from Mar 2026); Tennessee law allows bike-lane use from Jul 2026
     city_response: New conflict zone with cyclists; a Jersey City cyclist was injured by a sidewalk robot in a bike lane (Oct 2025)
     progression: null
+    # phase2:begin
+    outlook:
+      text: "DoorDash is taking Dot to more partner cities after Phoenix and is asking states for laws that allow robots on roads and bike lanes. Tennessee passed one; New Mexico's proposal lets local governments ban the robots."
+      sources:
+        - s-p2-05-dot
+        - s-p2-05-nm
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f05-fremont-dot
       - s-f05-doordash-dot
@@ -91,6 +109,14 @@ types:
     running_in: Nuro R2 (Houston)
     city_response: First NHTSA exemption for a vehicle with no human controls (2020), capped at 5,000 vehicles over two years
     progression: null
+    # phase2:begin
+    outlook:
+      text: "The leading developer has moved away from delivery. Nuro now licenses its driving software and is testing driverless robotaxis with Uber and Lucid for a 2027 launch."
+      sources:
+        - s-p2-05-nuro
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-pdf-02
       - s-f05-nhtsa-nuro
@@ -103,6 +129,15 @@ types:
     running_in: Wing, Zipline, Amazon Prime Air (DFW, Phoenix area)
     city_response: Two Amazon drones hit a crane in Tolleson, AZ (Oct 2025); noise backlash in Richardson, TX
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Walmart and Wing plan more than 270 drone delivery locations by 2027. Scale depends on the FAA's beyond-visual-line-of-sight rule (Part 108), which is not final yet."
+      sources:
+        - s-p2-05-wing-150
+        - s-p2-05-part108
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-pdf-03
       - s-f05-nbc-tolleson
@@ -117,6 +152,15 @@ types:
     running_in: Meituan (Shenzhen, Shanghai West Bund); SF Express (Shenzhen)
     city_response: Meituan's network went commercial in May 2026; Shenzhen runs 300+ low-altitude logistics routes
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Meituan turned its Shenzhen network into a commercial service in May 2026 and opened a second network in Shanghai's West Bund in September 2026."
+      sources:
+        - s-p2-05-meituan-sz
+        - s-p2-05-meituan-sh
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-pdf-04
       - s-f05-yicai-meituan
@@ -131,6 +175,15 @@ types:
     running_in: Amazon, SF Express, GXO (with humanoid pilots)
     city_response: Makes overnight, 24/7 operation possible; little hard data published in vendor sources
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Amazon passed one million warehouse robots in 2025 and uses AI to coordinate them. Its CEO has said the company will need fewer people for many warehouse jobs."
+      sources:
+        - s-p2-05-amazon
+        - s-p2-05-amazon-tc
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f05-gxo-humanoid
       - s-f05-trax-warehouse
@@ -144,6 +197,15 @@ types:
     running_in: Shenzhen distribution centers (from Nov 2026)
     city_response: Humanoids sort parcels on night shifts at Shenzhen postal centers, about 1,000–1,200 parcels per robot per hour (Nov 2026)
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Still early. GXO and Agility plan to add Digit humanoids at two more US warehouses in early 2027, but an industry review found GXO had run 45 humanoid pilots and none in full production."
+      sources:
+        - s-p2-05-gxo
+        - s-p2-05-gxo-pilots
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f05-bastille-nightsort
       - s-f05-36kr-longgang
@@ -157,6 +219,14 @@ types:
     running_in: ANYbotics, Humanoid (via SAP integrations)
     city_response: Vendor-described use cases; no named customers or results
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Moving into hazardous sites. ANYbotics has raised over $150 million and is building an explosion-rated robot for continuous inspection in oil, gas and chemical plants."
+      sources:
+        - s-p2-05-anybotics
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f05-sap-embodied
       - s-f05-sap-anybotics
@@ -170,6 +240,15 @@ types:
     running_in: China's national low-altitude economy policy; Shenzhen's 1,200 planned landing sites
     city_response: Research flags unreliable links, energy limits and the need for "auditable" autonomy in controlled airspace
     progression: null
+    # phase2:begin
+    outlook:
+      text: "China's aviation regulator puts the low-altitude economy at 1.5 trillion yuan and projects 3.5 trillion yuan by 2035. In May 2026 it set up a department for low-altitude safety."
+      sources:
+        - s-p2-05-lae
+        - s-p2-05-caac
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f05-sz-1200-sites
       - s-f05-ieee-tnse
@@ -944,6 +1023,52 @@ places:
 scenarios: []
 war_games: []
 recommendation_candidate: Null
+# phase2:begin
+benefits:
+  - id: b05-drone-emissions
+    title: "Lower emissions for small parcels"
+    detail: "A 2022 study co-authored at Carnegie Mellon found small drones produced 84% less greenhouse gas per parcel than diesel trucks and used up to 94% less energy. The gain depends on the local power grid and only applies to light packages."
+    type_ids: [t-delivery-drones]
+    sources:
+      - s-p2-05-patterns
+    as_of: 2026-12-31
+    review: pending
+  - id: b05-warehouse-ai
+    title: "Faster warehouse robots"
+    detail: "Amazon says its DeepFleet AI model coordinates the routes of its warehouse robots and makes the fleet about 10% faster. This is a company figure."
+    type_ids: [t-mobile-robots-and-robot-arms]
+    sources:
+      - s-p2-05-amazon
+    as_of: 2026-12-31
+    review: pending
+public_response:
+  - id: pr05-pittsburgh
+    place: "Pittsburgh, PA (2019)"
+    reaction: "A wheelchair user said a Starship robot waiting in a curb ramp on Forbes Avenue left her stuck in the street. Other wheelchair users reported robots blocking sidewalks."
+    city_action: "The University of Pittsburgh paused testing and asked for a review. Starship remapped routes to leave space at crosswalks before testing resumed."
+    sources:
+      - s-p2-05-pitt-pause
+      - s-p2-05-pitt-resume
+    as_of: 2026-12-31
+    review: pending
+  - id: pr05-chicago
+    place: "Chicago, IL (2025 to 2026)"
+    reaction: "Over 2,350 people signed a petition to pause sidewalk delivery robots and more than 350 filed incident reports about crashes and blocked paths."
+    city_action: "One alder blocked the robots from expanding in his ward. The pilot continues with no citywide expansion while council decides its future."
+    sources:
+      - s-p2-05-chi-petition
+      - s-p2-05-chi-2026
+    as_of: 2026-12-31
+    review: pending
+  - id: pr05-canberra
+    place: "Canberra, Australia (2018 to 2019)"
+    reaction: "Residents of Bonython formed a group against a delivery drone trial and filed most of the 150 public submissions, mainly about a high-pitched noise."
+    city_action: "The territory assembly held an inquiry, which found no agency was responsible for drone noise and called for rules to limit disturbance. A national review followed."
+    sources:
+      - s-p2-05-canberra
+    as_of: 2026-12-31
+    review: pending
+# phase2:end
 sources:
   - id: s-korea-motie-outdoor-robots-2023
     publisher: South Korean Ministry of Trade, Industry and Energy
@@ -1418,4 +1543,111 @@ sources:
     title: "San Francisco limits sidewalk robots"
     url: https://www.technologyreview.com/the-download/609730/san-francisco-is-really-really-worried-about-robots/
 
+# phase2:begin
+  - id: s-p2-05-patterns
+    publisher: "Patterns (Rodrigues et al.)"
+    title: "Drone flight data reveal energy and greenhouse gas emissions savings for very small package delivery"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9403403
+    published: "2022-08"
+  - id: s-p2-05-amazon
+    publisher: "Amazon"
+    title: "Amazon launches a new AI foundation model to power its robotic fleet and deploys its 1 millionth robot"
+    url: https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model
+    published: "2025-07"
+  - id: s-p2-05-amazon-tc
+    publisher: "TechCrunch"
+    title: "Amazon deploys its one millionth robot, releases generative AI model"
+    url: https://techcrunch.com/2025/07/01/amazon-deploys-its-one-millionth-robot-releases-generative-ai-model
+    published: "2025-07-01"
+  - id: s-p2-05-pitt-pause
+    publisher: "The Pitt News"
+    title: "Pitt pauses testing of Starship robots due to safety concerns"
+    url: https://pittnews.com/?p=151679
+    published: "2019-10"
+  - id: s-p2-05-pitt-resume
+    publisher: "The Pitt News"
+    title: "Food robot testing has resumed"
+    url: https://pittnews.com/article/151921/news/food-robot-testing-has-resumed
+    published: "2019-10"
+  - id: s-p2-05-chi-petition
+    publisher: "Axios Chicago"
+    title: "Some Chicago residents want to pause delivery robots"
+    url: https://www.axios.com/local/chicago/2025/12/10/chicago-pause-delivery-robot-pilot-safety-issues
+    published: "2025-12-10"
+  - id: s-p2-05-chi-2026
+    publisher: "Axios Chicago"
+    title: "Chicago's delivery robots face a make-or-break year"
+    url: https://www.axios.com/local/chicago/2026/09/21/chicago-delivery-robots-coco-serve-robotics
+    published: "2026-09-21"
+  - id: s-p2-05-canberra
+    publisher: "The Canberra Times"
+    title: "Vindication: noisy drones to face restrictions after ACT inquiry"
+    url: https://www.canberratimes.com.au/story/6225124/
+    published: "2019"
+  - id: s-p2-05-serve-2000
+    publisher: "The Robot Report"
+    title: "Serve Robotics has deployed 2,000 delivery robots across US"
+    url: https://www.therobotreport.com/serve-robotics-has-deployed-2000-delivery-robots-across-u-s/
+    published: "2025-12"
+  - id: s-p2-05-dot
+    publisher: "DoorDash"
+    title: "DoorDash unveils Dot, the delivery robot powered by its autonomous delivery platform"
+    url: https://about.doordash.com/en-us/news/doordash-unveils-dot
+    published: "2025-09-30"
+  - id: s-p2-05-nm
+    publisher: "Route Fifty"
+    title: "Delivery company DoorDash wants to roll out robots on New Mexico roads"
+    url: https://www.route-fifty.com/infrastructure/2026/07/delivery-company-doordash-wants-roll-out-robots-new-mexico-roads/414808/
+    published: "2026-07"
+  - id: s-p2-05-nuro
+    publisher: "TechCrunch"
+    title: "Uber and Nuro begin driverless testing of Lucid robotaxis ahead of 2027 launch"
+    url: https://techcrunch.com/2026/11/24/uber-and-nuro-begin-driverless-testing-of-lucid-robotaxis-ahead-of-2027-launch-/
+    published: "2026-11-24"
+  - id: s-p2-05-wing-150
+    publisher: "TechCrunch"
+    title: "Wing to expand drone delivery to another 150 Walmart stores"
+    url: https://techcrunch.com/2026/01/11/wing-to-expand-drone-delivery-to-another-150-walmart-stores/
+    published: "2026-01-11"
+  - id: s-p2-05-part108
+    publisher: "UAV Coach"
+    title: "FAA misses Congress's December 7 deadline for the Part 108 BVLOS rule"
+    url: https://uavcoach.com/faa-misses-part-108-deadline/
+    published: "2026-12"
+  - id: s-p2-05-meituan-sz
+    publisher: "Yicai Global"
+    title: "Meituan's drone delivery infrastructure goes into commercial service"
+    url: https://www.yicaiglobal.com/news/meituan-puts-drone-delivery-infrastructure-into-commercial-use
+    published: "2026-05"
+  - id: s-p2-05-meituan-sh
+    publisher: "Yicai Global"
+    title: "Shanghai becomes Meituan's second city with low-altitude drone delivery network"
+    url: https://www.yicaiglobal.com/news/meituan-launches-its-second-drone-delivery-network-in-china-at-shanghai-west-bund
+    published: "2026-09"
+  - id: s-p2-05-gxo
+    publisher: "Intelligent CIO"
+    title: "GXO and Agility Robotics to deploy humanoid robots at more US warehouses in 2027"
+    url: https://www.intelligentcio.com/north-america/2026/11/02/gxo-and-agility-robotics-to-deploy-humanoid-robots-at-more-us-warehouses-in-2027/
+    published: "2026-11-02"
+  - id: s-p2-05-gxo-pilots
+    publisher: "Association for Advancing Automation"
+    title: "GXO plans 20,000 robots in 2026. None of them will be humanoids"
+    url: https://automate.org/robotics/industry-insights/gxo-plans-20-000-robots-in-2026-none-of-them-will-be-humanoids
+    published: "2026"
+  - id: s-p2-05-anybotics
+    publisher: "The Robot Report"
+    title: "ANYbotics earns strategic investment from Climate Investment"
+    url: https://www.therobotreport.com/anybotics-earns-strategic-investment-from-climate-investment/
+    published: "2025-09"
+  - id: s-p2-05-lae
+    publisher: "CGTN"
+    title: "Can China grow its low-altitude economy from 1.5 tln to 3.5 tln yuan?"
+    url: https://news.cgtn.com/news/2026-05-27/Can-China-grow-its-low-altitude-economy-from-1-5-tln-to-3-5-tln-yuan--1No1thCOPBe/share_amp.html
+    published: "2026-05-27"
+  - id: s-p2-05-caac
+    publisher: "Gansu Belt and Road portal (Xinhua)"
+    title: "China's civil aviation regulator sets up low-altitude safety department"
+    url: https://ydyl.gansu.gov.cn/enggsydyl/news/topnews/202605/t20260514_36349.html
+    published: "2026-05-14"
+# phase2:end
 todos: []

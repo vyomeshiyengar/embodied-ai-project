@@ -870,6 +870,18 @@ places:
 scenarios: []
 war_games: []
 recommendation_candidate: Null
+# phase2:begin
+benefits:
+  - id: b03-bridge-cost
+    title: "Cheaper bridge inspections with less risk to inspectors"
+    detail: "Minnesota DOT reports drone bridge inspections cost 40% less on average than traditional methods. Drones also reduce the need for snooper trucks, rope access and lane closures that put inspectors near traffic."
+    type_ids: [t-inspection-drones-uas]
+    sources:
+      - s-p2-03-fhwa
+      - s-p2-03-its
+    as_of: 2026-12-31
+    review: pending
+# phase2:end
 sources:
   - id: s-easa-drone-rules
     publisher: EASA
@@ -1007,6 +1019,16 @@ sources:
     publisher: PUB
     title: Condition Assessment of Deep Tunnel Sewerage System Tunnel (Global Innovation Challenge 2024)
     url: https://pub.gov.sg/Industry/Events%20and%20Programmes/Global%20Innovation%20Challenge/Challenges/2024/Condition%20Assessment%20of%20Deep%20Tunnel%20Sewerage%20System%20Tunnel
+# phase2:begin
+  - id: s-p2-03-fhwa
+    publisher: "FHWA Innovator"
+    title: "Unmanned aerial systems take flight in highway transportation"
+    url: https://www.fhwa.dot.gov/innovation/innovator/issue77/page_02.html
+  - id: s-p2-03-its
+    publisher: "US DOT ITS JPO"
+    title: "Unmanned aerial systems (UAS) for roadway operations"
+    url: https://www.itskrs.its.dot.gov/briefings/executive-briefing/unmanned-aerial-systems-uas-roadway-operations
+# phase2:end
 todos:
   - Risk "System-wide shut down" has category "in between"; treated as likely. Owner to confirm.
   - 'Needs source: type "Inspection drones (UAS)"'

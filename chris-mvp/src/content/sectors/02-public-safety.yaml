@@ -1014,6 +1014,52 @@ war_games:
   - id: w-a-council-debate-on-arming-a-robot-after
     title: A council debate on arming a robot after an officer is killed.
 recommendation_candidate: 'A shared "public safety robotics charter" cities adopt together: no weapons on robots, published flight logs, short default retention, AI analytics only with council approval, and a mutual-aid airspace plan for disasters. Joining cities could pool counter-drone capacity and replacement drone purchasing.'
+# phase2:begin
+benefits:
+  - id: b02-dfr-speed
+    title: "Faster eyes on 911 calls"
+    detail: "Chula Vista police data show drones sent to more than 16,000 calls arrived in under two minutes on average. A drone view can help officers decide what to send before they arrive. These are department figures."
+    type_ids: [t-dfr-drones-dock-based-bvlos]
+    sources:
+      - s-p2-02-marshall
+    as_of: 2026-12-31
+    review: pending
+  - id: b02-aed-first
+    title: "Defibrillators that arrive before the ambulance"
+    detail: "In a Swedish study of drone-delivered defibrillators, the drone arrived before the ambulance in 37 of 55 suspected cardiac arrests (67%), a median of 3 minutes 14 seconds earlier."
+    type_ids: [t-medical-and-aed-delivery-drones]
+    sources:
+      - s-p2-lancet-aed
+    as_of: 2026-12-31
+    review: pending
+public_response:
+  - id: pr02-digidog
+    place: "New York City, NY (2021)"
+    reaction: "A video of the NYPD's robot dog leaving a public housing building went viral. Critics called it militarized and a poor use of money."
+    city_action: "Council leaders sought records on the device, and the NYPD ended its $94,000 lease four months early."
+    sources:
+      - s-p2-02-digidog
+    as_of: 2026-12-31
+    review: pending
+  - id: pr02-sf-lethal
+    place: "San Francisco, CA (2022)"
+    reaction: "After supervisors allowed police robots to use deadly force in emergencies, residents rallied at City Hall and over 50 groups signed a letter against it."
+    city_action: "A week later the Board banned lethal force by robots and sent the policy back to committee for more public comment."
+    sources:
+      - s-p2-02-sf-ban
+      - s-p2-02-eff
+    as_of: 2026-12-31
+    review: pending
+  - id: pr02-chula-vista
+    place: "Chula Vista, CA"
+    reaction: "Residents and a local publisher raised privacy concerns and sued for access to drone footage."
+    city_action: "Police publish every flight, its path and its reason on a public portal and changed how calls are coded there, but they do not release the video."
+    sources:
+      - s-p2-02-govtech
+      - s-p2-02-cv-portal
+    as_of: 2026-12-31
+    review: pending
+# phase2:end
 sources:
   - id: s-nist-response-robots
     publisher: NIST
@@ -1248,6 +1294,41 @@ sources:
     publisher: Bundesnetzagentur
     title: Prohibited practices
     url: https://bundesnetzagentur.de/EN/Areas/Digitalisation/AI/08_ProhibitedPractices/start.html
+# phase2:begin
+  - id: s-p2-02-marshall
+    publisher: "The Marshall Project"
+    title: "Police drones are going where no drone has gone before"
+    url: https://www.themarshallproject.org/2023/07/29/police-drone-california-911
+    published: "2023-07-29"
+  - id: s-p2-lancet-aed
+    publisher: "The Lancet Digital Health (Schierbeck et al.)"
+    title: "Drone delivery of automated external defibrillators compared with ambulance arrival in real-life suspected out-of-hospital cardiac arrests"
+    url: https://www.vgregion.se/contentassets/74ed4a24d73c4f648bcc87aa22721539/schierbeck-et-al-the-lancet-dh-aed-drones-231123.pdf
+    published: "2023-11"
+  - id: s-p2-02-digidog
+    publisher: "CBS News New York"
+    title: "NYPD ends contract with Digidog early after public backlash"
+    url: https://www.cbsnews.com/newyork/news/nypd-ends-contract-with-digidog
+    published: "2021-04"
+  - id: s-p2-02-sf-ban
+    publisher: "Fortune"
+    title: "San Francisco bans killer robots a week after authorizing deadly force"
+    url: https://fortune.com/2022/12/07/san-francisco-bans-killer-robots-week-after-authorizing-deadly-force/
+    published: "2022-12-07"
+  - id: s-p2-02-eff
+    publisher: "Electronic Frontier Foundation"
+    title: "Victory! San Francisco bans killer robots, for now"
+    url: https://www.eff.org/deeplinks/2022/12/victory-san-francisco-bans-killer-robotsfor-now
+    published: "2022-12"
+  - id: s-p2-02-govtech
+    publisher: "Government Technology"
+    title: "Drone cops: the future of policing American cities"
+    url: https://insider.govtech.com/california/news/drone-cops-the-future-of-policing-american-cities
+  - id: s-p2-02-cv-portal
+    publisher: "Chula Vista Police Department"
+    title: "UAS drone program"
+    url: https://chulavistaca.gov/departments/police-department/programs/uas-drone-program
+# phase2:end
 todos:
   - Removed interview-based text in risk case; find a public source if it should stay.
   - 'Needs source: type "Tactical and indoor drones"'

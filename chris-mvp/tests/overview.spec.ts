@@ -17,7 +17,7 @@ test('overview: technology cards above the 3D world drive the detail panel', asy
   await second.click();
   await expect(second).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator(`[data-detail="${id}"]`)).toBeVisible();
-  await expect(page.locator(`[data-detail="${id}"] .sources`)).toBeVisible();
+  await expect(page.locator(`[data-detail="${id}"] > .sources`)).toBeVisible();
   await expect(page.locator('[data-world]')).toHaveAttribute('data-selected', id);
   await expect(page).toHaveURL(new RegExp(`\\?type=${id}$`));
   // Next and Previous walk the cards.
@@ -26,7 +26,7 @@ test('overview: technology cards above the 3D world drive the detail panel', asy
   await page.locator('[data-detail]:visible [data-step="-1"]').click();
   await expect(second).toHaveAttribute('aria-pressed', 'true');
   // Reset view clears the selection.
-  await page.locator('.world-reset').click();
+  await page.locator('[data-world] .world-reset').click();
   await expect(page.locator('[data-intro]')).toBeVisible();
 });
 
@@ -47,7 +47,7 @@ test('overview: reduce motion freezes the scene and the local control can resume
   await expect(page.locator('[data-world] canvas')).toBeVisible({ timeout: 30_000 });
   await page.getByRole('button', { name: 'Reduce motion' }).click();
   await expect(page.locator('[data-world]')).toHaveAttribute('data-paused', 'true');
-  await page.getByRole('button', { name: 'Play animation' }).click();
+  await page.locator('[data-world]').getByRole('button', { name: 'Play animation' }).click();
   await expect(page.locator('[data-world]')).toHaveAttribute('data-paused', 'false');
 });
 

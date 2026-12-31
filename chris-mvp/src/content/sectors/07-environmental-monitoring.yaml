@@ -893,6 +893,36 @@ places:
 scenarios: []
 war_games: []
 recommendation_candidate: Null
+# phase2:begin
+benefits:
+  - id: b07-methane-maps
+    title: "Gas leak repairs aimed where they matter most"
+    detail: "New Jersey's largest utility used methane maps from sensor-equipped Street View cars to rank pipe replacement. It reported an 83% cut in measured methane emissions in the target areas while replacing a third fewer miles of pipe. Figures come from the utility and EDF."
+    type_ids: [t-sensor-equipped-street-vehicles-and]
+    sources:
+      - s-p2-07-edf-impact
+      - s-p2-07-pseg
+    as_of: 2026-12-31
+    review: pending
+  - id: b07-trash-wheel
+    title: "Tons of trash stopped before the harbor"
+    detail: "Baltimore's newest trash wheel, at the mouth of the Gwynns Falls, can collect about 300 tons of trash and debris a year."
+    type_ids: [t-river-trash-interceptors-and-floatin]
+    sources:
+      - s-p2-07-gwynnda
+    as_of: 2026-12-31
+    review: pending
+public_response:
+  - id: pr07-baltimore
+    place: "Baltimore, MD (2021)"
+    reaction: "Residents embraced the city's trash wheels and voted on a name for the fourth one, choosing a resident's idea: Gwynnda the Good Wheel of the West."
+    city_action: "The city's Department of Public Works funds the operation of the wheels each year, and Baltimore County and the state port agency joined in funding the new one."
+    sources:
+      - s-p2-07-gwynnda
+      - s-p2-07-sbgp
+    as_of: 2026-12-31
+    review: pending
+# phase2:end
 sources:
   - id: s-faa-part107
     publisher: FAA
@@ -1059,6 +1089,26 @@ sources:
     title: This solar-powered device aims to clean 1,000 rivers. Will it work?
     url: https://news.mongabay.com/2020/03/this-solar-powered-device-aims-to-clean-1000-rivers-will-it-work
     published: 2020-03
+# phase2:begin
+  - id: s-p2-07-edf-impact
+    publisher: "Environmental Defense Fund"
+    title: "Reducing pipeline methane emissions with mobile leak data (PSE&G results)"
+    url: https://blogs.edf.org/energyexchange/?p=14553
+  - id: s-p2-07-pseg
+    publisher: "PR Newswire (PSE&G)"
+    title: "PSE&G teams with Google, EDF to stop methane leaks"
+    url: https://prnewswire.com/news-releases/pseg-teams-with-google-edf-to-stop-methane-leaks-300377189.html
+  - id: s-p2-07-gwynnda
+    publisher: "CBS News Baltimore"
+    title: "Meet Baltimore's fourth trash wheel: Gwynnda the Good Wheel of the West"
+    url: https://www.cbsnews.com/baltimore/news/meet-baltimores-fourth-trash-wheel-gwynnda-the-good-wheel-of-the-west
+    published: "2021"
+  - id: s-p2-07-sbgp
+    publisher: "South Baltimore Gateway Partnership"
+    title: "Baltimore welcomes its fourth trash wheel: Gwynnda the Good Wheel of the West"
+    url: https://sbgpartnership.org/baltimore-welcomes-its-fourth-trash-wheel-gwynnda-the-good-wheel-of-the-west/
+    published: "2021"
+# phase2:end
 todos:
   - 'Needs source: type "Air-quality drones"'
   - 'Needs source: type "Sensor-equipped street vehicles and ground robots"'

@@ -62,6 +62,15 @@ types:
     running_in: Diligent Moxi, Aethon TUG, NEURA bed mover
     city_response: Moxi passed 1.25M deliveries across ~25 US hospitals; maker bought by sidewalk-robot firm Serve in Jan 2026. TUG fleet was found remotely hijackable in 2022.
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Moving to a second generation. Diligent, now owned by Serve Robotics, began rolling out Moxi 2.0 in 2026 after five years in hospitals."
+      sources:
+        - s-f09-diligent-serve
+        - s-f09-robotreport-moxi
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-pdf-02
       - s-pdf-01
@@ -78,6 +87,14 @@ types:
     running_in: Intuitive da Vinci, Surgical Robot Transformer (research)
     city_response: "14 years of FDA reports (2000–2013): 144 deaths and 1,391 injuries among 10,624 adverse-event reports"
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Research is moving toward robots that do steps on their own. A Johns Hopkins robot removed gallbladders from pig tissue without human help in 2025, though no human trials have been announced."
+      sources:
+        - s-p2-09-srth
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-pdf-03
       - s-f09-alemzadeh-pmc
@@ -115,6 +132,15 @@ types:
     running_in: ElliQ, Hyodol, PARO seal
     city_response: New York State funded ElliQ for 900+ seniors; ~14,500 Hyodol dolls in Korea, many issued by municipalities
     progression: null
+    # phase2:begin
+    outlook:
+      text: "New York extended its program with a three-year, $2.1 million agreement and reports a waitlist. Debate continues about older adults forming bonds with machines."
+      sources:
+        - s-p2-09-nysofa-extend
+        - s-p2-09-globe
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-pdf-04
       - s-f09-nysofa-program
@@ -151,6 +177,15 @@ types:
     running_in: Zipline P2 (Cleveland Clinic, Mayo, Intermountain, Advocate)
     city_response: Cleveland Clinic made home prescription delivery permanent in Aug 2026; Advocate plans the largest US network from 2027
     progression: null
+    # phase2:begin
+    outlook:
+      text: "From pilots to permanent service: Cleveland Clinic made home prescription delivery permanent in August 2026, and Advocate Health plans the largest US hospital drone network from 2027."
+      sources:
+        - s-f09-cleveland-newsroom
+        - s-f09-fierce-advocate
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f09-dronexl-cleveland
       - s-f09-cleveland-newsroom
@@ -164,6 +199,15 @@ types:
     running_in: Everdrone (Gothenburg region)
     city_response: Beat the ambulance in about two-thirds of cases, by ~3 minutes; first life saved Dec 2021
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Reaching the US through research programs: Forsyth County, NC (with Duke) and James City County, VA (with VCU) now send drones with defibrillators on real 911 calls. Wider use needs more funding and FAA approvals."
+      sources:
+        - s-p2-09-duke
+        - s-p2-09-vcu
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-pdf-05
       - s-f09-schierbeck-lancet
@@ -909,6 +953,43 @@ places:
 scenarios: []
 war_games: []
 recommendation_candidate: Null
+# phase2:begin
+benefits:
+  - id: b09-aed-first
+    title: "Defibrillators that arrive before the ambulance"
+    detail: "In a Swedish study, drone-delivered defibrillators arrived before the ambulance in about two-thirds of suspected cardiac arrests, a median of about 3 minutes earlier."
+    type_ids: [t-emergency-drones-aed]
+    sources:
+      - s-f09-schierbeck-lancet
+    as_of: 2026-12-31
+    review: pending
+  - id: b09-elliq
+    title: "Less loneliness among older adults living alone"
+    detail: "In New York State's program, 95% of participating older adults reported less loneliness with an AI companion device. This is a survey run by the state and the vendor, not an independent study."
+    type_ids: [t-companion-social-robots]
+    sources:
+      - s-p2-09-nysofa-95
+    as_of: 2026-12-31
+    review: pending
+  - id: b09-moxi-time
+    title: "Time back for nurses"
+    detail: "Hospitals report delivery robots saving nurses walking and errands; in a nurse survey, most said the robot gave them more time with patients. Figures come from the maker and pilot sites."
+    type_ids: [t-autonomous-logistics-robots]
+    sources:
+      - s-p2-09-beckers
+    as_of: 2026-12-31
+    review: pending
+public_response:
+  - id: pr09-kaiser
+    place: "Fremont, CA (2019)"
+    reaction: "A family spoke out after a doctor on a telepresence robot told their 78-year-old relative he was dying. They said it lacked compassion and asked that patients be able to choose an in-person doctor."
+    city_action: "The hospital apologized, said a nurse was present as its policy requires, and said it would review how it uses video visits."
+    sources:
+      - s-f09-cbssf-kaiser
+      - s-p2-09-kaiser-abc
+    as_of: 2026-12-31
+    review: pending
+# phase2:end
 sources:
   - id: s-g09-rwanda-zipline-1
     publisher: Gavi
@@ -1247,4 +1328,43 @@ sources:
     title: Illinois is the first state to ban AI therapists
     url: https://www.engadget.com/ai/illinois-is-the-first-state-to-ban-ai-therapists-145755797.html
 
+# phase2:begin
+  - id: s-p2-09-nysofa-95
+    publisher: "NY State Office for the Aging"
+    title: "NYSOFA's rollout of AI companion robot ElliQ shows 95% reduction in loneliness"
+    url: https://aging.ny.gov/news/nysofas-rollout-ai-companion-robot-elliq-shows-95-reduction-loneliness
+    published: "2023-08-01"
+  - id: s-p2-09-beckers
+    publisher: "Becker's Hospital Review"
+    title: "Hospital robots bolstering nurses' energy, time"
+    url: https://www.beckershospitalreview.com/healthcare-information-technology/hospital-robots-bolstering-nurses-energy-time/
+  - id: s-p2-09-kaiser-abc
+    publisher: "ABC7 News"
+    title: "Daughter speaks out after father told he's dying by doctor on robot video"
+    url: https://abc7news.com/post/daughter-speaks-out-after-father-told-hes-dying-by-doctor-on-robot-video/5184805/
+    published: "2019-03"
+  - id: s-p2-09-srth
+    publisher: "Johns Hopkins University"
+    title: "Robot performs first realistic surgery without human help"
+    url: https://hub.jhu.edu/2025/07/09/robot-performs-first-realistic-surgery-without-human-help
+    published: "2025-07-09"
+  - id: s-p2-09-nysofa-extend
+    publisher: "The Robot Report"
+    title: "NYSOFA expands partnership with Intuition Robotics to bring ElliQ to more seniors"
+    url: https://www.therobotreport.com/nysofa-expands-partnership-intuition-robotics-bring-elliq-more-seniors/
+  - id: s-p2-09-globe
+    publisher: "The Boston Globe (opinion)"
+    title: "Seniors, loneliness and relationships with robots"
+    url: https://www.bostonglobe.com/2026/06/28/opinion/seniors-loneliness-robots-relationship-elliq
+    published: "2026-06-28"
+  - id: s-p2-09-duke
+    publisher: "Duke Health"
+    title: "Drones now deliver AEDs during real 911 calls in first-of-its-kind US study"
+    url: https://corporate.dukehealth.org/news/drones-now-deliver-aeds-during-real-911-calls-first-its-kind-us-study
+  - id: s-p2-09-vcu
+    publisher: "VPM News"
+    title: "James City County and VCU test drone AED delivery"
+    url: https://www.vpm.org/news/2026-08-17/jcc-vcu-aed-toano-virginia-forsyth-north-caroline-heart-health-test
+    published: "2026-08-17"
+# phase2:end
 todos: []
