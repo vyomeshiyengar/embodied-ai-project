@@ -78,6 +78,15 @@ types:
     running_in: null
     city_response: null
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Still at the prototype stage. Products such as Revere Robotics' Curbie and Oshkosh's HARR-E concept move carts to the curb or a collection point, but no city pilot has been reported."
+      sources:
+        - s-p2-04-curbie
+        - s-p2-04-harre
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f04-binbot
   - id: t-ai-powered-robots-and-machines-autom
@@ -89,6 +98,16 @@ types:
     running_in: null
     city_response: null
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Moving from single robots to whole AI-run plants for mixed household waste, such as AMP's April 2026 expansion with Virginia's SPSA. A 2026 review finds operators using AI more for detection and quality control, because robot grippers and speed still limit sorting."
+      sources:
+        - s-p2-04-amp-spsa
+        - s-p2-04-amp-scale
+        - s-p2-04-nist-review
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f04-epa-sorting
       - s-f04-sarasota
@@ -102,6 +121,15 @@ types:
     running_in: null
     city_response: null
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Robotic-arm side loaders keep spreading, with a person still driving; Concord, NH starts a two-year pilot in June 2026. A 2024 National Academies review found driverless refuse trucks had been piloted but were not commercially available."
+      sources:
+        - s-p2-04-concord
+        - s-p2-04-nas
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f04-mack-arm
       - s-f04-volvo-truck
@@ -114,6 +142,16 @@ types:
     running_in: Shenzhen, China
     city_response: Shenzhen has introduced a common identification and oversight system for AI sanitation robots.
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Moving from pilots to service contracts. Porvoo, Finland buys a sweeping service from Trombia from August 2026, Shenyang deployed 12 Level 4 sweepers in March 2026, and Abu Dhabi signed a five-year deal with Micropolis Robotics in June 2026."
+      sources:
+        - s-p2-04-porvoo
+        - s-p2-04-shenyang
+        - s-p2-04-abudhabi
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f04-shenzhen
       - s-c04-shenzhen-cleaning
@@ -566,6 +604,37 @@ scenarios:
     city_action: Keep manual backup capacity, require incident reporting and review equipment contracts as waste streams change.
 war_games: []
 recommendation_candidate: Null
+# phase2:begin
+benefits:
+  - id: b04-asl-injuries
+    title: "Fewer struck-by injuries for collection crews"
+    detail: "NIOSH recommends automated side-loader trucks so the driver runs the pickup arm from the cab instead of working beside traffic. A study across 345 collection facilities found lower injury rates where more routes were automated, though the effect was not statistically significant."
+    type_ids: [t-ai-driven-automation-system-self-dri]
+    sources:
+      - s-p2-04-niosh-asl
+      - s-p2-04-asl-study
+    as_of: 2026-12-31
+    review: pending
+  - id: b04-sorting-hazards
+    title: "Robots take hazardous picks off the sorting line"
+    detail: "Recycling operators report robots removing items such as needles from the line and moving staff to safer tasks. Recology reported cleaner plastic bales at its San Francisco plant after installing robots; this is an operator report, not a controlled study."
+    type_ids: [t-ai-powered-robots-and-machines-autom]
+    sources:
+      - s-p2-04-routefifty
+      - s-p2-04-axios
+    as_of: 2026-12-31
+    review: pending
+public_response:
+  - id: pr04-syracuse
+    place: "Syracuse, NY (2023)"
+    reaction: "As the city moved to uniform carts for semi-automated pickup, residents told councilors the carts were too big, worried about theft, and questioned fees."
+    city_action: "The city phased the rollout with fact sheets and two weeks of warnings before citations, and the council moved to cut the fine from $200 to $75 during the transition."
+    sources:
+      - s-p2-04-wrvo
+      - s-p2-04-syr-citations
+    as_of: 2026-12-31
+    review: pending
+# phase2:end
 sources:
   - id: s-f04-binbot
     publisher: NVIDIA Developer
@@ -675,4 +744,82 @@ sources:
     publisher: Circular Services
     title: Sarasota materials recovery facility
     url: https://circularservices.com/locations/sarasota-fl/
+# phase2:begin
+  - id: s-p2-04-niosh-asl
+    publisher: "NIOSH (CDC)"
+    title: "NIOSH Workplace Solutions 2024-123 on refuse truck safety"
+    url: https://cdc.gov/niosh/docs/wp-solutions/2024-123/pdfs/2024-123.pdf
+    published: "2024"
+  - id: s-p2-04-asl-study
+    publisher: "UTHealth School of Public Health (dissertation)"
+    title: "Dissertation on automated side loaders and injury rates in residential waste collection"
+    url: https://digitalcommons.library.tmc.edu/dissertations/AAI1506966
+  - id: s-p2-04-routefifty
+    publisher: "Route Fifty"
+    title: "AI-enabled robots may increase recycling, workplace safety"
+    url: https://www.route-fifty.com/emerging-tech/2023/01/ai-enabled-robots-may-increase-recycling-workplace-safety/382052/
+    published: "2023-01"
+  - id: s-p2-04-axios
+    publisher: "Axios"
+    title: "AI-powered robots could fix recycling's biggest problems"
+    url: https://www.axios.com/2023/04/04/recycling-robots-ai-landfill
+    published: "2023-04-04"
+  - id: s-p2-04-curbie
+    publisher: "Gadget Review"
+    title: "Revere Robotics is building a robot that takes your trash to the curb and brings it back"
+    url: https://www.gadgetreview.com/revere-robotics-is-building-a-robot-that-takes-your-trash-to-the-curb-and-brings-it-back
+  - id: s-p2-04-harre
+    publisher: "Fox News"
+    title: "New HARR-E robot lets you summon trash pickup like an Uber for your garbage"
+    url: https://www.foxnews.com/us/new-harr-e-robot-lets-you-summon-trash-pickup-like-uber-your-garbage
+  - id: s-p2-04-amp-spsa
+    publisher: "Business Wire (AMP)"
+    title: "AMP expands Virginia mixed waste processing capacity under SPSA partnership"
+    url: https://secure.businesswire.com/news/home/20260402977024/en/AMP-Expands-Virginia-Mixed-Waste-Processing-Capacity-Under-SPSA-Partnership
+    published: "2026-04-02"
+  - id: s-p2-04-amp-scale
+    publisher: "TechCrunch"
+    title: "AMP Robotics raises $91M to build more robot-filled waste sorting facilities"
+    url: https://techcrunch.com/2024/12/05/amp-robotics-raises-91m-to-build-more-robot-filled-waste-sorting-facilities/
+    published: "2024-12-05"
+  - id: s-p2-04-nist-review
+    publisher: "NIST"
+    title: "Robotic sorting and artificial intelligence in material recovery facilities: a mixed methods study"
+    url: https://www.nist.gov/publications/robotic-sorting-and-artificial-intelligence-material-recovery-facilities-mixed-methods
+    published: "2026"
+  - id: s-p2-04-concord
+    publisher: "City of Concord, NH"
+    title: "Automated collection"
+    url: https://concordnh.gov/2041/Automated-Collection
+  - id: s-p2-04-nas
+    publisher: "National Academies"
+    title: "Automated applications for infrastructure owner-operator fleets"
+    url: https://www.nationalacademies.org/read/27903/chapter/13
+    published: "2024"
+  - id: s-p2-04-porvoo
+    publisher: "Kurrant"
+    title: "City of Porvoo deploys autonomous electric street sweeper from Trombia Technologies"
+    url: https://kurrant.com/?p=47542
+    published: "2026"
+  - id: s-p2-04-shenyang
+    publisher: "CGTN"
+    title: "China rolls out L4 autonomous street sweeping vehicles"
+    url: https://news.cgtn.com/news/2026-04-02/China-rolls-out-L4-autonomous-street-sweeping-vehicles-1M0M1zaj2p2/share_amp.html
+    published: "2026-04-02"
+  - id: s-p2-04-abudhabi
+    publisher: "The AI Insider"
+    title: "Micropolis Robotics signs five-year autonomous sweeper deployment agreement with Abu Dhabi government"
+    url: https://theaiinsider.tech/2026/06/17/micropolis-robotics-signs-five-year-autonomous-sweeper-deployment-agreement-with-abu-dhabi-government/
+    published: "2026-06-17"
+  - id: s-p2-04-wrvo
+    publisher: "WRVO Public Media"
+    title: "Councilors voice concerns amid Syracuse sanitation cart rollout"
+    url: https://www.wrvo.org/regional-news/2023-07-18/councilors-voice-concerns-amid-syracuse-sanitation-cart-rollout
+    published: "2023-07-18"
+  - id: s-p2-04-syr-citations
+    publisher: "City of Syracuse"
+    title: "City to begin issuing citations for improper trash setout in phase one"
+    url: https://syr.gov/News/2023/City-News/2023-06-16-Mayors-Office-News-10AM
+    published: "2023-06-16"
+# phase2:end
 todos: []

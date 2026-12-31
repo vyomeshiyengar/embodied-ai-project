@@ -19,7 +19,7 @@ const { s } = Astro.props;
           <h3>{x.place}</h3>
           <dl>
             <div><dt>What residents did</dt><dd>{x.reaction}</dd></div>
-            <div><dt>How the city responded</dt><dd>{x.city_action}</dd></div>
+            <div><dt>What happened next</dt><dd>{x.city_action}</dd></div>
           </dl>
           <div class="pr-foot">
             <Sources ids={x.sources} sector={s} asOf={x.as_of} compact />

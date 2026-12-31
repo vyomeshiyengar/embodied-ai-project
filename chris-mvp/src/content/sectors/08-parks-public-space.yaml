@@ -58,6 +58,15 @@ types:
     running_in: Turf Tank (Sioux Falls, SD; Chattanooga, TN; South Burlington, VT)
     city_response: Sioux Falls has used one for two seasons; lining fields once took a team of five multiple days
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Spreading from one parks department to the next. Sioux Falls has used one for two seasons, and Chattanooga added a second robot in 2024."
+      sources:
+        - s-f08-pigeon605
+        - s-f08-turftank-chatt
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f08-pigeon605
       - s-f08-turftank-chatt
@@ -70,6 +79,16 @@ types:
     running_in: Sioux Falls, Mobile (AL), Calgary, Edmonton, Dallas, Richmond (BC) pilots
     city_response: Sioux Falls runs ~8 robotic mowers after starting at four sites in 2025; Mobile paid $85,247 for two. Cities say seasonal, not full-time, labor is affected
     progression: null
+    # phase2:begin
+    outlook:
+      text: "More cities are budgeting for fleets: Dallas launched robotic mowers in late 2024 and Mobile expects them to pay back within two years. An Auburn test found them slower than manual mowers and not safe to leave unsupervised near people."
+      sources:
+        - s-f08-dallas-bulletin
+        - s-f08-fox10-mobile
+        - s-p2-08-auburn
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-pdf-01
       - s-f08-local12-sf
@@ -86,6 +105,14 @@ types:
     running_in: Kress mowers on Milwaukee County Parks courses
     city_response: Crews see them as "a tool, not a threat"
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Best suited for now to fenced, low-traffic turf such as Milwaukee County's golf courses, where crews see them as a tool, not a threat."
+      sources:
+        - s-f08-tmj4-milwaukee
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f08-tmj4-milwaukee
   - id: t-tree-inspection-and-forestry-drones
@@ -109,6 +136,14 @@ types:
     running_in: Temple of Heaven Park (Beijing)
     city_response: Cleaning robots drew crowds as attractions; Beijing planned 72 robots and smart devices across its municipal parks in 2026
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Scaling in China: Beijing planned 72 robots and smart devices across its municipal parks in 2026."
+      sources:
+        - s-f08-beijing-72
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f08-beijing-72
   - id: t-security-patrol-robots
@@ -120,6 +155,15 @@ types:
     running_in: Knightscope K5 (Huntington Park, CA; NYC subway), Xavier (Singapore), Spot (Singapore)
     city_response: Huntington Park's K5 failed to summon help in 2019 but was renewed; NYC ended its K5 pilot in 2024; Singapore runs patrol robots alongside officers
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Mixed results. Huntington Park renewed its patrol robot for a sixth year, while New York ended its subway trial after about four months."
+      sources:
+        - s-f08-bw-hp-renew
+        - s-f08-engadget-nyc-k5
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-pdf-02
       - s-f08-nbc-hp
@@ -136,6 +180,15 @@ types:
     running_in: Qianhai Stone Park robot volunteer station (Shenzhen); AGIBOT at Chimelong Spaceship Park (Zhuhai)
     city_response: Shenzhen replaced human volunteers with robots offering eight services; Chimelong runs 300+ humanoids in open walkways
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Growing fastest in China: a Shenzhen park runs a robot volunteer station, and Chimelong runs over 300 humanoids in open walkways."
+      sources:
+        - s-f08-sz-volunteer
+        - s-f08-agibot-chimelong
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f08-sz-volunteer
       - s-f08-eweek-sz-volunteers
@@ -149,6 +202,14 @@ types:
     running_in: BeBot (Detroit Belle Isle, Lake Tahoe, Muskegon)
     city_response: Found 6,315 hidden pieces on Tahoe beaches after volunteers had already cleaned them
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Moving from pilot to a seasonal routine: Detroit brought BeBot back to Belle Isle for a third summer in 2026."
+      sources:
+        - s-f08-detroit-bebot
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f08-southtahoe-bebot
       - s-f08-detroit-bebot
@@ -162,6 +223,14 @@ types:
     running_in: Clearbot (Hong Kong, Bengaluru, Shillong)
     city_response: About a dozen boats for government and corporate clients; data shows where waste enters
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Still a small market: about a dozen boats serve government and corporate clients, and their camera logs show where waste enters the water."
+      sources:
+        - s-f08-krdo-clearbot
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f08-krdo-clearbot
   - id: t-lifesaving-and-shark-spotting-drones
@@ -173,6 +242,15 @@ types:
     running_in: NYC (40+ drones), Atlantic City and Ocean County (NJ), NY State parks (46), Little Ripper (NSW)
     city_response: First drone rescue at Lennox Head, Australia, 2018; a NJ sheriff's drone kept a rip-current swimmer afloat in July 2026
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Expanding each summer. New York State added drones for shark monitoring in 2026, and New York City drones now drop flotation devices to swimmers in distress."
+      sources:
+        - s-f08-ny-gov-drones
+        - s-f08-amny-drones
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f08-amny-drones
       - s-f08-ny-gov-drones
@@ -188,6 +266,15 @@ types:
     running_in: NPS administrative use; police DFR programs (Chula Vista, Oceanside, Tucson)
     city_response: National parks ban public drones; ~1,500 US police departments have some drone program (EFF estimate)
     progression: null
+    # phase2:begin
+    outlook:
+      text: "About 1,500 US police departments have a drone program, and more cities are making first-responder drone pilots permanent. Privacy reviews are slowing some expansions."
+      sources:
+        - s-f08-investigatetv-dfr
+        - s-f08-kpbs-oceanside
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f08-nps-prohibition
       - s-f08-investigatetv-dfr
@@ -201,6 +288,14 @@ types:
     running_in: Simulated in MetaUrban (UCLA)
     city_response: Research-only so far; benchmarks show a robot's body design strongly changes how well its navigation AI learns and performs
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Still in research. In the MetaUrban simulator, the best robots reach their goal only 66% of the time, and 36% when they also have to move politely around people."
+      sources:
+        - s-f08-metaurban-paper
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f08-metaurban-project
       - s-f08-metaurban-paper
@@ -909,6 +1004,45 @@ places:
 scenarios: []
 war_games: []
 recommendation_candidate: Null
+# phase2:begin
+benefits:
+  - id: b08-line-paint
+    title: "Fields marked in a fraction of the time"
+    detail: "Parks departments report large labor savings from line-painting robots: Chattanooga cut football field painting from 20 hours to about 3.5, and Alexander City, AL reported 84% less paint. These are vendor case studies."
+    type_ids: [t-line-painting-robots]
+    sources:
+      - s-f08-turftank-chatt
+      - s-p2-08-alexander
+    as_of: 2026-12-31
+    review: pending
+  - id: b08-hidden-litter
+    title: "Finds litter that volunteers miss"
+    detail: "On Lake Tahoe beaches, a sand-sifting robot found 6,315 buried pieces of litter after volunteers had already cleaned them."
+    type_ids: [t-sand-sifting-robots]
+    sources:
+      - s-f08-tahoe-6315
+    as_of: 2026-12-31
+    review: pending
+public_response:
+  - id: pr08-huntington-park
+    place: "Huntington Park, CA (2019)"
+    reaction: "During a fight in a park, a woman pressed a patrol robot's emergency button. It told her to step aside, because the button was not yet connected to police. The story drew national coverage."
+    city_action: "The city kept the robot and renewed its contract for a sixth year in 2024."
+    sources:
+      - s-f08-nbc-hp
+      - s-f08-bw-hp-renew
+    as_of: 2026-12-31
+    review: pending
+  - id: pr08-oceanside
+    place: "Oceanside, CA (2026)"
+    reaction: "A privacy rights group pushed back on police plans to make a drone-as-first-responder pilot permanent and add a second drone."
+    city_action: "The council approved the pilot with a public flight-activity dashboard so residents can see each deployment. Police say it cuts response times."
+    sources:
+      - s-f08-kpbs-oceanside
+      - s-p2-08-oceanside-pilot
+    as_of: 2026-12-31
+    review: pending
+# phase2:end
 sources:
   - id: s-eu-machinery-consolidated
     publisher: EUR-Lex
@@ -1284,5 +1418,21 @@ sources:
     title: Knightscope park patrol robot ignored emergency alert
     url: https://incidentdatabase.ai/cite/77
 
+# phase2:begin
+  - id: s-p2-08-alexander
+    publisher: "Turf Tank (vendor case study)"
+    title: "Alexander City, AL"
+    url: https://turftank.com/us/alexander-city/
+  - id: s-p2-08-oceanside-pilot
+    publisher: "KPBS"
+    title: "Oceanside Police Department begins drone response pilot program"
+    url: https://www.kpbs.org/news/science-technology/2025/08/19/oceanside-police-department-begins-drone-response-pilot-program
+    published: "2025-08-19"
+  - id: s-p2-08-auburn
+    publisher: "Auburn University (master's thesis)"
+    title: "Master's thesis (L. Erbrick) on autonomous commercial mower speed and obstacle detection"
+    url: https://etd.auburn.edu/handle/10415/10123
+    published: "2025-12-08"
+# phase2:end
 todos:
   - Place "US national parks" has no map location.

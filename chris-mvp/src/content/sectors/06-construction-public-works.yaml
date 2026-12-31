@@ -80,6 +80,14 @@ types:
     running_in: null
     city_response: null
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Contractors are more positive about robotics but fewer use it: the share deploying robots fell from 65% to 46% in 2025, as firms moved from short pilots to selected tasks such as layout, drilling and moving materials."
+      sources:
+        - s-p2-06-builtworlds
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f06-hilti-jaibot
   - id: t-robotic-arms-and-exoskeletons
@@ -92,6 +100,14 @@ types:
     running_in: null
     city_response: null
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Expect more trials before wide use. NIOSH finds reduced strain on some tasks and new discomfort on others, so evidence on injury prevention is still being gathered."
+      sources:
+        - s-p2-06-niosh-exo
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f06-niosh-exoskeleton
   - id: t-drones-and-uavs
@@ -104,6 +120,14 @@ types:
     running_in: null
     city_response: null
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Survey and inspection flights beyond the pilot's line of sight still need case-by-case FAA waivers. The planned Part 108 rule would allow approved areas instead, but it is not final."
+      sources:
+        - s-p2-06-part108
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-parsons-com-drones
   - id: t-3d-printing-robots
@@ -116,6 +140,15 @@ types:
     running_in: null
     city_response: null
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Moving from single houses to whole neighborhoods, such as 100 homes at Wolf Ranch in Georgetown, TX. Building codes and inspection rules for printed concrete are still catching up."
+      sources:
+        - s-p2-06-reporting-tx
+        - s-p2-06-wolf-ranch
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-g06-dubai-office-of-the-future-1
   - id: t-ai-powered-inspection-robots
@@ -128,6 +161,15 @@ types:
     running_in: null
     city_response: null
     progression: null
+    # phase2:begin
+    outlook:
+      text: "Repeat site scans with legged robots are becoming routine on large projects, feeding progress-tracking and digital twin software. Savings figures so far come from vendors."
+      sources:
+        - s-p2-06-bd-docs
+        - s-p2-06-turner
+      as_of: 2026-12-31
+      review: pending
+    # phase2:end
     sources:
       - s-f06-boston-spot
 risks:
@@ -415,6 +457,35 @@ scenarios:
     city_action: Audit who benefits, review incident data and update procurement and permit rules as uses change.
 war_games: []
 recommendation_candidate: Null
+# phase2:begin
+benefits:
+  - id: b06-site-scans
+    title: "Less staff time on site documentation"
+    detail: "Contractors report large time savings when a robot walks the site to capture progress photos: Turner Construction cut inspection time by over 95%, and Pomerleau saved about 20 staff hours a week on one project. These are vendor case studies."
+    type_ids: [t-ai-powered-inspection-robots]
+    sources:
+      - s-p2-06-turner
+      - s-p2-06-bd-docs
+    as_of: 2026-12-31
+    review: pending
+  - id: b06-exo-strain
+    title: "Some relief for back strain on heavy tasks"
+    detail: "NIOSH reports that a passive back-support exoskeleton reduced lower-back muscle activity by 3 to 11% for rebar workers, though chest discomfort rose during flooring tasks. No study yet shows fewer injuries."
+    type_ids: [t-robotic-arms-and-exoskeletons]
+    sources:
+      - s-p2-06-niosh-exo
+    as_of: 2026-12-31
+    review: pending
+public_response:
+  - id: pr06-wolf-ranch
+    place: "Georgetown, TX (2026)"
+    reaction: "Residents of a 100-home 3D-printed neighborhood gave mixed reviews; one owner said promised benefits had not arrived, while others praised the design."
+    city_action: "The city said it has no inspection codes for 3D-printed concrete yet but inspected every home, some needed builder corrections, and it had no formal complaints."
+    sources:
+      - s-p2-06-reporting-tx
+    as_of: 2026-12-31
+    review: pending
+# phase2:end
 sources:
   - id: s-f06-hilti-jaibot
     publisher: Hilti
@@ -505,4 +576,38 @@ sources:
     publisher: San Mateo County
     title: Supervisors pass worker protections for autonomous robots
     url: https://www.smcgov.org/ceo/news/san-mateo-county-supervisors-pass-new-public-safety-worker-protections-autonomous-robots
+# phase2:begin
+  - id: s-p2-06-turner
+    publisher: "Boston Dynamics (vendor case study)"
+    title: "Turner Construction uses ground robots to cut inspection time by over 95 percent"
+    url: https://bostondynamics.com/case-studies/turner-construction-uses-ground-robots-to-cut-inspection-time-by-over-95-percent/
+  - id: s-p2-06-bd-docs
+    publisher: "Boston Dynamics (vendor)"
+    title: "Documentation and progress monitoring"
+    url: https://bostondynamics.com/solutions/digital-twin/site-documentation/
+  - id: s-p2-06-niosh-exo
+    publisher: "NIOSH (CDC)"
+    title: "Exoskeletons: potential for preventing work-related musculoskeletal injuries and disorders in construction workplaces"
+    url: https://www.cdc.gov/niosh/bulletin/2022/exoskeletons-construction.html
+    published: "2022"
+  - id: s-p2-06-reporting-tx
+    publisher: "Reporting Texas"
+    title: "Reporting on homeowners and city inspections at Wolf Ranch"
+    url: https://www.reportingtexas.com/?p=28978
+    published: "2026-03-12"
+  - id: s-p2-06-wolf-ranch
+    publisher: "Community Impact"
+    title: "Homebuilder technology company to bring 100 3D-printed houses to Georgetown's Wolf Ranch community"
+    url: https://communityimpact.com/georgetown/housing-real-estate/homebuilder-technology-company-to-bring-100-3d-printed-houses-to-georgetowns-wolf-ranch-community/
+  - id: s-p2-06-builtworlds
+    publisher: "BuiltWorlds"
+    title: "Sentiment around construction robotics innovation rises while implementation wavers"
+    url: https://builtworlds.com/news/sentiment-around-construction-robotics-innovation-rises-implementation-wavers/
+    published: "2025"
+  - id: s-p2-06-part108
+    publisher: "UAV Coach"
+    title: "FAA misses Congress's December 7 deadline for the Part 108 BVLOS rule"
+    url: https://uavcoach.com/faa-misses-part-108-deadline/
+    published: "2026-12"
+# phase2:end
 todos: []
